@@ -17,8 +17,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
 import {
   useCreateServiceDependency,
   useDeleteServiceDependency,
@@ -37,10 +35,6 @@ interface ServiceWorkflowDialogProps {
   service: ClinicService | null;
 }
 
-function stepLabel(step: ServiceStep) {
-  return `${step.code} · ${step.roomType.name}`;
-}
-
 export function ServiceWorkflowDialog({
   open,
   onOpenChange,
@@ -54,8 +48,6 @@ export function ServiceWorkflowDialog({
   const [stepFormOpen, setStepFormOpen] = useState(false);
   const [editingStep, setEditingStep] = useState<ServiceStep>();
   const [deleteTarget, setDeleteTarget] = useState<ServiceStep | null>(null);
-  const [targetStepId, setTargetStepId] = useState("");
-  const [requiredStepId, setRequiredStepId] = useState("");
   const [view, setView] = useState<WorkflowView>("preview");
 
   const handleOpenChange = (nextOpen: boolean) => {
@@ -66,8 +58,6 @@ export function ServiceWorkflowDialog({
     setStepFormOpen(false);
     setEditingStep(undefined);
     setDeleteTarget(null);
-    setTargetStepId("");
-    setRequiredStepId("");
     setView("preview");
     onOpenChange(false);
   };
@@ -77,12 +67,6 @@ export function ServiceWorkflowDialog({
     [detail.data?.steps],
   );
 
-  const selectedTarget = steps.find((step) => step.id === Number(targetStepId));
-  const availablePrerequisites = selectedTarget
-    ? steps.filter(
-        (step) => step.id !== selectedTarget.id && !selectedTarget.dependsOn.includes(step.id),
-      )
-    : [];
   const nextOrder = Math.max(0, ...steps.map((step) => step.displayOrder)) + 1;
 
   const openCreateStep = () => {
@@ -95,17 +79,15 @@ export function ServiceWorkflowDialog({
     setStepFormOpen(true);
   };
 
-  const addDependency = () => {
-    if (!service || !targetStepId || !requiredStepId) return;
+  const addDependency = (stepId: number, requiredStepId: number) => {
+    if (!service || stepId === requiredStepId) return;
+    const target = steps.find((step) => step.id === stepId);
+    if (!target || target.dependsOn.includes(requiredStepId)) return;
     createDependency.mutate(
       {
         serviceId: service.id,
-        payload: {
-          stepId: Number(targetStepId),
-          requiredStepId: Number(requiredStepId),
-        },
+        payload: { stepId, requiredStepId },
       },
-      { onSuccess: () => setRequiredStepId("") },
     );
   };
 
@@ -117,7 +99,7 @@ export function ServiceWorkflowDialog({
         <DialogContent
           className="max-h-[92vh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto"
           title={`Quy trình dịch vụ · ${service.name}`}
-          description={`${service.code} — xem luồng phòng khám hoặc chuyển sang chế độ chỉnh sửa cấu hình.`}
+          description={`${service.code} — kéo trực tiếp trên sơ đồ để tạo hoặc xoá ràng buộc.`}
         >
           {detail.isLoading && (
             <div className="flex min-h-64 items-center justify-center gap-2 text-sm text-slate-500">
@@ -167,11 +149,15 @@ export function ServiceWorkflowDialog({
                     aria-pressed={view === "edit"}
                   >
                     <Settings2 className="h-4 w-4" />
-                    Chỉnh sửa cấu hình
+                    Quản lý bước/phòng
                   </button>
                 </div>
 
                 <div className="flex flex-wrap gap-2 px-2 pb-1 sm:pb-0">
+                  <Button size="sm" onClick={openCreateStep}>
+                    <Plus className="h-4 w-4" />
+                    Thêm phòng
+                  </Button>
                   <Badge variant="info">{steps.length} bước</Badge>
                   <Badge variant="default">
                     {steps.reduce((total, step) => total + step.dependsOn.length, 0)} ràng buộc
@@ -180,7 +166,15 @@ export function ServiceWorkflowDialog({
               </div>
 
               {view === "preview" ? (
-                <ServiceWorkflowPreview steps={steps} />
+                <ServiceWorkflowPreview
+                  steps={steps}
+                  editable
+                  isMutating={createDependency.isPending || deleteDependency.isPending}
+                  onCreateDependency={addDependency}
+                  onDeleteDependency={(stepId, requiredStepId) =>
+                    deleteDependency.mutate({ serviceId: service.id, stepId, requiredStepId })
+                  }
+                />
               ) : (
                 <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,1fr)]">
               <section className="space-y-4">
@@ -308,82 +302,6 @@ export function ServiceWorkflowDialog({
               </section>
 
               <aside className="space-y-4">
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  <div className="flex items-start gap-3">
-                    <div className="rounded-lg bg-white p-2 shadow-sm">
-                      <GitBranch className="h-5 w-5 text-sky-700" />
-                    </div>
-                    <div>
-                      <h2 className="text-sm font-semibold text-slate-900">Thêm điều kiện trước</h2>
-                      <p className="mt-1 text-xs text-slate-500">
-                        Ví dụ: bước “Khám kết luận” chỉ mở sau khi “Xét nghiệm” hoàn tất.
-                      </p>
-                    </div>
-                  </div>
-
-                  {steps.length < 2 ? (
-                    <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-                      Cần ít nhất 2 bước để tạo điều kiện trước.
-                    </p>
-                  ) : (
-                    <div className="mt-4 space-y-3">
-                      <div className="space-y-1.5">
-                        <Label htmlFor="dependency-target">Bước cần chờ</Label>
-                        <Select
-                          id="dependency-target"
-                          value={targetStepId}
-                          onChange={(event) => {
-                            setTargetStepId(event.target.value);
-                            setRequiredStepId("");
-                          }}
-                        >
-                          <option value="">— Chọn bước —</option>
-                          {steps.map((step) => (
-                            <option key={step.id} value={step.id}>
-                              {stepLabel(step)}
-                            </option>
-                          ))}
-                        </Select>
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <Label htmlFor="dependency-required">Phải hoàn tất bước</Label>
-                        <Select
-                          id="dependency-required"
-                          value={requiredStepId}
-                          disabled={!selectedTarget || availablePrerequisites.length === 0}
-                          onChange={(event) => setRequiredStepId(event.target.value)}
-                        >
-                          <option value="">— Chọn bước trước —</option>
-                          {availablePrerequisites.map((step) => (
-                            <option key={step.id} value={step.id}>
-                              {stepLabel(step)}
-                            </option>
-                          ))}
-                        </Select>
-                        {selectedTarget && availablePrerequisites.length === 0 && (
-                          <p className="text-xs text-slate-500">
-                            Bước này đã có điều kiện với tất cả bước còn lại.
-                          </p>
-                        )}
-                      </div>
-
-                      <Button
-                        className="w-full"
-                        disabled={!targetStepId || !requiredStepId}
-                        isLoading={createDependency.isPending}
-                        onClick={addDependency}
-                      >
-                        Thêm điều kiện
-                      </Button>
-
-                      <p className="text-xs text-slate-500">
-                        Hệ thống tự từ chối điều kiện tạo vòng lặp trong quy trình.
-                      </p>
-                    </div>
-                  )}
-                </div>
-
                 <div className="rounded-xl border border-sky-200 bg-sky-50 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-sky-800">
                     Tóm tắt quy trình

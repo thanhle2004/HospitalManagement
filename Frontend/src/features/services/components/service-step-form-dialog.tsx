@@ -3,13 +3,13 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
+import { SearchableSelect } from "@/components/ui/searchable-select";
 import { useRoomTypes } from "@/features/room-types/hooks";
 import { useCreateServiceStep, useUpdateServiceStep } from "../hooks";
 import type { ServiceStep } from "../types";
@@ -50,6 +50,7 @@ export function ServiceStepFormDialog({
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors },
@@ -107,18 +108,25 @@ export function ServiceStepFormDialog({
 
           <div className="space-y-1.5">
             <Label htmlFor="step-room-type">Loại phòng thực hiện</Label>
-            <Select
-              id="step-room-type"
-              disabled={roomTypes.isLoading || roomTypes.data?.length === 0}
-              {...register("roomTypeId")}
-            >
-              <option value="">— Chọn loại phòng —</option>
-              {roomTypes.data?.map((roomType) => (
-                <option key={roomType.id} value={roomType.id}>
-                  {roomType.name}
-                </option>
-              ))}
-            </Select>
+            <Controller
+              control={control}
+              name="roomTypeId"
+              render={({ field }) => (
+                <SearchableSelect
+                  id="step-room-type"
+                  value={field.value ? String(field.value) : ""}
+                  onChange={(value) => field.onChange(value ? Number(value) : undefined)}
+                  disabled={roomTypes.isLoading || roomTypes.data?.length === 0}
+                  options={(roomTypes.data ?? []).map((roomType) => ({
+                    value: String(roomType.id),
+                    label: roomType.name,
+                  }))}
+                  placeholder="— Chọn loại phòng —"
+                  searchPlaceholder="Lọc nhanh theo tên phòng..."
+                  emptyMessage="Không có loại phòng phù hợp."
+                />
+              )}
+            />
             {roomTypes.isError && (
               <p className="text-xs text-red-600">Không tải được danh sách loại phòng.</p>
             )}
