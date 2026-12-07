@@ -22,6 +22,6 @@ export class CheckInController {
   })
   @ApiOkResponse({ type: CheckInResponseDto })
   checkIn(@CurrentDevice() device: DeviceJwtPayload, @Body() dto: CheckInDto) {
-    return this.checkInService.checkIn(device.sub, dto);
+    return this.checkInService.checkIn(device.sub, dto, device.tokenVersion);
   }
 }

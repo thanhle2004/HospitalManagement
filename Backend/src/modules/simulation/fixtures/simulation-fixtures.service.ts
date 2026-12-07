@@ -1,3 +1,4 @@
+import { lockLifecycle, retryLifecycle } from '../../../prisma/lifecycle-locks';
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { randomBytes } from 'crypto';
 import { DeviceType, Prisma, UserRole, UserStatus } from '@prisma/client';
@@ -99,6 +100,7 @@ export class SimulationFixturesService {
     const patientTypeId = await this.ensureSimulationPatientType();
 
     const result = await this.prisma.transaction(async (tx) => {
+      await lockLifecycle(tx, {runs:[runId], rooms:input.rooms.map(room=>room.roomId)});
       const patients = await this.provisionPatients(
         runId,
         patientTypeId,
@@ -180,45 +182,34 @@ export class SimulationFixturesService {
    * xoá theo id đã lưu; deleteMany bỏ qua id không tồn tại nên gọi lại
    * (idempotent) sau 1 lần teardown lỗi giữa chừng là an toàn.
    */
-  async teardownRun(runId: string): Promise<TeardownResult> {
+  async teardownRun(runId: string, deleteRun = false): Promise<TeardownResult> {
     const run = await this.simulationRunsRepository.findById(runId);
     if (!run) {
       throw new NotFoundException(`SimulationRun #${runId} không tồn tại`);
     }
-    const fixtureIds = (run.fixtureIds as unknown as {
-      doctorUserIds?: string[];
-      doctorAssignmentIds?: number[];
-      deviceIds?: string[];
-    } | null) ?? EMPTY_FIXTURE_IDS;
-
-    const result = await this.prisma.transaction(async (tx) => {
+    const result = await retryLifecycle(() => this.prisma.transaction(async (tx) => {
+      await lockLifecycle(tx, {runs:[runId]});
+      const currentRun = await this.simulationRunsRepository.findById(runId, tx);
+      if (!currentRun) throw new NotFoundException('SimulationRun không tồn tại');
+      const fixtureIds = (currentRun.fixtureIds as unknown as {
+        doctorUserIds?: string[]; doctorAssignmentIds?: number[]; deviceIds?: string[];
+      } | null) ?? EMPTY_FIXTURE_IDS;
+      // Run lock coordinates fixture provisioning/new synthetic Visits. Existing
+      // lifecycle actors use Visit/Room ownership; acquire these before cleanup.
+      const visitHints = await tx.visit.findMany({where:{OR:[{simulationRunId:runId},{patient:{simulationRunId:runId}}]},select:{id:true}});
+      await lockLifecycle(tx, {visits:visitHints.map(v=>v.id)});
+      const [assignmentHints, deviceHints, dutyHints] = await Promise.all([
+        tx.visitAssignment.findMany({where:{visitStep:{visitId:{in:visitHints.map(v=>v.id)}}},select:{roomId:true}}),
+        tx.device.findMany({where:{id:{in:fixtureIds.deviceIds ?? []}},select:{roomId:true}}),
+        tx.doctorAssignment.findMany({where:{id:{in:fixtureIds.doctorAssignmentIds ?? []}},select:{roomId:true}}),
+      ]);
+      const roomIds = [...assignmentHints,...deviceHints,...dutyHints].map(row=>row.roomId);
+      await lockLifecycle(tx, {rooms:roomIds,users:fixtureIds.doctorUserIds,devices:fixtureIds.deviceIds,
+        duties:fixtureIds.doctorAssignmentIds,runtimes:roomIds});
       // Lease is shared-room runtime state and must not survive teardown,
       // even when fixture deletion later fails and is retried.
       if ('simulationRoomLease' in tx) {
         await tx.simulationRoomLease.deleteMany({ where: { runId } });
-      }
-      if (!('patient' in tx)) {
-        const visitsDeleted = await this.visitsRepository.deleteManyBySimulationRun(runId, tx);
-        const patientsDeleted = await this.patientsRepository.deleteManyBySimulationRun(runId, tx);
-        const doctorsDeleted = await this.usersRepository.deleteManyByIds(
-          fixtureIds.doctorUserIds ?? [],
-          tx,
-        );
-        const devicesDeleted = await this.devicesRepository.deleteManyByIds(
-          fixtureIds.deviceIds ?? [],
-          tx,
-        );
-        await this.simulationRunsRepository.updateFixtureIds(
-          runId,
-          EMPTY_FIXTURE_IDS,
-          tx,
-        );
-        return {
-          deletedVisits: visitsDeleted.count,
-          deletedPatients: patientsDeleted.count,
-          deletedDoctors: doctorsDeleted.count,
-          deletedDevices: devicesDeleted.count,
-        };
       }
 
       const patientIds = (
@@ -251,7 +242,7 @@ export class SimulationFixturesService {
         });
         await tx.roomRuntime.updateMany({
           where: { currentVisitAssignmentId: { in: assignmentIds } },
-          data: { currentVisitAssignmentId: null },
+          data: { currentVisitAssignmentId: null, version: {increment:1} },
         });
       }
       if (visitStepIds.length > 0) {
@@ -289,13 +280,15 @@ export class SimulationFixturesService {
         tx,
       );
 
+      if (deleteRun) await this.simulationRunsRepository.delete(runId, tx);
+
       return {
         deletedVisits: visitsDeleted.count,
         deletedPatients: patientsDeleted.count,
         deletedDoctors: doctorsDeleted.count,
         deletedDevices: devicesDeleted.count,
       };
-    });
+    }, {isolationLevel:Prisma.TransactionIsolationLevel.ReadCommitted}));
 
     this.logger.log(
       `SimulationRun #${runId}: dọn xong — ${result.deletedVisits} visit, ` +
@@ -309,9 +302,7 @@ export class SimulationFixturesService {
   /** Giống teardownRun() nhưng xoá LUÔN bản ghi SimulationRun — dùng khi
    * người dùng xoá hẳn 1 run khỏi danh sách (DELETE /admin/simulation/runs/:id). */
   async teardownAndDeleteRun(runId: string): Promise<TeardownResult> {
-    const result = await this.teardownRun(runId);
-    await this.simulationRunsRepository.delete(runId);
-    return result;
+    return this.teardownRun(runId, true);
   }
 
   private async provisionPatients(

@@ -1,3 +1,5 @@
+import { PrismaService } from '../../prisma/prisma.service';
+import { lockLifecycle, retryLifecycle, LifecycleContention } from '../../prisma/lifecycle-locks';
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { DeviceStatus } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
@@ -19,6 +21,7 @@ export class DevicesService {
   constructor(
     private readonly devicesRepository: DevicesRepository,
     private readonly roomsRepository: RoomsRepository,
+    private readonly prisma: PrismaService,
   ) {}
 
   /** Secret gốc CHỈ trả về đúng 1 lần ở response này — không thể xem lại sau, chỉ regenerate mới */
@@ -56,20 +59,19 @@ export class DevicesService {
   }
 
   async update(id: string, dto: UpdateDeviceDto): Promise<DeviceResponseDto> {
-    await this.findOrThrow(id);
-
-    if (dto.roomId) {
-      await this.assertRoomExists(dto.roomId);
-    }
-
-    await this.devicesRepository.update(id, {
-      name: dto.name,
-      appVersion: dto.appVersion,
-      room: dto.roomId ? { connect: { id: dto.roomId } } : undefined,
+    return retryLifecycle(async () => {
+      const hint = await this.findOrThrow(id);
+      return this.prisma.transaction(async tx => {
+        await lockLifecycle(tx, {rooms:[hint.roomId, ...(dto.roomId ? [dto.roomId] : [])],devices:[id]});
+        const current = await this.devicesRepository.findById(id, tx);
+        if (!current) throw new NotFoundException('Device không tồn tại');
+        if (current.roomId !== hint.roomId) throw new LifecycleContention('Device room changed');
+        if (dto.roomId && !await this.roomsRepository.findById(dto.roomId, tx)) throw new NotFoundException('Room không tồn tại');
+        await this.devicesRepository.update(id, {name:dto.name, appVersion:dto.appVersion,
+          room:dto.roomId ? {connect:{id:dto.roomId}} : undefined}, tx);
+        return DevicesMapper.toResponseDto((await this.devicesRepository.findById(id, tx))!);
+      });
     });
-
-    const updated = await this.devicesRepository.findById(id);
-    return DevicesMapper.toResponseDto(updated!);
   }
 
   async updateStatus(id: string, status: DeviceStatus): Promise<DeviceResponseDto> {

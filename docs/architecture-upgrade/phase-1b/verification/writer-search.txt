@@ -1,0 +1,33 @@
+Backend/src/modules\doctor\doctor.service.ts:146:          const claimed = await this.roomRuntimeRepository.trySetCurrentAssignment(
+Backend/src/modules\doctor\doctor.service.ts:213:    // GỐC gọi trySetCurrentAssignment() để giải phóng RoomRuntime nhưng bỏ
+Backend/src/modules\doctor\doctor.service.ts:250:            const claimed = await this.roomRuntimeRepository.trySetCurrentAssignment(
+Backend/src/modules\check-in\repositories\room-queue-entries.repository.ts:15:    return db.roomQueueEntry.create({ data });
+Backend/src/modules\check-in\repositories\room-queue-entries.repository.ts:70:    return db.roomQueueEntry.update({
+Backend/src/modules\check-in\repositories\room-queue-entries.repository.ts:130:    return db.roomQueueEntry.deleteMany({ where: { visitAssignmentId } });
+Backend/src/modules\check-in\check-in.service.ts:131:          const assignmentClaim = await tx.visitAssignment.updateMany({
+Backend/src/modules\check-in\check-in.service.ts:135:          const stepClaim = await tx.visitStep.updateMany({
+Backend/src/modules\check-in\check-in.service.ts:205:  async cancelNoShow(visitId: string, visitStepId: number): Promise<boolean> {
+Backend/src/modules\check-in\check-in.service.ts:243:        await tx.roomQueueEntry.deleteMany({
+Backend/src/modules\check-in\check-in.service.ts:246:        await tx.visitToken.deleteMany({
+Backend/src/modules\check-in\check-in.service.ts:249:        await tx.roomRuntime.updateMany({
+Backend/src/modules\check-in\check-in.service.ts:253:        await tx.visitAssignment.updateMany({
+Backend/src/modules\check-in\check-in.service.ts:266:        await tx.visitStep.updateMany({
+Backend/src/modules\visits\repositories\visit-steps.repository.ts:15:    return db.visitStep.create({ data });
+Backend/src/modules\visits\repositories\visit-steps.repository.ts:32:    return db.visitStep.update({ where: { id }, data: { status, ...extra } });
+Backend/src/modules\visits\repositories\visit-steps.repository.ts:42:    return db.visitStep.updateMany({ where: { id: { in: ids } }, data: { status } });
+Backend/src/modules\rooms\room-runtime.repository.ts:17:    return db.roomRuntime.upsert({
+Backend/src/modules\rooms\room-runtime.repository.ts:39:  async trySetCurrentAssignment(
+Backend/src/modules\rooms\room-runtime.repository.ts:45:    const result = await db.roomRuntime.updateMany({
+Backend/src/modules\doctor-assignments\repositories\doctor-assignments.repository.ts:25:    return db.doctorAssignment.create({ data });
+Backend/src/modules\doctor-assignments\repositories\doctor-assignments.repository.ts:116:    return db.doctorAssignment.update({ where: { id }, data: { endTime } });
+Backend/src/modules\doctor-assignments\repositories\doctor-assignments.repository.ts:124:    return db.doctorAssignment.update({
+Backend/src/modules\doctor-assignments\repositories\doctor-assignments.repository.ts:131:    return db.doctorAssignment.delete({ where: { id } });
+Backend/src/modules\simulation\actors\patient-generator.ts:125:      await this.checkInService.cancelNoShow(event.visitId, event.visitStepId);
+Backend/src/modules\routing\routing-engine.service.ts:199:        const claim = await tx.visitStep.updateMany({
+Backend/src/modules\routing\repositories\visit-tokens.repository.ts:15:    return db.visitToken.create({ data });
+Backend/src/modules\routing\repositories\visit-tokens.repository.ts:39:    const result = await db.visitToken.updateMany({
+Backend/src/modules\simulation\fixtures\simulation-fixtures.service.ts:249:        await tx.roomQueueEntry.deleteMany({
+Backend/src/modules\simulation\fixtures\simulation-fixtures.service.ts:252:        await tx.roomRuntime.updateMany({
+Backend/src/modules\simulation\fixtures\simulation-fixtures.service.ts:269:        await tx.doctorAssignment.deleteMany({
+Backend/src/modules\routing\repositories\visit-assignments.repository.ts:23:    return db.visitAssignment.create({ data });
+Backend/src/modules\routing\repositories\visit-assignments.repository.ts:52:    return db.visitAssignment.update({ where: { id }, data: { status, ...extra } });

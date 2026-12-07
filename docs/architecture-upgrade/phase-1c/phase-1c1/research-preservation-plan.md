@@ -1,0 +1,18 @@
+# Research preservation and simulation isolation
+
+**VERIFIED FROM SOURCE:** live workload counts WAITING + CHECKED_IN + IN_PROGRESS assignments, multiplied by effective room/type average seconds. Physical queue entries are not another EWT term. Strategy selects global minimum and deterministic ties; only COMPLETED/SKIPPED satisfy workflow prerequisites. Existing PatientGenerator no-show calls visit-wide cancelNoShow; synthetic records are tagged on both Visit and Patient and use run/room cleanup coordination.
+
+**PROPOSED isolation:** production deadline/expiry/resume/cancel commands require both synthetic markers null. Worker query filters them and every transaction rechecks, including manual/internal entry. Synthetic routing leaves checkInDeadlineAt null, preserves current QR TTL and existing legacy cancellation path. Preserve existing synthetic retry/periodic recovery behavior too: the new production exhaustion/backoff/operational-reset policy must use a separate compatibility branch and exclude synthetic candidates, as specified in the recovery design. A production operation cannot become synthetic by client parameter. Mismatched markers are rejected/quarantined rather than treated as real. No changes to simulator policy, configs, outputs, virtual clocks, strategy implementation or metric definitions. Shared-source signatures and test mocks may need compatible additions later; that does not authorize altering synthetic behavior.
+
+| Concern | Preservation obligation |
+|---|---|
+| Algorithm | EWT expression, workload whitelist, effective average, all eligible READY candidates, tie rules, strategy registry and dependencies unchanged |
+| Policy | New explicit production expiration/suspension/resume is a newly approved lifecycle policy, distinct from old simulation no-show cancellation |
+| Workload input | Expired allocation moves outside active statuses, changing counts through a legal lifecycle transition—not through a revised formula or subtractive cache |
+| Experimental comparison | Identical formula does not imply identical future routes or benchmark outcomes; expiration/resume changes arrivals/workload and completion/censoring |
+| Historical artifacts | Never overwrite existing directories, trained models, configs, seeds or summary files; hashing is preservation evidence, not reproduction |
+| Future experiments | Separate approval; new output directory, explicit lifecyclePolicyVersion, schema/source hashes, deadline config, clock model, resume behavior, seeds and scenario fingerprint; label policy arms separately |
+
+One laptop plus patient and scanner smartphones does not require any algorithm change. Keep room eligibility's existing ACTIVE scanner/duty predicates; do not infer new heartbeat/travel/navigation policy. The proposed production completion-response change must also preserve the synthetic caller's existing failure behavior unless separately approved; test the production and synthetic branches explicitly. Synthetic experiments continue on dedicated databases; default-off and marker filters complement isolation but do not make a real database safe for simulation.
+
+This phase's [baseline manifest](verification/source-before.json) covers Backend/src, schema/migrations, Backend/test, Frontend/src/tests, contracts, benchmark artifacts, research_rl and prior architecture evidence. Generated Python/test/dependency caches are explicitly excluded. Additional nonclinical research/UI artifact and documentation hashes are recorded separately. No model was loaded, training/simulation run, or experiment output regenerated. Final before/after results are linked from [final report](phase-1c1-final-report.md).

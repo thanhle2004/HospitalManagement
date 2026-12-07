@@ -1,0 +1,7 @@
+{
+  "Backend/src/modules/check-in/check-in.service.ts": "8d3cb0daa67ef3b19257342f1083efc64e8f3b3b451886c0b1f73cf79aae3bfc",
+  "Backend/src/modules/check-in/check-in.controller.ts": "4eb54e9d9b52bb1d4690f184ad51dbf6362f46d9621e0310b27720c5c10f8cef",
+  "Backend/src/modules/routing/repositories/visit-tokens.repository.ts": "65d84d0f58201cc0e3e9a1db588fda7f97e906c811c903d37f3d515cd4ea31e6",
+  "Backend/src/modules/check-in/check-in.service.spec.ts": "a480c1ce14496bdaffe7c561a8b8268adae0c6a4043e97276ba12518e073ac56",
+  "Backend/src/modules/check-in/check-in.phase0.spec.ts": "7d98e1ac4f17e609d296437af1ac99c65c165b0995bfe26c4389eb57a3dd6500"
+}

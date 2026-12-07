@@ -23,7 +23,8 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
    */
   transaction<T>(
     fn: (tx: Prisma.TransactionClient) => Promise<T>,
+    options?: { isolationLevel?: Prisma.TransactionIsolationLevel },
   ): Promise<T> {
-    return this.$transaction(fn);
+    return this.$transaction(fn, options);
   }
 }

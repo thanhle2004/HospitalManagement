@@ -1,4 +1,11 @@
+import { LifecycleController } from './lifecycle.controller';
+import { VisitLifecycleService } from './visit-lifecycle.service';
+import { LifecycleExpirationScheduler } from './lifecycle-expiration.scheduler';
 import { Module } from '@nestjs/common';
+import { ActivityLogModule } from '../activity-log/activity-log.module';
+import { LifecyclePolicyController } from './lifecycle-policy.controller';
+import { LifecyclePolicyService } from './lifecycle-policy.service';
+import { LifecycleExpirationService } from './lifecycle-expiration.service';
 import { VisitsController } from './visits.controller';
 import { VisitsService } from './visits.service';
 import { VisitsRepository } from './repositories/visits.repository';
@@ -10,11 +17,16 @@ import { RoomTypesModule } from '../room-types/room-types.module';
 
 @Module({
   imports: [
+    ActivityLogModule,
     FlowsModule, // dùng FlowsRepository.findByIdWithGraph để copy sang VisitStep
     RoomTypesModule, // validate roomTypeId khi Doctor thêm bước ad-hoc
   ],
-  controllers: [VisitsController],
+  controllers: [VisitsController, LifecyclePolicyController, LifecycleController],
   providers: [
+    LifecyclePolicyService,
+    VisitLifecycleService,
+    LifecycleExpirationScheduler,
+    LifecycleExpirationService,
     VisitsService,
     VisitsRepository,
     VisitStepsRepository,

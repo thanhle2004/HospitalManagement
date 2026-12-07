@@ -1,12 +1,21 @@
+import { lifecycleNow } from '../../prisma/lifecycle-clock';
+import { lifecycleError } from '../visits/lifecycle-policy.service';
+import { isLifecycleContention, lockLifecycle, retryLifecycle, LifecycleContention, notifyLifecycle } from '../../prisma/lifecycle-locks';
 import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
+  HttpException,
+  ServiceUnavailableException,
   NotFoundException,
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
   AssignmentStatus,
+  DeviceStatus,
+  DeviceType,
+  RoomStatus,
   CancelReason,
   QueueEntrySource,
   VisitStatus,
@@ -35,6 +44,7 @@ const TERMINAL_VISIT_STEP_STATUSES = new Set<VisitStepStatus>([
 
 @Injectable()
 export class CheckInService {
+  private readonly logger = new Logger(CheckInService.name);
   constructor(
     private readonly devicesRepository: DevicesRepository,
     private readonly visitTokensRepository: VisitTokensRepository,
@@ -47,138 +57,147 @@ export class CheckInService {
   ) {}
 
   /**
-   * Hiện thực §9 của spec — 4 điều kiện bắt buộc:
-   *  1. QR còn hiệu lực (chưa hết hạn)
-   *  2. QR chưa được sử dụng
-   *  3. Thiết bị thuộc đúng phòng khám được chỉ định
-   *  4. Bệnh nhân đang ở đúng bước khám (VisitStep.status = ASSIGNED)
-   * Mọi lần quét (kể cả thất bại) đều ghi CheckInLog để audit — TRỪ trường
-   * hợp token hoàn toàn không tồn tại (không có visitAssignmentId hợp lệ để
-   * gắn log — CheckInLog.visitAssignmentId là bắt buộc trong schema).
+   * Assignment-scoped idempotency. A pre-read supplies lock IDs only; all
+   * authorization/state reads happen AFTER locks in a fresh transaction.
+   * Order: Visit -> Room -> Device -> Step -> Assignment -> Token -> Queue.
+   * Under InnoDB REPEATABLE READ no consistent read precedes these locks.
+   * Phase 1B must coordinate other lifecycle writers with this protocol.
    */
-  async checkIn(deviceId: string, dto: CheckInDto): Promise<CheckInResponseDto> {
-    const device = await this.devicesRepository.findById(deviceId);
-    if (!device) {
-      throw new ForbiddenException('Thiết bị không tồn tại');
+  async checkIn(deviceId: string, dto: CheckInDto, deviceTokenVersion?: number): Promise<CheckInResponseDto> {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      let auditAssignmentId: number | undefined;
+      try {
+        const reference = await this.visitTokensRepository.findCheckInReference(dto.token);
+        const outcome = await this.prisma.transaction(async (tx) => {
+          if (!reference) throw new NotFoundException('Mã QR không tồn tại');
+          const hint = reference.visitAssignment;
+          await lockLifecycle(tx, {
+            visits: [hint.visitStep.visitId], rooms: [hint.roomId], devices: [deviceId],
+            steps: [hint.visitStepId], assignments: [reference.visitAssignmentId],
+            tokens: [reference.id], queueAssignments: [reference.visitAssignmentId],
+          });
+
+          const device = await this.devicesRepository.findById(deviceId, tx);
+          if (!device || device.status !== DeviceStatus.ACTIVE || device.type !== DeviceType.QR_SCANNER ||
+              (deviceTokenVersion !== undefined && device.tokenVersion !== deviceTokenVersion)) {
+            throw new ForbiddenException('Thiết bị không được phép check-in');
+          }
+          const token = await this.visitTokensRepository.findByToken(dto.token, tx);
+          if (!token || token.id !== reference.id || token.visitAssignmentId !== reference.visitAssignmentId) {
+            throw new NotFoundException('Mã QR không tồn tại');
+          }
+          const assignment = await this.visitAssignmentsRepository.findById(token.visitAssignmentId, tx);
+          if (assignment) auditAssignmentId = assignment.id;
+          // Authorize the room before revealing status, expiry or queue details.
+          if (!assignment || assignment.roomId !== device.roomId || assignment.roomId !== hint.roomId) {
+            throw new ForbiddenException('Thiết bị không được phép check-in tại phòng này');
+          }
+          if (assignment.visitStepId !== hint.visitStepId) throw new ConflictException('Dữ liệu check-in đã thay đổi');
+          const step = await this.visitStepsRepository.findById(assignment.visitStepId, tx);
+          if (!step || step.visitId !== hint.visitStep.visitId) throw new ConflictException('Dữ liệu check-in đã thay đổi');
+          const visit = await tx.visit.findUnique({ where: { id: step.visitId } });
+          const room = await tx.room.findUnique({ where: { id: assignment.roomId } });
+          const patient = visit ? await tx.patient.findUnique({where:{id:visit.patientId}}) : null;
+          const production = visit?.simulationRunId === null && patient?.simulationRunId === null;
+          const policy = production ? await tx.lifecyclePolicyConfig.findUnique({where:{id:1}}) : null;
+          const now = production && (policy?.policyEnabled || assignment.checkInDeadlineAt) ? await lifecycleNow(tx) : new Date();
+          if (token.expiresAt < now) throw new ConflictException('Mã QR đã hết hạn');
+          if (!visit || (visit.status !== VisitStatus.WAITING && visit.status !== VisitStatus.IN_PROGRESS)) {
+            throw new ConflictException('Lượt khám không còn cho phép check-in');
+          }
+          if (!room || room.status !== RoomStatus.ACTIVE || room.roomTypeId !== step.roomTypeId) {
+            throw new ConflictException('Phòng không còn cho phép check-in');
+          }
+          const queue = await tx.roomQueueEntry.findUnique({ where: { visitAssignmentId: assignment.id } });
+          const replayStatus = assignment.status === AssignmentStatus.CHECKED_IN
+            ? VisitStepStatus.CHECKED_IN
+            : assignment.status === AssignmentStatus.IN_PROGRESS ? VisitStepStatus.IN_PROGRESS : null;
+          if (replayStatus) {
+            const success = await tx.checkInLog.findFirst({ where: { visitAssignmentId: assignment.id, success: true } });
+            if (!token.usedAt || !assignment.checkedInAt || step.status !== replayStatus ||
+                !queue || queue.roomId !== assignment.roomId || !success) {
+              throw new ConflictException('Không thể xác nhận kết quả check-in đã ghi nhận');
+            }
+            return { created: false, visitId: step.visitId, response: {
+              visitStepId: step.id, status: replayStatus, roomId: assignment.roomId, queuePosition: queue.position,
+            } };
+          }
+          // COMPLETED has no queue receipt in the existing schema: fail closed,
+          // never invent a position, recreate the queue or reverse the lifecycle.
+          if (token.usedAt || assignment.status !== AssignmentStatus.WAITING ||
+              step.status !== VisitStepStatus.ASSIGNED || queue || assignment.checkedInAt) {
+            throw new ConflictException('Lượt khám này không ở trạng thái chờ check-in');
+          }
+          if (production && (policy?.policyEnabled || assignment.checkInDeadlineAt)) {
+            if (!assignment.checkInDeadlineAt) lifecycleError(503,'POLICY_NOT_READY');
+            if (now >= assignment.checkInDeadlineAt) lifecycleError(409,'ASSIGNMENT_DEADLINE_EXPIRED');
+          }
+          if (!await this.visitTokensRepository.consumeUnused(token.id, assignment.id, now, tx)) {
+            throw new ConflictException('Mã QR không còn hợp lệ để check-in');
+          }
+          const assignmentClaim = await tx.visitAssignment.updateMany({
+            where: { id: assignment.id, status: AssignmentStatus.WAITING, checkedInAt: null },
+            data: { status: AssignmentStatus.CHECKED_IN, checkedInAt: now },
+          });
+          const stepClaim = await tx.visitStep.updateMany({
+            where: { id: step.id, status: VisitStepStatus.ASSIGNED },
+            data: { status: VisitStepStatus.CHECKED_IN },
+          });
+          if (assignmentClaim.count !== 1 || stepClaim.count !== 1) throw new ConflictException('Dữ liệu check-in đã thay đổi');
+          const position = await this.roomQueueEntriesRepository.getNextPosition(assignment.roomId, tx);
+          await this.roomQueueEntriesRepository.create({
+            room: { connect: { id: assignment.roomId } },
+            visitAssignment: { connect: { id: assignment.id } },
+            position, source: QueueEntrySource.AUTO_CHECKIN,
+          }, tx);
+          await this.checkInLogsRepository.create({
+            visitAssignment: { connect: { id: assignment.id } },
+            device: { connect: { id: deviceId } }, success: true,
+          }, tx);
+          return { created: true, visitId: step.visitId, response: {
+            visitStepId: step.id, status: VisitStepStatus.CHECKED_IN, roomId: assignment.roomId, queuePosition: position,
+          } };
+        });
+
+        await Promise.all([
+          this.bestEffort('heartbeat', () => this.devicesRepository.update(deviceId, { lastHeartbeatAt: new Date() })),
+          ...(outcome.created ? [
+            this.bestEffort('visit event', () => this.eventEmitter.emitAsync(VISIT_UPDATED_EVENT, new VisitUpdatedEvent(outcome.visitId))),
+            this.bestEffort('queue event', () => this.eventEmitter.emitAsync(ROOM_QUEUE_UPDATED_EVENT, new RoomQueueUpdatedEvent(outcome.response.roomId))),
+          ] : []),
+        ]);
+        return outcome.response;
+      } catch (error) {
+        if (this.isRetryableConflict(error)) {
+          this.logger.warn(`Check-in transaction contention (attempt ${attempt + 1}/3)`);
+          if (attempt < 2) {
+            await new Promise((resolve) => setTimeout(resolve, 10 * (attempt + 1)));
+            continue;
+          }
+          throw new ServiceUnavailableException('Check-in đang bận, vui lòng thử lại');
+        }
+        if (auditAssignmentId !== undefined && error instanceof HttpException) {
+          await this.bestEffort('failure audit', () => this.checkInLogsRepository.create({
+            visitAssignment: { connect: { id: auditAssignmentId! } },
+            device: { connect: { id: deviceId } }, success: false,
+            errorMessage: `Check-in rejected (HTTP ${error.getStatus()})`,
+          }));
+        }
+        throw error;
+      }
     }
-
-    const visitToken = await this.visitTokensRepository.findByToken(dto.token);
-    if (!visitToken) {
-      // Không có visitAssignmentId để log — token rác/không tồn tại, bỏ qua audit
-      throw new NotFoundException('Mã QR không tồn tại');
-    }
-
-    const assignment = await this.visitAssignmentsRepository.findById(
-      visitToken.visitAssignmentId,
-    );
-    if (!assignment) {
-      throw new NotFoundException('Không tìm thấy dữ liệu phân công tương ứng với mã QR này');
-    }
-
-    const logFailure = (errorMessage: string) =>
-      this.checkInLogsRepository.create({
-        visitAssignment: { connect: { id: assignment.id } },
-        device: { connect: { id: deviceId } },
-        success: false,
-        errorMessage,
-      });
-
-    // Điều kiện 1+2: còn hạn + chưa dùng
-    if (visitToken.usedAt) {
-      await logFailure('QR đã được sử dụng trước đó');
-      throw new ConflictException('Mã QR đã được sử dụng');
-    }
-    if (visitToken.expiresAt < new Date()) {
-      await logFailure('QR đã hết hạn');
-      throw new ConflictException('Mã QR đã hết hạn');
-    }
-
-    // Điều kiện 3: đúng phòng
-    if (assignment.roomId !== device.roomId) {
-      await logFailure(
-        `Thiết bị thuộc phòng #${device.roomId}, không khớp phòng được chỉ định #${assignment.roomId}`,
-      );
-      throw new ForbiddenException(
-        'Thiết bị không thuộc đúng phòng khám được chỉ định cho bệnh nhân này',
-      );
-    }
-    if (assignment.status !== AssignmentStatus.WAITING) {
-      await logFailure(`VisitAssignment đang ở trạng thái ${assignment.status}, không hợp lệ để check-in`);
-      throw new ConflictException('Lượt khám này không ở trạng thái chờ check-in');
-    }
-
-    // Điều kiện 4: đúng bước khám
-    const visitStep = await this.visitStepsRepository.findById(assignment.visitStepId);
-    if (!visitStep || visitStep.status !== VisitStepStatus.ASSIGNED) {
-      await logFailure('VisitStep không ở trạng thái ASSIGNED — không đúng bước khám hiện tại');
-      throw new ConflictException('Bệnh nhân hiện không ở đúng bước khám để check-in');
-    }
-
-    // Hợp lệ toàn bộ — ghi nhận check-in trong 1 transaction (Unit of Work)
-    const queuePosition = await this.prisma.transaction(async (tx) => {
-      // Serialize append operations per physical room. Without this row lock,
-      // two transactions can both observe the same max(position), calculate
-      // max + 1, and one patient is then lost to the unique(roomId, position)
-      // constraint. Different rooms remain fully concurrent.
-      await tx.$queryRaw`SELECT id FROM rooms WHERE id = ${assignment.roomId} FOR UPDATE`;
-
-      await this.visitTokensRepository.markUsed(visitToken.id, tx);
-      await this.visitAssignmentsRepository.updateStatus(
-        assignment.id,
-        AssignmentStatus.CHECKED_IN,
-        { checkedInAt: new Date() },
-        tx,
-      );
-      await this.visitStepsRepository.updateStatus(
-        visitStep.id,
-        VisitStepStatus.CHECKED_IN,
-        {},
-        tx,
-      );
-
-      const position = await this.roomQueueEntriesRepository.getNextPosition(
-        assignment.roomId,
-        tx,
-      );
-      await this.roomQueueEntriesRepository.create(
-        {
-          room: { connect: { id: assignment.roomId } },
-          visitAssignment: { connect: { id: assignment.id } },
-          position,
-          source: QueueEntrySource.AUTO_CHECKIN,
-        },
-        tx,
-      );
-
-      await this.checkInLogsRepository.create(
-        {
-          visitAssignment: { connect: { id: assignment.id } },
-          device: { connect: { id: deviceId } },
-          success: true,
-        },
-        tx,
-      );
-
-      return position;
-    });
-
-    // Bump heartbeat — ngoài transaction vì không liên quan tới nghiệp vụ check-in
-    await this.devicesRepository.update(deviceId, { lastHeartbeatAt: new Date() });
-
-    // [Phase 9] Patient thấy status đổi CHECKED_IN; Doctor/Admin thấy hàng đợi phòng vừa có thêm người
-    this.eventEmitter.emit(VISIT_UPDATED_EVENT, new VisitUpdatedEvent(visitStep.visitId));
-    this.eventEmitter.emit(
-      ROOM_QUEUE_UPDATED_EVENT,
-      new RoomQueueUpdatedEvent(assignment.roomId),
-    );
-
-    return {
-      visitStepId: visitStep.id,
-      status: VisitStepStatus.CHECKED_IN,
-      roomId: assignment.roomId,
-      queuePosition,
-    };
+    throw new ServiceUnavailableException('Check-in đang bận, vui lòng thử lại');
   }
+
+  private isRetryableConflict(error: unknown): boolean {
+    return isLifecycleContention(error);
+  }
+
+  private async bestEffort(operation: string, work: () => Promise<unknown>): Promise<void> {
+    try { await work(); }
+    catch { this.logger.warn(`Check-in ${operation} failed; committed business state is unchanged`); }
+  }
+
 
   /**
    * Policy no-show: a patient who does not scan the QR cancels the entire
@@ -189,7 +208,13 @@ export class CheckInService {
    * dependencies.
    */
   async cancelNoShow(visitId: string, visitStepId: number): Promise<boolean> {
-    const releasedRoomIds = await this.prisma.transaction(async (tx) => {
+    const releasedRoomIds = await retryLifecycle(async () => {
+      const hints = await this.prisma.visitAssignment.findMany({where:{visitStep:{visitId}},select:{roomId:true}});
+      const rooms = [...new Set(hints.map(a => a.roomId))];
+      return this.prisma.transaction(async (tx) => {
+      await lockLifecycle(tx, {visits:[visitId], rooms, runtimes:rooms});
+      const visit = await tx.visit.findUnique({where:{id:visitId}});
+      if (!visit || visit.status === VisitStatus.CANCELLED || visit.status === VisitStatus.COMPLETED) return null;
       const steps = await tx.visitStep.findMany({
         where: { visitId },
         select: {
@@ -220,6 +245,7 @@ export class CheckInService {
       }
 
       const activeAssignments = steps.flatMap((step) => step.assignments);
+      if (activeAssignments.some(a => !rooms.includes(a.roomId))) throw new LifecycleContention('Visit room graph changed');
       const assignmentIds = activeAssignments.map((assignment) => assignment.id);
       const nonTerminalStepIds = steps
         .filter((step) => !TERMINAL_VISIT_STEP_STATUSES.has(step.status))
@@ -260,15 +286,13 @@ export class CheckInService {
       });
 
       return Array.from(new Set(activeAssignments.map((assignment) => assignment.roomId)));
+      });
     });
 
     if (releasedRoomIds === null) return false;
-    this.eventEmitter.emit(VISIT_UPDATED_EVENT, new VisitUpdatedEvent(visitId));
+    await notifyLifecycle('visit event', () => this.eventEmitter.emitAsync(VISIT_UPDATED_EVENT, new VisitUpdatedEvent(visitId)));
     for (const roomId of releasedRoomIds) {
-      this.eventEmitter.emit(
-        ROOM_QUEUE_UPDATED_EVENT,
-        new RoomQueueUpdatedEvent(roomId),
-      );
+      await notifyLifecycle('room queue event', () => this.eventEmitter.emitAsync(ROOM_QUEUE_UPDATED_EVENT, new RoomQueueUpdatedEvent(roomId)));
     }
     return true;
   }

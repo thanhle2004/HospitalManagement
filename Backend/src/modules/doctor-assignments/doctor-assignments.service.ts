@@ -1,9 +1,11 @@
+import { PrismaService } from '../../prisma/prisma.service';
+import { lockLifecycle, retryLifecycle, LifecycleContention } from '../../prisma/lifecycle-locks';
 import {
   ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { RoomStatus, UserRole } from '@prisma/client';
+import { RoomStatus, UserRole, Prisma } from '@prisma/client';
 import { DoctorAssignmentsRepository } from './repositories/doctor-assignments.repository';
 import { DoctorAssignmentsMapper } from './doctor-assignments.mapper';
 import { UsersRepository } from '../users/users.repository';
@@ -17,17 +19,20 @@ export class DoctorAssignmentsService {
     private readonly doctorAssignmentsRepository: DoctorAssignmentsRepository,
     private readonly usersRepository: UsersRepository,
     private readonly roomsRepository: RoomsRepository,
+    private readonly prisma: PrismaService,
   ) {}
 
   async create(
     dto: CreateDoctorAssignmentDto,
   ): Promise<DoctorAssignmentResponseDto> {
-    const doctor = await this.usersRepository.findById(dto.doctorId);
+    return retryLifecycle(() => this.prisma.transaction(async tx => {
+    await lockLifecycle(tx, {rooms:[dto.roomId], users:[dto.doctorId]});
+    const doctor = await this.usersRepository.findById(dto.doctorId, tx);
     if (!doctor || doctor.role !== UserRole.DOCTOR) {
       throw new NotFoundException(`Doctor #${dto.doctorId} không tồn tại`);
     }
 
-    const room = await this.roomsRepository.findById(dto.roomId);
+    const room = await this.roomsRepository.findById(dto.roomId, tx);
     if (!room) {
       throw new NotFoundException(`Room #${dto.roomId} không tồn tại`);
     }
@@ -40,6 +45,7 @@ export class DoctorAssignmentsService {
       dto.roomId,
       dto.startTime,
       dto.endTime ?? null,
+      undefined, tx,
     );
 
     const created = await this.doctorAssignmentsRepository.create({
@@ -47,12 +53,13 @@ export class DoctorAssignmentsService {
       room: { connect: { id: dto.roomId } },
       startTime: dto.startTime,
       endTime: dto.endTime,
-    });
+    }, tx);
 
     const withRelations = await this.doctorAssignmentsRepository.findById(
-      created.id,
+      created.id, tx,
     );
     return DoctorAssignmentsMapper.toResponseDto(withRelations!);
+    }));
   }
 
   async findAll(filter: {
@@ -70,15 +77,27 @@ export class DoctorAssignmentsService {
   }
 
   async endShift(id: number): Promise<DoctorAssignmentResponseDto> {
-    await this.findOrThrow(id);
-    await this.doctorAssignmentsRepository.endShift(id, new Date());
-    const updated = await this.doctorAssignmentsRepository.findById(id);
-    return DoctorAssignmentsMapper.toResponseDto(updated!);
+    return this.mutateShift(id, async tx => {
+      await this.doctorAssignmentsRepository.endShift(id, new Date(), tx);
+      return DoctorAssignmentsMapper.toResponseDto((await this.doctorAssignmentsRepository.findById(id, tx))!);
+    });
   }
 
   async remove(id: number): Promise<void> {
-    await this.findOrThrow(id);
-    await this.doctorAssignmentsRepository.delete(id);
+    await this.mutateShift(id, tx => this.doctorAssignmentsRepository.delete(id, tx));
+  }
+
+  private async mutateShift<T>(id: number, work: (tx: Prisma.TransactionClient) => Promise<T>): Promise<T> {
+    return retryLifecycle(async () => {
+      const hint = await this.findOrThrow(id);
+      return this.prisma.transaction(async tx => {
+        await lockLifecycle(tx, {rooms:[hint.roomId],users:[hint.doctorId],duties:[id]});
+        const current = await this.doctorAssignmentsRepository.findById(id, tx);
+        if (!current) throw new NotFoundException('DoctorAssignment không tồn tại');
+        if (current.roomId !== hint.roomId || current.doctorId !== hint.doctorId) throw new LifecycleContention('Duty identity changed');
+        return work(tx);
+      });
+    });
   }
 
   private async findOrThrow(id: number) {
@@ -100,12 +119,13 @@ export class DoctorAssignmentsService {
     startTime: Date,
     endTime: Date | null,
     excludeId?: number,
+    tx?: Prisma.TransactionClient,
   ): Promise<void> {
     const overlapping = await this.doctorAssignmentsRepository.findOverlapping(
       doctorId,
       startTime,
       endTime,
-      excludeId,
+      excludeId, tx,
     );
 
     if (overlapping.length > 0) {
@@ -119,7 +139,7 @@ export class DoctorAssignmentsService {
         roomId,
         startTime,
         endTime,
-        excludeId,
+        excludeId, tx,
       );
     if (roomOverlapping.length > 0) {
       throw new ConflictException(

@@ -1,278 +1,39 @@
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { AssignmentStatus, VisitStepStatus } from '@prisma/client';
-import { PrismaService } from '../../prisma/prisma.service';
-import { RoomQueueEntriesRepository } from '../check-in/repositories/room-queue-entries.repository';
-import { DoctorAssignmentsRepository } from '../doctor-assignments/repositories/doctor-assignments.repository';
-import { RoomRuntimeRepository } from '../rooms/room-runtime.repository';
-import { VisitAssignmentsRepository } from '../routing/repositories/visit-assignments.repository';
-import { VisitStepsRepository } from '../visits/repositories/visit-steps.repository';
-import { VisitsService } from '../visits/visits.service';
 import { DoctorService } from './doctor.service';
-
-describe('DoctorService characterization', () => {
-  it('records confirmation only for the doctor active on that duty assignment', async () => {
-    const confirmedAt = new Date('2026-08-29T03:00:00.000Z');
-    const baseAssignment = {
-      id: 5,
-      doctorId: 'doctor-1',
-      startTime: new Date('2020-01-01T00:00:00.000Z'),
-      endTime: null,
-      roomConfirmedAt: null,
-      doctor: {
-        id: 'doctor-1',
-        email: 'doctor@hospital.test',
-        profile: { fullName: 'Bác sĩ An' },
-      },
-      room: { id: 4, roomNumber: 'P.204', name: 'Nội tổng quát' },
-    };
-    const doctorAssignmentsRepository = {
-      findById: jest
-        .fn()
-        .mockResolvedValueOnce(baseAssignment)
-        .mockResolvedValueOnce({
-          ...baseAssignment,
-          roomConfirmedAt: confirmedAt,
-        }),
-      confirmRoom: jest.fn().mockResolvedValue(undefined),
-    };
-    const service = new DoctorService(
-      doctorAssignmentsRepository as unknown as DoctorAssignmentsRepository,
-      {} as VisitAssignmentsRepository,
-      {} as RoomQueueEntriesRepository,
-      {} as RoomRuntimeRepository,
-      {} as VisitStepsRepository,
-      {} as VisitsService,
-      {} as PrismaService,
-      {} as EventEmitter2,
-    );
-
-    const result = await service.confirmDutyRoom('doctor-1', 5);
-
-    expect(doctorAssignmentsRepository.confirmRoom).toHaveBeenCalledWith(
-      5,
-      expect.any(Date),
-    );
-    expect(result).toEqual(
-      expect.objectContaining({
-        id: 5,
-        roomConfirmedAt: confirmedAt,
-        room: expect.objectContaining({ roomNumber: 'P.204' }),
-      }),
-    );
+function fixture() {
+  const state={assignment:{id:9,roomId:4,status:'CHECKED_IN',visitStep:{id:12,visitId:'v',status:'CHECKED_IN'}},runtime:{roomId:4,currentVisitAssignmentId:null as number|null,version:3},queue:{roomId:4,position:8} as {roomId:number;position:number}|null,user:{status:'ACTIVE',tokenVersion:0},visit:{status:'WAITING'}};
+  const tx={$queryRaw:jest.fn().mockResolvedValue([]),user:{findUnique:jest.fn(async()=>state.user)},visit:{findUnique:jest.fn(async()=>state.visit)},roomQueueEntry:{findUnique:jest.fn(async()=>state.queue)},visitAssignment:{count:jest.fn().mockResolvedValue(0),updateMany:jest.fn(async({data})=>{Object.assign(state.assignment,data);return {count:1};})},visitStep:{updateMany:jest.fn(async({data})=>{Object.assign(state.assignment.visitStep,data);return {count:1};})}};
+  const dutyRow={id:5,roomId:4,doctorId:'d',startTime:new Date(0),endTime:null,roomConfirmedAt:null as Date|null,doctor:{id:'d',email:'synthetic@test',profile:null},room:{id:4,roomNumber:'4',name:'Room'}};
+  const duties={findActiveRoomIdsForDoctor:jest.fn().mockResolvedValue([4]),findById:jest.fn(async()=>dutyRow),confirmRoom:jest.fn(async(_id:number,at:Date)=>{dutyRow.roomConfirmedAt=at;})};
+  const assignments={findByIdWithStep:jest.fn(async()=>state.assignment)};
+  const runtime={ensureExists:jest.fn().mockResolvedValue({}),findByRoomId:jest.fn(async()=>state.runtime),trySetCurrentAssignment:jest.fn(async(_room:number,id:number|null)=>{state.runtime.currentVisitAssignmentId=id;state.runtime.version++;return true;})};
+  const queue={deleteByVisitAssignment:jest.fn(async()=>{state.queue=null;})};
+  const visits={resolveDependenciesAndCheckCompletion:jest.fn().mockResolvedValue([13])};
+  const prisma={transaction:jest.fn(async(work:(tx:unknown)=>Promise<unknown>)=>{const before=structuredClone(state);try{return await work(tx);}catch(e){Object.assign(state,before);throw e;}})};
+  const events=new EventEmitter2();const publish=jest.spyOn(events,'emitAsync');
+  const service=new DoctorService(duties as never,assignments as never,queue as never,runtime as never,{} as never,visits as never,prisma as never,events);
+  return {state,tx,duties,assignments,runtime,queue,visits,prisma,publish,events,service,dutyRow};
+}
+describe('DoctorService locked lifecycle',()=>{
+  it('rejects suspended visits before starting an examination',async()=>{
+    const f=fixture();f.state.visit.status='SUSPENDED';
+    await expect(f.service.startExam('d',9)).rejects.toMatchObject({status:409});expect(f.state.assignment.status).toBe('CHECKED_IN');
   });
-
-  it('keeps the queue locked until the doctor confirms the assigned room', async () => {
-    const doctorAssignmentsRepository = {
-      findActiveRoomIdsForDoctor: jest.fn().mockResolvedValue([]),
-    };
-    const visitAssignmentsRepository = {
-      findByIdWithStep: jest.fn().mockResolvedValue({
-        id: 9,
-        roomId: 4,
-        status: AssignmentStatus.CHECKED_IN,
-        visitStep: { id: 12, visitId: 'visit-1' },
-      }),
-    };
-    const roomRuntimeRepository = {
-      ensureExists: jest.fn(),
-    };
-    const service = new DoctorService(
-      doctorAssignmentsRepository as unknown as DoctorAssignmentsRepository,
-      visitAssignmentsRepository as unknown as VisitAssignmentsRepository,
-      {} as RoomQueueEntriesRepository,
-      roomRuntimeRepository as unknown as RoomRuntimeRepository,
-      {} as VisitStepsRepository,
-      {} as VisitsService,
-      {} as PrismaService,
-      {} as EventEmitter2,
-    );
-
-    await expect(service.startExam('doctor-1', 9)).rejects.toThrow(
-      'Bạn chưa xác nhận có mặt tại phòng trực được phân công',
-    );
-    expect(roomRuntimeRepository.ensureExists).not.toHaveBeenCalled();
+  it('does not report a committed start as failed when notification rejects',async()=>{
+    const f=fixture();f.events.on('visit.updated',async()=>{throw new Error('notification offline');});
+    await expect(f.service.startExam('d',9)).resolves.toMatchObject({status:'IN_PROGRESS'});
+    expect(f.state.assignment.status).toBe('IN_PROGRESS');expect(f.state.runtime.currentVisitAssignmentId).toBe(9);
   });
-
-  it('claims an idle assigned room and starts the exam atomically', async () => {
-    const tx = { transaction: 'test' };
-    const doctorAssignmentsRepository = {
-      findActiveRoomIdsForDoctor: jest.fn().mockResolvedValue([4]),
-    };
-    const visitAssignmentsRepository = {
-      findByIdWithStep: jest.fn().mockResolvedValue({
-        id: 9,
-        roomId: 4,
-        status: AssignmentStatus.CHECKED_IN,
-        visitStep: { id: 12, visitId: 'visit-1' },
-      }),
-      updateStatus: jest.fn().mockResolvedValue(undefined),
-    };
-    const roomRuntimeRepository = {
-      ensureExists: jest.fn().mockResolvedValue(undefined),
-      findByRoomId: jest.fn().mockResolvedValue({
-        roomId: 4,
-        currentVisitAssignmentId: null,
-        version: 3,
-      }),
-      trySetCurrentAssignment: jest.fn().mockResolvedValue(true),
-    };
-    const visitStepsRepository = {
-      updateStatus: jest.fn().mockResolvedValue(undefined),
-    };
-    const prisma = {
-      transaction: jest.fn(async (work: (transaction: unknown) => unknown) =>
-        work(tx),
-      ),
-    };
-    const eventEmitter = { emit: jest.fn() };
-    const service = new DoctorService(
-      doctorAssignmentsRepository as unknown as DoctorAssignmentsRepository,
-      visitAssignmentsRepository as unknown as VisitAssignmentsRepository,
-      {} as RoomQueueEntriesRepository,
-      roomRuntimeRepository as unknown as RoomRuntimeRepository,
-      visitStepsRepository as unknown as VisitStepsRepository,
-      {} as VisitsService,
-      prisma as unknown as PrismaService,
-      eventEmitter as unknown as EventEmitter2,
-    );
-
-    const result = await service.startExam('doctor-1', 9);
-
-    expect(result).toEqual({
-      visitAssignmentId: 9,
-      status: AssignmentStatus.IN_PROGRESS,
-    });
-    expect(roomRuntimeRepository.trySetCurrentAssignment).toHaveBeenCalledWith(
-      4,
-      9,
-      3,
-      tx,
-    );
-    expect(visitAssignmentsRepository.updateStatus).toHaveBeenCalledWith(
-      9,
-      AssignmentStatus.IN_PROGRESS,
-      expect.objectContaining({
-        startedAt: expect.any(Date),
-        doctorId: 'doctor-1',
-      }),
-      tx,
-    );
-    expect(visitStepsRepository.updateStatus).toHaveBeenCalledWith(
-      12,
-      VisitStepStatus.IN_PROGRESS,
-      {},
-      tx,
-    );
-  });
-
-  // [Phase 3] completeExam() không có test nào từ trước — 2 test dưới đây
-  // vừa khoá lại hành vi bình thường, vừa là test hồi quy trực tiếp cho lỗi
-  // đã sửa ở §2.3/§5.1 (CAS release RoomRuntime bị bỏ qua giá trị trả về).
-  function buildCompleteExamService(overrides: {
-    trySetCurrentAssignmentResults?: boolean[];
-  }) {
-    const tx = { transaction: 'test' };
-    const doctorAssignmentsRepository = {
-      findActiveRoomIdsForDoctor: jest.fn().mockResolvedValue([4]),
-    };
-    const visitAssignmentsRepository = {
-      findByIdWithStep: jest.fn().mockResolvedValue({
-        id: 9,
-        roomId: 4,
-        status: AssignmentStatus.IN_PROGRESS,
-        visitStep: { id: 12, visitId: 'visit-1' },
-      }),
-      updateStatus: jest.fn().mockResolvedValue(undefined),
-    };
-    const results = overrides.trySetCurrentAssignmentResults ?? [true];
-    let call = 0;
-    const roomRuntimeRepository = {
-      findByRoomId: jest.fn().mockResolvedValue({
-        roomId: 4,
-        currentVisitAssignmentId: 9,
-        version: 3,
-      }),
-      trySetCurrentAssignment: jest.fn().mockImplementation(async () => {
-        const result = results[Math.min(call, results.length - 1)];
-        call += 1;
-        return result;
-      }),
-    };
-    const visitStepsRepository = {
-      updateStatus: jest.fn().mockResolvedValue(undefined),
-    };
-    const roomQueueEntriesRepository = {
-      deleteByVisitAssignment: jest.fn().mockResolvedValue(undefined),
-    };
-    const visitsService = {
-      resolveDependenciesAndCheckCompletion: jest.fn().mockResolvedValue([34, 35]),
-    };
-    const prisma = {
-      transaction: jest.fn(async (work: (transaction: unknown) => unknown) => work(tx)),
-    };
-    const eventEmitter = { emit: jest.fn() };
-    const service = new DoctorService(
-      doctorAssignmentsRepository as unknown as DoctorAssignmentsRepository,
-      visitAssignmentsRepository as unknown as VisitAssignmentsRepository,
-      roomQueueEntriesRepository as unknown as RoomQueueEntriesRepository,
-      roomRuntimeRepository as unknown as RoomRuntimeRepository,
-      visitStepsRepository as unknown as VisitStepsRepository,
-      visitsService as unknown as VisitsService,
-      prisma as unknown as PrismaService,
-      eventEmitter as unknown as EventEmitter2,
-    );
-    return {
-      service,
-      tx,
-      prisma,
-      roomRuntimeRepository,
-      visitAssignmentsRepository,
-      visitStepsRepository,
-      roomQueueEntriesRepository,
-      visitsService,
-      eventEmitter,
-    };
-  }
-
-  it('completes the exam, releases the room, and emits VISIT_STEP_READY for every newly-unlocked step', async () => {
-    const { service, tx, roomRuntimeRepository, roomQueueEntriesRepository, eventEmitter } =
-      buildCompleteExamService({});
-
-    const result = await service.completeExam('doctor-1', 9);
-
-    expect(result).toEqual({ visitAssignmentId: 9, status: AssignmentStatus.COMPLETED });
-    expect(roomRuntimeRepository.trySetCurrentAssignment).toHaveBeenCalledWith(4, null, 3, tx);
-    expect(roomQueueEntriesRepository.deleteByVisitAssignment).toHaveBeenCalledWith(9, tx);
-    expect(eventEmitter.emit).toHaveBeenCalledWith(
-      'visit-step.ready',
-      expect.objectContaining({ visitStepId: 34 }),
-    );
-    expect(eventEmitter.emit).toHaveBeenCalledWith(
-      'visit-step.ready',
-      expect.objectContaining({ visitStepId: 35 }),
-    );
-  });
-
-  it('[regression for §2.3] retries the whole transaction when the RoomRuntime release CAS is lost, instead of silently leaving the room stuck occupied', async () => {
-    const { service, prisma, roomRuntimeRepository } = buildCompleteExamService({
-      trySetCurrentAssignmentResults: [false, true], // thua CAS lần 1 (bị 1 tiến trình khác chạm vào), thắng lần 2
-    });
-
-    const result = await service.completeExam('doctor-1', 9);
-
-    expect(result).toEqual({ visitAssignmentId: 9, status: AssignmentStatus.COMPLETED });
-    expect(roomRuntimeRepository.trySetCurrentAssignment).toHaveBeenCalledTimes(2);
-    expect(prisma.transaction).toHaveBeenCalledTimes(2); // toàn bộ transaction chạy lại, không chỉ riêng bước release
-  });
-
-  it('gives up after MAX_LOCK_RETRY_ATTEMPTS instead of retrying forever', async () => {
-    const { service, roomRuntimeRepository } = buildCompleteExamService({
-      trySetCurrentAssignmentResults: [false, false, false], // luôn thua CAS
-    });
-
-    await expect(service.completeExam('doctor-1', 9)).rejects.toThrow(
-      'Không thể hoàn thành khám do xung đột đồng thời',
-    );
-    expect(roomRuntimeRepository.trySetCurrentAssignment).toHaveBeenCalledTimes(3);
-  });
+  it('confirms only an owned currently active duty',async()=>{const f=fixture();await f.service.confirmDutyRoom('d',5,0);expect(f.duties.confirmRoom).toHaveBeenCalledWith(5,expect.any(Date),f.tx);expect(f.dutyRow.roomConfirmedAt).not.toBeNull();});
+  it('keeps the queue locked until duty confirmation',async()=>{const f=fixture();f.duties.findActiveRoomIdsForDoctor.mockResolvedValue([]);await expect(f.service.startExam('d',9)).rejects.toMatchObject({status:403});expect(f.runtime.trySetCurrentAssignment).not.toHaveBeenCalled();});
+  it('claims an idle room and permits an arbitrary checked-in queue entry',async()=>{const f=fixture();await expect(f.service.startExam('d',9,0)).resolves.toEqual({visitAssignmentId:9,status:'IN_PROGRESS'});expect(f.state.runtime.currentVisitAssignmentId).toBe(9);expect(f.state.assignment.visitStep.status).toBe('IN_PROGRESS');expect(f.state.queue!.position).toBe(8);});
+  it('rejects a duplicate successful start',async()=>{const f=fixture();await f.service.startExam('d',9);await expect(f.service.startExam('d',9)).rejects.toMatchObject({status:409});expect(f.publish).toHaveBeenCalledTimes(1);});
+  it('rechecks revocation after locking',async()=>{const f=fixture();f.tx.$queryRaw.mockImplementationOnce(async()=>{f.state.user.tokenVersion=1;return [];});await expect(f.service.startExam('d',9,0)).rejects.toMatchObject({status:403});expect(f.runtime.trySetCurrentAssignment).not.toHaveBeenCalled();});
+  it('rejects a cancelled assignment under the lock',async()=>{const f=fixture();f.state.assignment.status='CANCELLED';await expect(f.service.startExam('d',9)).rejects.toMatchObject({status:409});});
+  it('atomically completes, dequeues, releases runtime and advances dependencies once',async()=>{const f=fixture();await f.service.startExam('d',9);await expect(f.service.completeExam('d',9)).resolves.toMatchObject({status:'COMPLETED'});expect(f.state.queue).toBeNull();expect(f.state.runtime.currentVisitAssignmentId).toBeNull();expect(f.visits.resolveDependenciesAndCheckCompletion).toHaveBeenCalledWith('v',f.tx);await expect(f.service.completeExam('d',9)).rejects.toMatchObject({status:409});expect(f.visits.resolveDependenciesAndCheckCompletion).toHaveBeenCalledTimes(1);});
+  it('routes an existing independent READY sibling when no new step was unlocked',async()=>{const f=fixture();await f.service.startExam('d',9);f.visits.resolveDependenciesAndCheckCompletion.mockResolvedValue([]);await f.service.completeExam('d',9);expect(f.publish).toHaveBeenCalledWith('visit-step.ready',expect.objectContaining({visitStepId:12}));});
+  it('retries a failed runtime CAS with a fresh transaction',async()=>{const f=fixture();f.runtime.trySetCurrentAssignment.mockResolvedValueOnce(false);await f.service.startExam('d',9);expect(f.prisma.transaction).toHaveBeenCalledTimes(2);expect(f.state.runtime.currentVisitAssignmentId).toBe(9);});
+  it('returns 409 after bounded runtime CAS exhaustion without mutation',async()=>{const f=fixture();f.runtime.trySetCurrentAssignment.mockResolvedValue(false);await expect(f.service.startExam('d',9)).rejects.toMatchObject({status:409});expect(f.prisma.transaction).toHaveBeenCalledTimes(3);expect(f.state.assignment.status).toBe('CHECKED_IN');expect(f.state.runtime.currentVisitAssignmentId).toBeNull();});
+  it('does not release a different runtime owner',async()=>{const f=fixture();await f.service.startExam('d',9);f.state.runtime.currentVisitAssignmentId=99;await expect(f.service.completeExam('d',9)).rejects.toMatchObject({status:409});expect(f.state.runtime.currentVisitAssignmentId).toBe(99);expect(f.state.assignment.status).toBe('IN_PROGRESS');});
+  it('rolls back completion if dependency persistence fails',async()=>{const f=fixture();await f.service.startExam('d',9);f.visits.resolveDependenciesAndCheckCompletion.mockRejectedValueOnce(new Error('dependency write'));await expect(f.service.completeExam('d',9)).rejects.toThrow('dependency write');expect(f.state.assignment.status).toBe('IN_PROGRESS');expect(f.state.queue).not.toBeNull();expect(f.state.runtime.currentVisitAssignmentId).toBe(9);});
 });

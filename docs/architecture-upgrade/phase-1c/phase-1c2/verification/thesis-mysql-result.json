@@ -1,0 +1,111 @@
+{
+  "results": [
+    {
+      "name": "legacy valid QR and once-only grace",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy expired QR and once-only grace",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy short QR and once-only grace",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy missing QR and once-only grace",
+      "result": "PASS"
+    },
+    {
+      "name": "visitSynthetic excluded",
+      "result": "PASS"
+    },
+    {
+      "name": "patientSynthetic excluded",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy preparation rollback",
+      "result": "PASS"
+    },
+    {
+      "name": "unknown legacy cancellation history stays fail-closed",
+      "result": "PASS"
+    },
+    {
+      "name": "normal registered two-examination Visit and Phase1A/1B scan replay/doctor lifecycle",
+      "result": "PASS"
+    },
+    {
+      "name": "initial deadline -1ms (locked DB test clock adapter)",
+      "result": "PASS"
+    },
+    {
+      "name": "initial deadline 0ms (locked DB test clock adapter)",
+      "result": "PASS"
+    },
+    {
+      "name": "initial deadline 1ms (locked DB test clock adapter)",
+      "result": "PASS"
+    },
+    {
+      "name": "security-expired QR rejection",
+      "result": "PASS"
+    },
+    {
+      "name": "expiration workload/QR/suspension, nurse resume, fresh allocation, stale epoch and partial-history cancellation",
+      "result": "PASS"
+    },
+    {
+      "name": "patient pre-exam cancellation, ownership and explicit staff grants",
+      "result": "PASS"
+    },
+    {
+      "name": "timely scan wins expiration",
+      "result": "PASS"
+    },
+    {
+      "name": "scan versus expiration false",
+      "result": "PASS"
+    },
+    {
+      "name": "scan versus expiration true",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate scanner check-in",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate patient resume",
+      "result": "PASS"
+    },
+    {
+      "name": "resume versus cancellation false",
+      "result": "PASS"
+    },
+    {
+      "name": "resume versus cancellation true",
+      "result": "PASS"
+    },
+    {
+      "name": "doctor start versus cancellation false",
+      "result": "PASS"
+    },
+    {
+      "name": "doctor start versus cancellation true",
+      "result": "PASS"
+    },
+    {
+      "name": "real transaction rollback on mandatory audit failure",
+      "result": "PASS"
+    },
+    {
+      "name": "single-instance scheduler disabled/no mutation, enabled sweep, poison isolation and duplicate safety",
+      "result": "PASS"
+    }
+  ],
+  "flagsRestoredOff": true,
+  "clockEquality": "Injected transaction-clock result only; real MySQL state/locks",
+  "independentClients": 8
+}

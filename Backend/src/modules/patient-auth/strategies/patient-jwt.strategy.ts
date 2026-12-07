@@ -30,6 +30,6 @@ export class PatientJwtStrategy extends PassportStrategy(
       throw new UnauthorizedException('Phiên đăng nhập không còn hiệu lực');
     }
 
-    return { sub: patient.id, tokenVersion: patient.tokenVersion };
+    return { sub: patient.id, tokenVersion: patient.tokenVersion, exp: payload.exp };
   }
 }

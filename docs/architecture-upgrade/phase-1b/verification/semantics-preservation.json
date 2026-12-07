@@ -1,0 +1,6 @@
+{
+  "routingHeadMatchesCapturedBaseline": true,
+  "candidateConstructionUnchanged": true,
+  "selectionAndTieInvocationUnchanged": true,
+  "dependencyResolverUnchanged": true
+}

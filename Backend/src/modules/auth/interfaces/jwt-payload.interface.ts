@@ -1,6 +1,7 @@
 import { UserRole } from '@prisma/client';
 
 export interface JwtPayload {
+  exp?: number;
   /** user id (uuid) */
   sub: string;
   role: UserRole;

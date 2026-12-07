@@ -25,6 +25,7 @@ describe('DoctorAssignmentsService', () => {
       repository as unknown as DoctorAssignmentsRepository,
       usersRepository as unknown as UsersRepository,
       roomsRepository as unknown as RoomsRepository,
+      {transaction: async (work: (tx: unknown) => Promise<unknown>) => work({$queryRaw:jest.fn().mockResolvedValue([])})} as never,
     );
 
     await expect(

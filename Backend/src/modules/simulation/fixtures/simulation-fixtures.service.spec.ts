@@ -17,6 +17,17 @@ import { SimulationFixturesService } from './simulation-fixtures.service';
 /** Đại diện cho Prisma.TransactionClient trong test — service không đọc gì
  * từ nó, chỉ chuyển tiếp xuống các repository (đã mock) làm tham số `db`. */
 const TX = { __marker: 'tx' } as never;
+function completeTx(tx: any) {
+  tx.$queryRaw ??= jest.fn().mockResolvedValue([]);
+  for (const key of ['visit','visitAssignment','device','doctorAssignment','patient','visitStep']) {
+    tx[key] ??= {};
+    tx[key].findMany ??= jest.fn().mockResolvedValue([]);
+  }
+  tx.visit.deleteMany ??= jest.fn().mockResolvedValue({count:0});
+  tx.patient.deleteMany ??= jest.fn().mockResolvedValue({count:0});
+  tx.doctorAssignment.deleteMany ??= jest.fn().mockResolvedValue({count:0});
+  return tx;
+}
 
 function buildService(overrides: {
   patientTypesRepository?: Partial<PatientTypesRepository>;
@@ -30,7 +41,7 @@ function buildService(overrides: {
   prisma?: Partial<PrismaService>;
 } = {}) {
   const prisma = overrides.prisma ?? {
-    transaction: jest.fn((fn: (tx: unknown) => unknown) => fn(TX)),
+    transaction: jest.fn((fn: (tx: unknown) => unknown) => fn(completeTx(TX))),
   };
 
   const patientTypesRepository = {
@@ -73,6 +84,14 @@ function buildService(overrides: {
     delete: jest.fn().mockResolvedValue({}),
     ...overrides.simulationRunsRepository,
   };
+
+  // The old repository-only cleanup stub is now represented by transaction
+  // model delegates, matching the real service's explicit cascade cleanup.
+  completeTx(TX);
+  (TX as any).visit.deleteMany = jest.fn(async () => overrides.visitsRepository?.deleteManyBySimulationRun
+    ? overrides.visitsRepository.deleteManyBySimulationRun('run-1', TX) : {count:0});
+  (TX as any).patient.deleteMany = jest.fn(async () => overrides.patientsRepository?.deleteManyBySimulationRun
+    ? overrides.patientsRepository.deleteManyBySimulationRun('run-1', TX) : {count:0});
 
   const service = new SimulationFixturesService(
     patientTypesRepository as unknown as PatientTypesRepository,
@@ -356,7 +375,7 @@ describe('SimulationFixturesService characterization', () => {
       };
       const { service } = buildService({
         prisma: {
-          transaction: jest.fn((fn: (client: unknown) => unknown) => fn(tx)),
+          transaction: jest.fn((fn: (client: unknown) => unknown) => fn(completeTx(tx))),
         } as unknown as PrismaService,
         simulationRunsRepository: {
           findById: jest.fn().mockResolvedValue({
@@ -376,7 +395,7 @@ describe('SimulationFixturesService characterization', () => {
       });
       expect(tx.roomRuntime.updateMany).toHaveBeenCalledWith({
         where: { currentVisitAssignmentId: { in: [801, 802] } },
-        data: { currentVisitAssignmentId: null },
+        data: { currentVisitAssignmentId: null, version:{increment:1} },
       });
       expect(tx.routingQueue.deleteMany).toHaveBeenCalledWith({
         where: { visitStepId: { in: [701, 702] } },
@@ -397,7 +416,7 @@ describe('SimulationFixturesService characterization', () => {
       };
       const { service } = buildService({
         prisma: {
-          transaction: jest.fn((fn: (client: unknown) => unknown) => fn(tx)),
+          transaction: jest.fn((fn: (client: unknown) => unknown) => fn(completeTx(tx))),
         } as unknown as PrismaService,
         simulationRunsRepository: {
           findById: jest.fn().mockResolvedValue({ id: 'run-1', fixtureIds: null }),
@@ -438,7 +457,7 @@ describe('SimulationFixturesService characterization', () => {
       await service.teardownAndDeleteRun('run-1');
 
       expect(callOrder).toEqual(['teardown-fixtures', 'delete-run']);
-      expect(simulationRunsRepository.delete).toHaveBeenCalledWith('run-1');
+      expect(simulationRunsRepository.delete).toHaveBeenCalledWith('run-1', TX);
     });
   });
 });

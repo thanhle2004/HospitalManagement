@@ -52,7 +52,8 @@ export class VisitsMapper {
       completedAt: visit.completedAt,
       cancelledAt: visit.cancelledAt,
       steps: visit.steps.map((step) => {
-        const currentAssignment = step.assignments[0] ?? null;
+        const currentAssignment = step.assignments.find(a=>['WAITING','CHECKED_IN','IN_PROGRESS'].includes(a.status)) ?? null;
+        const qr = currentAssignment?.status === 'WAITING' && currentAssignment.qrToken && !currentAssignment.qrToken.usedAt && currentAssignment.qrToken.expiresAt >= new Date() && (!currentAssignment.checkInDeadlineAt || currentAssignment.checkInDeadlineAt > new Date()) ? currentAssignment.qrToken : null;
         return {
           id: step.id,
           code: step.flowStep?.code ?? null,
@@ -70,8 +71,8 @@ export class VisitsMapper {
                   roomNumber: currentAssignment.room.roomNumber,
                   name: currentAssignment.room.name,
                 },
-                qrToken: currentAssignment.qrToken?.token ?? null,
-                qrExpiresAt: currentAssignment.qrToken?.expiresAt ?? null,
+                qrToken: qr?.token ?? null,
+                qrExpiresAt: qr?.expiresAt ?? null,
               }
             : null,
         };

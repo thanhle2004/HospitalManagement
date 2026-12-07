@@ -1,6 +1,13 @@
 import { z } from 'zod';
 
 export const AuditAction = {
+  VISIT_LIFECYCLE_CREATED: 'VISIT_LIFECYCLE_CREATED',
+  VISIT_RESUMED: 'VISIT_RESUMED',
+  VISIT_CANCELLED_BY_PATIENT: 'VISIT_CANCELLED_BY_PATIENT',
+  VISIT_CANCELLED_BY_STAFF: 'VISIT_CANCELLED_BY_STAFF',
+  ASSIGNMENT_EXPIRED_VISIT_SUSPENDED: 'ASSIGNMENT_EXPIRED_VISIT_SUSPENDED',
+  LIFECYCLE_CONFIG_UPDATED: 'LIFECYCLE_CONFIG_UPDATED',
+  LIFECYCLE_LEGACY_PREPARED: 'LIFECYCLE_LEGACY_PREPARED',
   AUTHENTICATION_SUCCEEDED: 'AUTHENTICATION_SUCCEEDED',
   AUTHENTICATION_FAILED: 'AUTHENTICATION_FAILED',
   STAFF_LOGGED_OUT_ALL: 'STAFF_LOGGED_OUT_ALL',
@@ -44,6 +51,13 @@ export interface AuditActionPolicy {
 }
 
 export const AUDIT_ACTION_CATALOG: Record<AuditActionCode, AuditActionPolicy> = {
+  VISIT_LIFECYCLE_CREATED: {resource:'Visit',category:'ROUTING'},
+  VISIT_RESUMED: {resource:'Visit',category:'ROUTING',reasonRequired:true},
+  VISIT_CANCELLED_BY_PATIENT: {resource:'Visit',category:'ROUTING',reasonRequired:true},
+  VISIT_CANCELLED_BY_STAFF: {resource:'Visit',category:'ROUTING',reasonRequired:true},
+  ASSIGNMENT_EXPIRED_VISIT_SUSPENDED: { resource: 'Visit', category: 'ROUTING' },
+  LIFECYCLE_CONFIG_UPDATED: { resource: 'LifecyclePolicyConfig', category: 'ROUTING', reasonRequired: true },
+  LIFECYCLE_LEGACY_PREPARED: { resource: 'VisitAssignment', category: 'ROUTING' },
   AUTHENTICATION_SUCCEEDED: { resource: 'User', category: 'AUTHENTICATION' },
   AUTHENTICATION_FAILED: { resource: 'AuthenticationAttempt', category: 'AUTHENTICATION' },
   STAFF_LOGGED_OUT_ALL: { resource: 'User', category: 'AUTHENTICATION' },

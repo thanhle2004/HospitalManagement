@@ -27,6 +27,10 @@ function buildRoutingService(overrides: {
 } = {}) {
   const tx = {
     $queryRaw: jest.fn().mockResolvedValue([{ id: 'visit-1' }]),
+    patient:{findUnique:jest.fn().mockResolvedValue({simulationRunId:null})},
+    lifecyclePolicyConfig:{findUnique:jest.fn().mockResolvedValue({policyEnabled:false})},
+    doctorAssignment: {findMany:jest.fn().mockResolvedValue([])},
+    device: {findMany:jest.fn().mockResolvedValue([])},
     visitStep: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
   };
   const visitStepsRepository = {
@@ -91,7 +95,7 @@ function buildRoutingService(overrides: {
   const configService = {
     get: jest.fn((key: string) => key === 'routing.qrExpiresInSeconds' ? 300 : undefined),
   };
-  const eventEmitter = { emit: jest.fn() };
+  const eventEmitter = { emitAsync: jest.fn().mockResolvedValue([]) };
   const prisma = {
     transaction: jest.fn(async (work: (client: typeof tx) => unknown) => work(tx)),
   };
@@ -115,6 +119,7 @@ function buildRoutingService(overrides: {
     tx,
     visitStepsRepository,
     visitAssignmentsRepository,
+    visitTokensRepository,
     routingQueueRepository,
     routingDecisionsRepository,
     eventEmitter,
@@ -260,5 +265,22 @@ describe('RoutingEngineService Visit-level routing', () => {
       expect.objectContaining({ visitStep: { connect: { id: 102 } } }),
       expect.anything(),
     );
+  });
+});
+
+describe('production assignment deadline allocation',()=>{
+  it('stamps assignedAt/deadline from one DB time and leaves security TTL independent',async()=>{
+    const f=buildRoutingService();const at=new Date('2026-12-01T00:00:00Z');
+    f.tx.$queryRaw.mockResolvedValue([{now:at}] as never);
+    f.tx.lifecyclePolicyConfig.findUnique.mockResolvedValue({policyEnabled:true,checkInDeadlineSeconds:120} as never);
+    await f.service.routeNextForVisit('visit-1');
+    expect(f.visitAssignmentsRepository.create).toHaveBeenCalledWith(expect.objectContaining({assignedAt:at,checkInDeadlineAt:new Date(at.getTime()+120000)}),f.tx);
+    expect(f.visitTokensRepository.create).toHaveBeenCalledWith(expect.objectContaining({expiresAt:new Date(at.getTime()+300000)}),f.tx);
+  });
+  it('leaves routing work intact when the policy exceeds QR security TTL',async()=>{
+    const f=buildRoutingService();f.tx.$queryRaw.mockResolvedValue([{now:new Date()}] as never);
+    f.tx.lifecyclePolicyConfig.findUnique.mockResolvedValue({policyEnabled:true,checkInDeadlineSeconds:600} as never);
+    await f.service.routeNextForVisit('visit-1');
+    expect(f.visitAssignmentsRepository.create).not.toHaveBeenCalled();expect(f.routingQueueRepository.delete).not.toHaveBeenCalled();
   });
 });

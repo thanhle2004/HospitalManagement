@@ -1,0 +1,7 @@
+{
+  "checked": 2093,
+  "changed": [],
+  "result": "PASS",
+  "method": "Existing-baseline comparison of research/simulation sources, benchmark summaries/config and result metadata; no new baseline",
+  "notRehashed": "Compressed trajectories, model weights, binary/rendered artifacts and installed Python dependencies. Prior preservation evidence reused; no writes or experiments performed."
+}

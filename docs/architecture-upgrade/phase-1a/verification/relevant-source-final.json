@@ -1,0 +1,22 @@
+{
+  "Backend/src/modules/check-in/check-in.service.ts": {
+    "baselineMatches": true,
+    "current": "ef73326b47c8dd30c0e1748658bdd13a6dff23d33e10291e55d113dbf374e881"
+  },
+  "Backend/src/modules/check-in/check-in.controller.ts": {
+    "baselineMatches": true,
+    "current": "825b67d12d513e64937e96b5c00334f42bc436d91325db865cd0bc95bda01bc5"
+  },
+  "Backend/src/modules/routing/repositories/visit-tokens.repository.ts": {
+    "baselineMatches": true,
+    "current": "f401367ef2f21ac031dadad45771a3a7461147b3f8a6a472c0cb84e826960c1b"
+  },
+  "Backend/src/modules/check-in/check-in.service.spec.ts": {
+    "baselineMatches": true,
+    "current": "677d22f509c47b520d48a8007b3c059a814104e6056c8910ed2b94721d0e93b6"
+  },
+  "Backend/src/modules/check-in/check-in.phase0.spec.ts": {
+    "baselineMatches": true,
+    "current": "c0c91e437f0a592629caaff91c465c27468d9a48c88762f77deeb8b7c5efdf9b"
+  }
+}

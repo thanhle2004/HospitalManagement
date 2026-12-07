@@ -7,11 +7,13 @@ import { RoutingQueueRepository } from './repositories/routing-queue.repository'
 import { VisitStepDependenciesRepository } from './repositories/visit-step-dependencies.repository';
 import { VisitStepsRepository } from './repositories/visit-steps.repository';
 import { VisitsRepository } from './repositories/visits.repository';
+import { ActivityLogService } from '../activity-log/activity-log.service';
 import { VisitsService } from './visits.service';
 
 describe('VisitsService characterization', () => {
-  it('copies a one-step flow and queues the initial ready step atomically', async () => {
-    const tx = { transaction: 'test' };
+  it.each([false,true])('copies a one-step flow and records complete history only when policy enabled (%s)', async policyEnabled => {
+    const audit={log:jest.fn()};
+    const tx = { transaction: 'test', patient:{findUnique:jest.fn().mockResolvedValue({simulationRunId:null})}, lifecyclePolicyConfig:{findUnique:jest.fn().mockResolvedValue({policyEnabled})} };
     const visitsRepository = {
       create: jest.fn().mockResolvedValue({ id: 'visit-1' }),
       updateStatus: jest.fn().mockResolvedValue(undefined),
@@ -45,7 +47,7 @@ describe('VisitsService characterization', () => {
         work(tx),
       ),
     };
-    const eventEmitter = { emit: jest.fn() };
+    const eventEmitter = { emitAsync: jest.fn().mockResolvedValue([]) };
     const service = new VisitsService(
       visitsRepository as unknown as VisitsRepository,
       visitStepsRepository as unknown as VisitStepsRepository,
@@ -55,6 +57,7 @@ describe('VisitsService characterization', () => {
       {} as RoomTypesRepository,
       prisma as unknown as PrismaService,
       eventEmitter as unknown as EventEmitter2,
+      audit as unknown as ActivityLogService,
     );
     jest
       .spyOn(service, 'findDetailById')
@@ -62,6 +65,7 @@ describe('VisitsService characterization', () => {
 
     await service.create('patient-1', { flowId: 7 });
 
+    expect(audit.log).toHaveBeenCalledTimes(policyEnabled?1:0);
     expect(prisma.transaction).toHaveBeenCalledTimes(1);
     expect(visitStepsRepository.updateManyStatus).toHaveBeenCalledWith(
       [101],
@@ -75,7 +79,7 @@ describe('VisitsService characterization', () => {
       expect.objectContaining({ startedAt: expect.any(Date) }),
       tx,
     );
-    expect(eventEmitter.emit).toHaveBeenCalledTimes(2);
+    expect(eventEmitter.emitAsync).toHaveBeenCalledTimes(2);
   });
 
   async function resolveGraph(
@@ -83,7 +87,7 @@ describe('VisitsService characterization', () => {
     dependencies: Array<{ stepId: number; requiredStepId: number }>,
   ) {
     const tx = { transaction: 'dependency-test' };
-    const visitsRepository = { updateStatus: jest.fn().mockResolvedValue(undefined) };
+    const visitsRepository = {findById:jest.fn().mockResolvedValue({status:'IN_PROGRESS'}), updateStatus: jest.fn().mockResolvedValue(undefined) };
     const visitStepsRepository = {
       findAllByVisit: jest.fn().mockResolvedValue(steps),
       updateManyStatus: jest.fn().mockResolvedValue({ count: 1 }),
@@ -102,7 +106,8 @@ describe('VisitsService characterization', () => {
       {} as FlowsRepository,
       {} as RoomTypesRepository,
       {} as PrismaService,
-      { emit: jest.fn() } as unknown as EventEmitter2,
+      { emitAsync: jest.fn().mockResolvedValue([]) } as unknown as EventEmitter2,
+      {} as ActivityLogService,
     );
 
     const newlyReady = await service.resolveDependenciesAndCheckCompletion(

@@ -1,10 +1,12 @@
+import { PrismaService } from '../../prisma/prisma.service';
+import { lockLifecycle, retryLifecycle, notifyLifecycle } from '../../prisma/lifecycle-locks';
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { AssignmentStatus } from "@prisma/client";
 import { RoomQueueEntriesRepository } from "../check-in/repositories/room-queue-entries.repository";
 import { ActivityLogService } from "../activity-log/activity-log.service";
 import { AdminQueueEntryDto } from "./dto/admin-queue-entry.dto";
-import { AuditAction, AuditActionCode } from "../activity-log/audit-action.catalog";
+import { AuditAction } from "../activity-log/audit-action.catalog";
 import {
   ROOM_QUEUE_UPDATED_EVENT,
   RoomQueueUpdatedEvent,
@@ -16,6 +18,7 @@ export class AdminQueueService {
     private readonly roomQueueEntriesRepository: RoomQueueEntriesRepository,
     private readonly activityLogService: ActivityLogService,
     private readonly eventEmitter: EventEmitter2,
+    private readonly prisma: PrismaService,
   ) {}
 
   /** §3 "Xem hàng đợi thời gian thực tại từng phòng khám" — toàn viện, không lọc theo phòng nào */
@@ -55,72 +58,58 @@ export class AdminQueueService {
    * đưa 1 bệnh nhân lên đầu hàng đợi của đúng phòng nó đang chờ.
    */
   async moveToFront(adminUserId: string, queueEntryId: number): Promise<void> {
-    const entry = await this.roomQueueEntriesRepository.findByIdWithAssignment(queueEntryId);
-    if (!entry) {
-      throw new NotFoundException(`RoomQueueEntry #${queueEntryId} không tồn tại`);
-    }
-    this.assertCanReorder(entry.visitAssignment.status);
-
-    const minPosition = await this.roomQueueEntriesRepository.getMinPosition(
-      entry.roomId,
-    );
-    const newPosition = (minPosition ?? entry.position) - 1;
-    const oldPosition = entry.position;
-
-    await this.roomQueueEntriesRepository.updatePosition(queueEntryId, newPosition);
-
-    await this.logAndBroadcast(adminUserId, AuditAction.ROOM_QUEUE_MOVE_TO_FRONT, entry.roomId, {
-      queueEntryId,
-      oldPosition,
-      newPosition,
-    });
+    await this.reorder(adminUserId, queueEntryId);
   }
 
-  /**
-   * Chèn 1 entry vào NGAY SAU 1 entry khác trong cùng phòng — dùng
-   * fractional ordering (lấy trung điểm giữa 2 vị trí lân cận).
-   */
-  async moveAfter(
-    adminUserId: string,
-    queueEntryId: number,
-    targetQueueEntryId: number,
-  ): Promise<void> {
-    if (queueEntryId === targetQueueEntryId) {
-      throw new BadRequestException("Không thể chèn 1 entry ngay sau chính nó");
-    }
+  async moveAfter(adminUserId: string, queueEntryId: number, targetQueueEntryId: number): Promise<void> {
+    if (queueEntryId === targetQueueEntryId) throw new BadRequestException('Không thể chèn 1 entry ngay sau chính nó');
+    await this.reorder(adminUserId, queueEntryId, targetQueueEntryId);
+  }
 
-    const [entry, target] = await Promise.all([
-      this.roomQueueEntriesRepository.findByIdWithAssignment(queueEntryId),
-      this.roomQueueEntriesRepository.findByIdWithAssignment(targetQueueEntryId),
-    ]);
-    if (!entry) {
-      throw new NotFoundException(`RoomQueueEntry #${queueEntryId} không tồn tại`);
-    }
-    if (!target) {
-      throw new NotFoundException(`RoomQueueEntry #${targetQueueEntryId} không tồn tại`);
-    }
-    this.assertCanReorder(entry.visitAssignment.status);
-    if (entry.roomId !== target.roomId) {
-      throw new BadRequestException("2 entry phải cùng thuộc 1 phòng khám");
-    }
-
-    const nextEntry = await this.roomQueueEntriesRepository.findNextAfter(
-      target.roomId,
-      target.position,
-    );
-    const newPosition = nextEntry
-      ? (target.position + nextEntry.position) / 2
-      : target.position + 1;
-    const oldPosition = entry.position;
-
-    await this.roomQueueEntriesRepository.updatePosition(queueEntryId, newPosition);
-
-    await this.logAndBroadcast(adminUserId, AuditAction.ROOM_QUEUE_MOVE_AFTER, entry.roomId, {
-      queueEntryId,
-      oldPosition,
-      newPosition,
-      afterQueueEntryId: targetQueueEntryId,
+  private async reorder(adminUserId: string, queueEntryId: number, targetQueueEntryId?: number): Promise<void> {
+    const roomId = await retryLifecycle(async () => {
+      const hint = await this.roomQueueEntriesRepository.findByIdWithAssignment(queueEntryId);
+      if (!hint) throw new NotFoundException('RoomQueueEntry không tồn tại');
+      return this.prisma.transaction(async tx => {
+        // Queue-only operation: never acquires a Visit lock after this Room lock.
+        await lockLifecycle(tx, { rooms: [hint.roomId] });
+        const entry = await this.roomQueueEntriesRepository.findByIdWithAssignment(queueEntryId, tx);
+        if (!entry || entry.roomId !== hint.roomId || entry.visitAssignmentId !== hint.visitAssignmentId) {
+          throw new NotFoundException('RoomQueueEntry đã thay đổi hoặc không tồn tại');
+        }
+        this.assertCanReorder(entry.visitAssignment.status);
+        if (entry.roomId !== entry.visitAssignment.roomId) throw new BadRequestException('Hàng đợi không nhất quán');
+        let newPosition: number;
+        if (targetQueueEntryId !== undefined) {
+          const target = await this.roomQueueEntriesRepository.findByIdWithAssignment(targetQueueEntryId, tx);
+          if (!target) throw new NotFoundException('RoomQueueEntry đích không tồn tại');
+          if (entry.roomId !== target.roomId || target.visitAssignment.roomId !== target.roomId) {
+            throw new BadRequestException('2 entry phải cùng thuộc 1 phòng khám');
+          }
+          const next = await this.roomQueueEntriesRepository.findNextAfter(target.roomId, target.position, tx);
+          newPosition = next ? (target.position + next.position) / 2 : target.position + 1;
+          if (!Number.isFinite(newPosition) || newPosition <= target.position || (next && newPosition >= next.position)) {
+            throw new BadRequestException('Không còn khoảng cách vị trí hợp lệ để chèn');
+          }
+        } else {
+          const min = await this.roomQueueEntriesRepository.getMinPosition(entry.roomId, tx);
+          newPosition = (min ?? entry.position) - 1;
+          if (!Number.isFinite(newPosition) || newPosition >= (min ?? entry.position)) {
+            throw new BadRequestException('Không còn khoảng cách vị trí hợp lệ để chèn');
+          }
+        }
+        await this.roomQueueEntriesRepository.updatePosition(queueEntryId, newPosition, tx);
+        await this.activityLogService.log({
+          userId: adminUserId,
+          action: targetQueueEntryId === undefined ? AuditAction.ROOM_QUEUE_MOVE_TO_FRONT : AuditAction.ROOM_QUEUE_MOVE_AFTER,
+          entity: 'RoomQueueEntry', entityId: String(queueEntryId),
+          metadata: { roomId: entry.roomId, queueEntryId, oldPosition: entry.position, newPosition,
+            ...(targetQueueEntryId === undefined ? {} : {afterQueueEntryId: targetQueueEntryId}) },
+        }, tx);
+        return entry.roomId;
+      });
     });
+    await notifyLifecycle('room queue event', () => this.eventEmitter.emitAsync(ROOM_QUEUE_UPDATED_EVENT, new RoomQueueUpdatedEvent(roomId)));
   }
 
   private assertCanReorder(status: AssignmentStatus): void {
@@ -131,7 +120,8 @@ export class AdminQueueService {
     }
     if (
       status === AssignmentStatus.COMPLETED ||
-      status === AssignmentStatus.CANCELLED
+      status === AssignmentStatus.CANCELLED ||
+      status === AssignmentStatus.EXPIRED
     ) {
       throw new BadRequestException(
         "Không thể đổi vị trí bệnh nhân đã rời hàng đợi",
@@ -139,20 +129,4 @@ export class AdminQueueService {
     }
   }
 
-  private async logAndBroadcast(
-    adminUserId: string,
-    action: AuditActionCode,
-    roomId: number,
-    metadata: Record<string, unknown>,
-  ): Promise<void> {
-    await this.activityLogService.log({
-      userId: adminUserId,
-      action,
-      entity: "RoomQueueEntry",
-      entityId: String(metadata.queueEntryId),
-      metadata: { roomId, ...metadata },
-    });
-
-    this.eventEmitter.emit(ROOM_QUEUE_UPDATED_EVENT, new RoomQueueUpdatedEvent(roomId));
-  }
 }

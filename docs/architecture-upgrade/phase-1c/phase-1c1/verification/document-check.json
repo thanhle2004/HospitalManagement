@@ -1,0 +1,11 @@
+{
+  "reports": 18,
+  "adrs": 9,
+  "mermaidBlocks": 6,
+  "brokenLinks": [],
+  "missingRace": [],
+  "missingApproval": [],
+  "missingGates": [],
+  "incompleteAdrs": [],
+  "scopeUnchanged": true
+}

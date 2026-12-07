@@ -54,6 +54,7 @@ enum VisitStatus {
   IN_PROGRESS
   COMPLETED
   CANCELLED
+  SUSPENDED
 }
 
 // [SỬA §7] VisitStep.status và VisitAssignment.status là 2 state machine
@@ -82,6 +83,7 @@ enum AssignmentStatus {
   IN_PROGRESS
   COMPLETED
   CANCELLED
+  EXPIRED
 }
 
 enum RoutingStatus {
@@ -646,6 +648,8 @@ model Visit {
   flowId    Int    @map("flow_id")
 
   status VisitStatus @default(CREATED)
+  suspendedAt DateTime? @map("suspended_at") @db.DateTime(3)
+  lifecycleVersion Int @default(0) @map("lifecycle_version")
 
   // [MỚI — Simulator Phase 0] Đánh dấu Visit tổng hợp, tách riêng khỏi
   // Patient.simulationRunId vì lý thuyết 1 Visit tổng hợp luôn thuộc 1 Patient
@@ -735,6 +739,8 @@ model VisitAssignment {
   doctorId    String? @map("doctor_id") @db.Char(36)
 
   status AssignmentStatus @default(WAITING)
+  checkInDeadlineAt DateTime? @map("check_in_deadline_at") @db.DateTime(3)
+  expiredAt DateTime? @map("expired_at") @db.DateTime(3)
 
   // Chỉ có giá trị khi status = CANCELLED — phân biệt no-show, rời hàng tự
   // nguyện, can thiệp thủ công, lỗi hệ thống (§11.1, §11.4).
@@ -764,6 +770,7 @@ model VisitAssignment {
   @@index([roomId, status])
   @@index([doctorId, status])
   @@index([visitStepId])
+  @@index([status, checkInDeadlineAt, id])
   @@map("visit_assignments")
 }
 
@@ -806,6 +813,9 @@ model RoutingQueue {
   visitStepId Int @id @map("visit_step_id")
 
   status RoutingStatus @default(PENDING)
+  version Int @default(0)
+  lastAttemptAt DateTime? @map("last_attempt_at") @db.DateTime(3)
+  nextAttemptAt DateTime? @map("next_attempt_at") @db.DateTime(3)
 
   retryCount Int @default(0) @map("retry_count")
 
@@ -816,6 +826,7 @@ model RoutingQueue {
   visitStep VisitStep @relation(fields: [visitStepId], references: [id], onDelete: Cascade)
 
   @@index([status])
+  @@index([status, nextAttemptAt, visitStepId])
   @@map("routing_queues")
 }
 
@@ -999,4 +1010,14 @@ model SimulationRoomLease {
 
   @@index([runId])
   @@map("simulation_room_leases")
+}
+
+model LifecyclePolicyConfig {
+  id Int @id
+  checkInDeadlineSeconds Int @default(600) @map("check_in_deadline_seconds")
+  policyEnabled Boolean @default(false) @map("policy_enabled")
+  expirationSchedulerEnabled Boolean @default(false) @map("expiration_scheduler_enabled")
+  version Int @default(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+  @@map("lifecycle_policy_config")
 }

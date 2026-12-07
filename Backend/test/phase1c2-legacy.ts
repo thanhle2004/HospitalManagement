@@ -1,0 +1,32 @@
+import {PrismaClient,Prisma} from '@prisma/client';
+import * as assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+import {prepareLegacyAssignment} from '../src/modules/visits/legacy-lifecycle-preparation';
+const url=process.env.PHASE1C2_DATABASE_URL;
+if(!url)throw Error('Explicit test URL required');
+const u=new URL(url);
+if(u.hostname!=='127.0.0.1'||u.port!=='33372'||u.pathname!=='/hospital_phase1c2_upgrade'||u.username!=='phase1c2_test')throw Error('Disposable identity required');
+const db=new PrismaClient({datasources:{db:{url}}});
+async function main(){
+  const [identity]=await db.$queryRaw<Array<{port:bigint;serverId:bigint;dataDir:string}>>`SELECT @@port AS port,@@server_id AS serverId,@@datadir AS dataDir`;
+  assert.equal(Number(identity.port),33372);assert.equal(Number(identity.serverId),13202);assert.match(identity.dataDir,/[\\/]phase1c2-mysql[\\/]$/);
+  const a=await db.visitAssignment.findFirstOrThrow({where:{status:'WAITING',checkInDeadlineAt:null},include:{qrToken:true}});
+  const activationAt=new Date();
+  await db.visitToken.deleteMany({where:{visitAssignmentId:a.id}});
+  const run=(replaceQr:boolean)=>db.$transaction(tx=>prepareLegacyAssignment(tx,{assignmentId:a.id,activationAt,replaceQr,noticeReference:'Disposable rehearsal notice'}),{isolationLevel:Prisma.TransactionIsolationLevel.ReadCommitted});
+  assert.equal((await run(false)).disposition,'QR_COHORT_DEFERRED');
+  assert.equal((await db.visitAssignment.findUniqueOrThrow({where:{id:a.id}})).checkInDeadlineAt,null);
+  assert.equal((await run(true)).disposition,'QR_REPLACED');
+  const prepared=await db.visitAssignment.findUniqueOrThrow({where:{id:a.id},include:{qrToken:true}});
+  assert.equal(prepared.checkInDeadlineAt!.getTime(),activationAt.getTime()+600000);
+  assert(prepared.qrToken!.expiresAt>=prepared.checkInDeadlineAt!);
+  assert.equal((await run(true)).disposition,'ALREADY_PREPARED');
+  const repeated=await db.visitAssignment.findUniqueOrThrow({where:{id:a.id},include:{qrToken:true}});
+  assert.deepEqual(repeated,prepared);
+  assert.equal(await db.activityLog.count({where:{action:'LIFECYCLE_LEGACY_PREPARED',entityId:String(a.id)}}),1);
+  const policy=await db.lifecyclePolicyConfig.findUniqueOrThrow({where:{id:1}});
+  assert.equal(policy.policyEnabled,false);assert.equal(policy.expirationSchedulerEnabled,false);
+  writeFileSync('../docs/architecture-upgrade/phase-1c/phase-1c2/verification/legacy-preparation-result.json',JSON.stringify({result:'PASS',cases:['missing QR deferral','explicit replacement','600-second grace','immutable repeated preparation','single durable receipt','flags remain OFF'],notTested:['synthetic marker fixtures','complete legacy matrix','activation prerequisites']},null,2));
+  console.log('PASS: six legacy preparation assertions');
+}
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>db.$disconnect());

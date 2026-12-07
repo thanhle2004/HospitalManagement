@@ -24,6 +24,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const request = ctx.getRequest<RequestWithContext>();
     const requestId = getRequestId(request);
 
+    let code: string | undefined;
     let status = HttpStatus.INTERNAL_SERVER_ERROR;
     let message: string | string[] = 'Đã xảy ra lỗi không xác định';
 
@@ -35,6 +36,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
         message = res;
       } else {
         const body = res as Record<string, unknown>;
+        const lifecycleCodes = new Set(['INVALID_REQUEST','AUTHENTICATION_REQUIRED','PERMISSION_DENIED','VISIT_NOT_FOUND','STALE_LIFECYCLE_VERSION','VISIT_NOT_SUSPENDED','VISIT_TERMINAL','EXAM_ALREADY_STARTED','EXAM_IN_PROGRESS','CLINICAL_HISTORY_UNVERIFIED','LIFECYCLE_INTEGRITY_CONFLICT','CONFIG_VERSION_CONFLICT','LIFECYCLE_BUSY','POLICY_NOT_READY','ASSIGNMENT_DEADLINE_EXPIRED']);
+        if(typeof body.code==='string' && lifecycleCodes.has(body.code)) code=body.code;
         // ZodValidationException (nestjs-zod) trả về:
         // { statusCode, message: "Validation failed", errors: ZodIssue[] }
         // Lấy chi tiết từng field thay vì chỉ message chung chung "Validation failed".
@@ -87,8 +90,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
       );
     }
 
+    if(code) response.setHeader('Cache-Control','no-store');
     response.status(status).json({
       success: false,
+      ...(code ? {code} : {}),
       statusCode: status,
       requestId,
       path: request.url,

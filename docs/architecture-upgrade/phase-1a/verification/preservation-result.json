@@ -1,0 +1,13 @@
+{
+  "checked": 37063,
+  "changed": [
+    "Backend/src/modules/check-in/check-in.controller.ts",
+    "Backend/src/modules/check-in/check-in.phase0.spec.ts",
+    "Backend/src/modules/check-in/check-in.service.spec.ts",
+    "Backend/src/modules/check-in/check-in.service.ts",
+    "Backend/src/modules/routing/repositories/visit-tokens.repository.ts"
+  ],
+  "added": [
+    "Backend/src/modules/check-in/check-in.idempotency.spec.ts"
+  ]
+}

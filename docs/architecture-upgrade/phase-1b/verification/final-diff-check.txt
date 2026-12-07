@@ -1,0 +1,17 @@
+warning: in the working copy of 'Backend/src/modules/admin-queue/admin-queue.service.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/admin-queue/admin-queue.service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/check-in/check-in.service.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/check-in/check-in.service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/devices/devices.service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/doctor-assignments/doctor-assignments.service.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/doctor-assignments/doctor-assignments.service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/doctor/doctor.controller.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/doctor/doctor.service.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/doctor/doctor.service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/routing/routing-engine.service.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/routing/routing-engine.service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/simulation/fixtures/simulation-fixtures.service.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/simulation/fixtures/simulation-fixtures.service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/visits/visits.service.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/modules/visits/visits.service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Backend/src/prisma/prisma.service.ts', LF will be replaced by CRLF the next time Git touches it

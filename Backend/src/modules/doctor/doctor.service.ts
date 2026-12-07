@@ -1,11 +1,13 @@
+import { lockLifecycle, retryLifecycle, LifecycleContention, notifyLifecycle } from '../../prisma/lifecycle-locks';
 import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { AssignmentStatus, VisitStepStatus } from '@prisma/client';
+import { AssignmentStatus, Prisma, UserStatus, VisitStatus } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { DoctorAssignmentsRepository } from '../doctor-assignments/repositories/doctor-assignments.repository';
 import { VisitAssignmentsRepository } from '../routing/repositories/visit-assignments.repository';
@@ -27,10 +29,6 @@ import {
   RoomQueueUpdatedEvent,
 } from '../check-in/events/room-queue-updated.event';
 
-/** Ném ra khi optimistic lock trên RoomRuntime bị conflict — báo hiệu cần retry, không phải lỗi nghiệp vụ */
-class OptimisticLockConflictError extends Error {}
-
-const MAX_LOCK_RETRY_ATTEMPTS = 3;
 
 @Injectable()
 export class DoctorService {
@@ -58,26 +56,24 @@ export class DoctorService {
   async confirmDutyRoom(
     doctorId: string,
     assignmentId: number,
+    tokenVersion?: number,
   ): Promise<DoctorAssignmentResponseDto> {
-    const assignment = await this.doctorAssignmentsRepository.findById(assignmentId);
-    if (!assignment || assignment.doctorId !== doctorId) {
-      throw new NotFoundException(`Ca trực #${assignmentId} không tồn tại`);
-    }
-
-    const now = new Date();
-    if (assignment.startTime > now) {
-      throw new ConflictException('Ca trực chưa bắt đầu');
-    }
-    if (assignment.endTime && assignment.endTime <= now) {
-      throw new ConflictException('Ca trực đã kết thúc');
-    }
-
-    if (!assignment.roomConfirmedAt) {
-      await this.doctorAssignmentsRepository.confirmRoom(assignmentId, now);
-    }
-
-    const confirmed = await this.doctorAssignmentsRepository.findById(assignmentId);
-    return DoctorAssignmentsMapper.toResponseDto(confirmed!);
+    return retryLifecycle(async () => {
+      const hint = await this.doctorAssignmentsRepository.findById(assignmentId);
+      if (!hint) throw new NotFoundException('Ca trực không tồn tại');
+      return this.prisma.transaction(async tx => {
+        await lockLifecycle(tx, {rooms:[hint.roomId], users:[doctorId], duties:[assignmentId]});
+        await this.assertCurrentDoctor(doctorId, tx, tokenVersion);
+        const assignment = await this.doctorAssignmentsRepository.findById(assignmentId, tx);
+        if (!assignment || assignment.doctorId !== doctorId || assignment.roomId !== hint.roomId) throw new NotFoundException('Ca trực không tồn tại');
+        const now = new Date();
+        if (assignment.startTime > now) throw new ConflictException('Ca trực chưa bắt đầu');
+        if (assignment.endTime && assignment.endTime <= now) throw new ConflictException('Ca trực đã kết thúc');
+        if (!assignment.roomConfirmedAt) await this.doctorAssignmentsRepository.confirmRoom(assignmentId, now, tx);
+        const confirmed = await this.doctorAssignmentsRepository.findById(assignmentId, tx);
+        return DoctorAssignmentsMapper.toResponseDto(confirmed!);
+      });
+    });
   }
 
   /** §4 "Xem danh sách bệnh nhân đang chờ tại phòng khám được phân công" */
@@ -113,199 +109,75 @@ export class DoctorService {
     }));
   }
 
-  /** §4 "Bắt đầu ... quá trình khám bệnh" */
-  async startExam(
-    doctorId: string,
-    visitAssignmentId: number,
-  ): Promise<ExamActionResponseDto> {
-    const assignment = await this.visitAssignmentsRepository.findByIdWithStep(
-      visitAssignmentId,
-    );
-    if (!assignment) {
-      throw new NotFoundException(`VisitAssignment #${visitAssignmentId} không tồn tại`);
-    }
-    if (assignment.status !== AssignmentStatus.CHECKED_IN) {
-      throw new ConflictException(
-        `Assignment đang ở trạng thái ${assignment.status}, phải là CHECKED_IN mới bắt đầu khám được`,
-      );
-    }
-
-    await this.assertDoctorOnDutyAtRoom(doctorId, assignment.roomId);
-    await this.roomRuntimeRepository.ensureExists(assignment.roomId);
-
-    for (let attempt = 0; attempt < MAX_LOCK_RETRY_ATTEMPTS; attempt++) {
-      const runtime = await this.roomRuntimeRepository.findByRoomId(assignment.roomId);
-      if (runtime?.currentVisitAssignmentId) {
-        throw new ConflictException(
-          'Phòng đang khám 1 bệnh nhân khác — hoàn thành ca đó trước',
-        );
-      }
-
-      try {
-        await this.prisma.transaction(async (tx) => {
-          const claimed = await this.roomRuntimeRepository.trySetCurrentAssignment(
-            assignment.roomId,
-            visitAssignmentId,
-            runtime!.version,
-            tx,
-          );
-          if (!claimed) {
-            throw new OptimisticLockConflictError();
-          }
-
-          await this.visitAssignmentsRepository.updateStatus(
-            visitAssignmentId,
-            AssignmentStatus.IN_PROGRESS,
-            { startedAt: new Date(), doctorId },
-            tx,
-          );
-          await this.visitStepsRepository.updateStatus(
-            assignment.visitStep.id,
-            VisitStepStatus.IN_PROGRESS,
-            {},
-            tx,
-          );
-        });
-
-        // [Phase 9] Patient/Doctor thấy status đổi IN_PROGRESS qua WebSocket
-        this.eventEmitter.emit(
-          VISIT_UPDATED_EVENT,
-          new VisitUpdatedEvent(assignment.visitStep.visitId),
-        );
-
-        return { visitAssignmentId, status: AssignmentStatus.IN_PROGRESS };
-      } catch (err) {
-        if (err instanceof OptimisticLockConflictError) {
-          continue; // phòng vừa bị 1 tiến trình khác claim — thử lại
-        }
-        throw err;
-      }
-    }
-
-    throw new ConflictException(
-      'Không thể bắt đầu khám do xung đột đồng thời — vui lòng thử lại',
-    );
+  async startExam(doctorId: string, visitAssignmentId: number, tokenVersion?: number): Promise<ExamActionResponseDto> {
+    await this.transitionExam(doctorId, visitAssignmentId, false, tokenVersion);
+    return {visitAssignmentId, status:AssignmentStatus.IN_PROGRESS};
   }
 
-  /**
-   * §4 "... và kết thúc quá trình khám bệnh". Sau khi hoàn thành, tự động
-   * chạy lại dependency resolution (§7 Bước 8) để mở khoá các bước kế tiếp.
-   */
-  async completeExam(
-    doctorId: string,
-    visitAssignmentId: number,
-  ): Promise<ExamActionResponseDto> {
-    const assignment = await this.visitAssignmentsRepository.findByIdWithStep(
-      visitAssignmentId,
-    );
-    if (!assignment) {
-      throw new NotFoundException(`VisitAssignment #${visitAssignmentId} không tồn tại`);
-    }
-    if (assignment.status !== AssignmentStatus.IN_PROGRESS) {
-      throw new ConflictException(
-        `Assignment đang ở trạng thái ${assignment.status}, phải là IN_PROGRESS mới hoàn thành được`,
-      );
-    }
-
-    await this.assertDoctorOnDutyAtRoom(doctorId, assignment.roomId);
-
-    // [Phase 3 — bugfix, xem docs/simulator-architecture.md §2.3/§5.1] BẢN
-    // GỐC gọi trySetCurrentAssignment() để giải phóng RoomRuntime nhưng bỏ
-    // qua giá trị boolean trả về. Nếu version đã đổi giữa lúc đọc runtime và
-    // lúc ghi (1 tiến trình khác chạm vào RoomRuntime của phòng này ở giữa),
-    // CAS thất bại ÂM THẦM — RoomRuntime.currentVisitAssignmentId tiếp tục
-    // trỏ vào assignment VỪA COMPLETED, khiến startExam() tiếp theo cho
-    // phòng này báo "đang bận" MÃI MÃI dù không còn ai đang khám thật. Fix:
-    // bọc theo đúng pattern retry đã có sẵn ở startExam() — CAS thất bại thì
-    // thử lại toàn bộ transaction (đọc lại version mới), không âm thầm bỏ
-    // qua.
-    for (let attempt = 0; attempt < MAX_LOCK_RETRY_ATTEMPTS; attempt++) {
-      try {
-        const readyStepIds = await this.prisma.transaction(async (tx) => {
-          const now = new Date();
-
-          await this.visitAssignmentsRepository.updateStatus(
-            visitAssignmentId,
-            AssignmentStatus.COMPLETED,
-            { completedAt: now },
-            tx,
-          );
-          await this.visitStepsRepository.updateStatus(
-            assignment.visitStep.id,
-            VisitStepStatus.COMPLETED,
-            { completedAt: now },
-            tx,
-          );
-          await this.roomQueueEntriesRepository.deleteByVisitAssignment(
-            visitAssignmentId,
-            tx,
-          );
-
-          // Giải phóng RoomRuntime — chỉ clear nếu đúng assignment này đang chiếm giữ
-          const runtime = await this.roomRuntimeRepository.findByRoomId(
-            assignment.roomId,
-            tx,
-          );
-          if (runtime?.currentVisitAssignmentId === visitAssignmentId) {
-            const claimed = await this.roomRuntimeRepository.trySetCurrentAssignment(
-              assignment.roomId,
-              null,
-              runtime.version,
-              tx,
-            );
-            if (!claimed) {
-              throw new OptimisticLockConflictError();
-            }
-          }
-
-          return this.visitsService.resolveDependenciesAndCheckCompletion(
-            assignment.visitStep.visitId,
-            tx,
-          );
-        });
-
-        for (const stepId of readyStepIds) {
-          this.eventEmitter.emit(VISIT_STEP_READY_EVENT, new VisitStepReadyEvent(stepId));
-        }
-        // The remaining independent READY steps may not have transitioned in
-        // this completion, so request another Visit-level routing decision.
-        if (readyStepIds.length === 0) {
-          this.eventEmitter.emit(
-            VISIT_STEP_READY_EVENT,
-            new VisitStepReadyEvent(assignment.visitStep.id),
-          );
-        }
-        this.eventEmitter.emit(
-          VISIT_UPDATED_EVENT,
-          new VisitUpdatedEvent(assignment.visitStep.visitId),
-        );
-        this.eventEmitter.emit(
-          ROOM_QUEUE_UPDATED_EVENT,
-          new RoomQueueUpdatedEvent(assignment.roomId),
-        );
-
-        return { visitAssignmentId, status: AssignmentStatus.COMPLETED };
-      } catch (err) {
-        if (err instanceof OptimisticLockConflictError) {
-          continue; // RoomRuntime vừa bị 1 tiến trình khác chạm vào — đọc lại version mới rồi thử lại
-        }
-        throw err;
-      }
-    }
-
-    throw new ConflictException(
-      'Không thể hoàn thành khám do xung đột đồng thời khi giải phóng phòng — vui lòng thử lại',
-    );
+  async completeExam(doctorId: string, visitAssignmentId: number, tokenVersion?: number): Promise<ExamActionResponseDto> {
+    await this.transitionExam(doctorId, visitAssignmentId, true, tokenVersion);
+    return {visitAssignmentId, status:AssignmentStatus.COMPLETED};
   }
 
-  private async assertDoctorOnDutyAtRoom(doctorId: string, roomId: number): Promise<void> {
-    const activeRoomIds = await this.doctorAssignmentsRepository.findActiveRoomIdsForDoctor(
-      doctorId,
-    );
-    if (!activeRoomIds.includes(roomId)) {
-      throw new ForbiddenException(
-        'Bạn chưa xác nhận có mặt tại phòng trực được phân công',
-      );
+  private async transitionExam(doctorId: string, id: number, complete: boolean, tokenVersion?: number): Promise<void> {
+    const outcome = await retryLifecycle(async () => {
+      const hint = await this.visitAssignmentsRepository.findByIdWithStep(id);
+      if (!hint) throw new NotFoundException('VisitAssignment không tồn tại');
+      return this.prisma.transaction(async tx => {
+        await lockLifecycle(tx, {visits:[hint.visitStep.visitId], rooms:[hint.roomId], users:[doctorId],
+          runtimes:[hint.roomId], steps:[hint.visitStep.id], assignments:[id], queueAssignments:[id]});
+        await this.assertCurrentDoctor(doctorId, tx, tokenVersion);
+        await this.assertDoctorOnDutyAtRoom(doctorId, hint.roomId, tx);
+        const assignment = await this.visitAssignmentsRepository.findByIdWithStep(id, tx);
+        if (!assignment || assignment.roomId !== hint.roomId || assignment.visitStep.id !== hint.visitStep.id || assignment.visitStep.visitId !== hint.visitStep.visitId) throw new LifecycleContention('Assignment identity changed');
+        const visit = await tx.visit.findUnique({where:{id:assignment.visitStep.visitId}});
+        if (!visit || visit.status === VisitStatus.CANCELLED || visit.status === VisitStatus.COMPLETED || visit.status === VisitStatus.SUSPENDED) throw new ConflictException('Visit đã kết thúc');
+        const expected = complete ? AssignmentStatus.IN_PROGRESS : AssignmentStatus.CHECKED_IN;
+        if (assignment.status !== expected || assignment.visitStep.status !== expected) throw new ConflictException('Trạng thái lượt khám không còn cho phép thao tác này');
+        const queue = await tx.roomQueueEntry.findUnique({where:{visitAssignmentId:id}});
+        if (!queue || queue.roomId !== assignment.roomId) throw new ConflictException('Hàng đợi không nhất quán');
+        await this.roomRuntimeRepository.ensureExists(assignment.roomId, tx);
+        const runtime = await this.roomRuntimeRepository.findByRoomId(assignment.roomId, tx);
+        if (!runtime || (complete ? runtime.currentVisitAssignmentId !== id : runtime.currentVisitAssignmentId !== null)) throw new ConflictException('Phòng đang khám 1 bệnh nhân khác hoặc trạng thái phòng không nhất quán');
+        if (!complete && await tx.visitAssignment.count({where:{roomId:assignment.roomId,status:AssignmentStatus.IN_PROGRESS}})) throw new ConflictException('Phòng đang khám 1 bệnh nhân khác');
+        const claimed = await this.roomRuntimeRepository.trySetCurrentAssignment(assignment.roomId, complete ? null : id, runtime.version, tx);
+        if (!claimed) throw new LifecycleContention('Runtime version changed');
+        const now = new Date();
+        const status = complete ? AssignmentStatus.COMPLETED : AssignmentStatus.IN_PROGRESS;
+        const a = await tx.visitAssignment.updateMany({where:{id,status:expected},data:{status,...(complete ? {completedAt:now} : {startedAt:now,doctorId})}});
+        const step = await tx.visitStep.updateMany({where:{id:assignment.visitStep.id,status:expected},data:{status,...(complete ? {completedAt:now} : {})}});
+        if (a.count !== 1 || step.count !== 1) throw new LifecycleContention('Lifecycle claim changed');
+        let readyStepIds: number[] = [];
+        if (complete) {
+          await this.roomQueueEntriesRepository.deleteByVisitAssignment(id, tx);
+          readyStepIds = await this.visitsService.resolveDependenciesAndCheckCompletion(assignment.visitStep.visitId, tx);
+        }
+        return {visitId:assignment.visitStep.visitId, roomId:assignment.roomId, stepId:assignment.visitStep.id, readyStepIds};
+      });
+    }, () => new ConflictException('Xung đột đồng thời — vui lòng thử lại'));
+    await notifyLifecycle('visit event', () => this.eventEmitter.emitAsync(VISIT_UPDATED_EVENT, new VisitUpdatedEvent(outcome.visitId)));
+    if (complete) {
+      await notifyLifecycle('room queue event', () => this.eventEmitter.emitAsync(ROOM_QUEUE_UPDATED_EVENT, new RoomQueueUpdatedEvent(outcome.roomId)));
+      // Business follow-up, NOT telemetry. Completion has already committed;
+      // pending routing rows/cron retain the existing recovery boundary.
+      try {
+        for (const stepId of outcome.readyStepIds.length ? outcome.readyStepIds : [outcome.stepId]) {
+          await this.eventEmitter.emitAsync(VISIT_STEP_READY_EVENT, new VisitStepReadyEvent(stepId));
+        }
+      } catch (error) {
+        new Logger(DoctorService.name).error('Examination committed; routing follow-up failed. Pending routing requires recovery.');
+        throw error;
+      }
     }
+  }
+
+  private async assertCurrentDoctor(doctorId: string, tx: Prisma.TransactionClient, tokenVersion?: number): Promise<void> {
+    const user = await tx.user.findUnique({where:{id:doctorId}});
+    if (!user || user.status !== UserStatus.ACTIVE || (tokenVersion !== undefined && user.tokenVersion !== tokenVersion)) throw new ForbiddenException('Tài khoản không còn được phép thực hiện thao tác');
+  }
+
+  private async assertDoctorOnDutyAtRoom(doctorId: string, roomId: number, tx: Prisma.TransactionClient): Promise<void> {
+    const rooms = await this.doctorAssignmentsRepository.findActiveRoomIdsForDoctor(doctorId, tx);
+    if (!rooms.includes(roomId)) throw new ForbiddenException('Bạn chưa xác nhận có mặt tại phòng trực được phân công');
   }
 }

@@ -1,0 +1,117 @@
+{
+  "visits": [
+    {
+      "id": "1a799880-e373-49cc-9e31-317a0cb518c6",
+      "status": "CANCELLED",
+      "startedAt": null
+    },
+    {
+      "id": "21c20ab2-a5c6-4856-84ab-1321b4c70ba9",
+      "status": "WAITING",
+      "startedAt": null
+    },
+    {
+      "id": "21ec2fde-ac13-414c-87e0-0e6fd160412c",
+      "status": "WAITING",
+      "startedAt": null
+    },
+    {
+      "id": "2ca8b727-68c1-49d8-9c88-4e4988ed5e70",
+      "status": "WAITING",
+      "startedAt": null
+    },
+    {
+      "id": "8033b872-004d-4396-83a9-287a921c391b",
+      "status": "WAITING",
+      "startedAt": null
+    },
+    {
+      "id": "971b9358-c52e-443d-9a24-fd55c8623152",
+      "status": "WAITING",
+      "startedAt": null
+    },
+    {
+      "id": "9dec2d53-d7fe-4f8f-bc50-ce07fd0bde74",
+      "status": "WAITING",
+      "startedAt": null
+    },
+    {
+      "id": "f91feb78-a7bb-48a8-be68-4be3cb8ec3e9",
+      "status": "WAITING",
+      "startedAt": null
+    },
+    {
+      "id": "fb207056-75a8-48d0-91ee-e9d0a26df196",
+      "status": "WAITING",
+      "startedAt": null
+    },
+    {
+      "id": "fbcb7357-d6a9-4450-bfb4-c4d9e0a46ca9",
+      "status": "COMPLETED",
+      "startedAt": null
+    }
+  ],
+  "assignments": [
+    {
+      "id": 1,
+      "status": "WAITING",
+      "startedAt": null,
+      "completedAt": null
+    },
+    {
+      "id": 2,
+      "status": "WAITING",
+      "startedAt": null,
+      "completedAt": null
+    },
+    {
+      "id": 3,
+      "status": "WAITING",
+      "startedAt": null,
+      "completedAt": null
+    },
+    {
+      "id": 4,
+      "status": "CHECKED_IN",
+      "startedAt": null,
+      "completedAt": null
+    },
+    {
+      "id": 5,
+      "status": "IN_PROGRESS",
+      "startedAt": "2026-12-01T03:08:23.803Z",
+      "completedAt": null
+    },
+    {
+      "id": 6,
+      "status": "COMPLETED",
+      "startedAt": "2026-12-01T03:08:23.873Z",
+      "completedAt": "2026-12-01T03:08:23.873Z"
+    },
+    {
+      "id": 7,
+      "status": "CANCELLED",
+      "startedAt": null,
+      "completedAt": null
+    }
+  ],
+  "queues": [
+    {
+      "visitStepId": 8,
+      "status": "PENDING",
+      "retryCount": 0,
+      "enqueueAt": "2026-12-01T03:08:24.056Z",
+      "processingAt": null,
+      "lastError": null
+    },
+    {
+      "visitStepId": 9,
+      "status": "FAILED",
+      "retryCount": 5,
+      "enqueueAt": "2026-12-01T03:08:24.115Z",
+      "processingAt": null,
+      "lastError": null
+    }
+  ],
+  "tokenCount": 6
+}

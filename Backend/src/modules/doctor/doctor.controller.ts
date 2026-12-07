@@ -29,7 +29,7 @@ export class DoctorController {
     @CurrentUser() user: JwtPayload,
     @Param('id', ParseIntPipe) id: number,
   ) {
-    return this.doctorService.confirmDutyRoom(user.sub, id);
+    return this.doctorService.confirmDutyRoom(user.sub, id, user.tokenVersion ?? 0);
   }
 
   @Get('queue')
@@ -48,7 +48,7 @@ export class DoctorController {
     @CurrentUser() user: JwtPayload,
     @Param('id', ParseIntPipe) id: number,
   ) {
-    return this.doctorService.startExam(user.sub, id);
+    return this.doctorService.startExam(user.sub, id, user.tokenVersion ?? 0);
   }
 
   @Post('visit-assignments/:id/complete')
@@ -58,6 +58,6 @@ export class DoctorController {
     @CurrentUser() user: JwtPayload,
     @Param('id', ParseIntPipe) id: number,
   ) {
-    return this.doctorService.completeExam(user.sub, id);
+    return this.doctorService.completeExam(user.sub, id, user.tokenVersion ?? 0);
   }
 }

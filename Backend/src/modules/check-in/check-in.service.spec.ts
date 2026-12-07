@@ -1,3 +1,4 @@
+import { checkInFixture } from '../../../test/check-in.fixture';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { AssignmentStatus, VisitStepStatus } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -10,176 +11,29 @@ import { CheckInLogsRepository } from './repositories/check-in-logs.repository';
 import { RoomQueueEntriesRepository } from './repositories/room-queue-entries.repository';
 
 describe('CheckInService characterization', () => {
-  it('consumes a valid room QR and enqueues the patient in one transaction', async () => {
-    const tx = {
-      transaction: 'test',
-      $queryRaw: jest.fn().mockResolvedValue([{ id: 4 }]),
-    };
-    const devicesRepository = {
-      findById: jest.fn().mockResolvedValue({ id: 'device-1', roomId: 4 }),
-      update: jest.fn().mockResolvedValue(undefined),
-    };
-    const tokenRepository = {
-      findByToken: jest.fn().mockResolvedValue({
-        id: 'token-1',
-        visitAssignmentId: 9,
-        usedAt: null,
-        expiresAt: new Date(Date.now() + 60_000),
-      }),
-      markUsed: jest.fn().mockResolvedValue(undefined),
-    };
-    const assignmentsRepository = {
-      findById: jest.fn().mockResolvedValue({
-        id: 9,
-        roomId: 4,
-        visitStepId: 12,
-        status: AssignmentStatus.WAITING,
-      }),
-      updateStatus: jest.fn().mockResolvedValue(undefined),
-    };
-    const stepsRepository = {
-      findById: jest.fn().mockResolvedValue({
-        id: 12,
-        visitId: 'visit-1',
-        status: VisitStepStatus.ASSIGNED,
-      }),
-      updateStatus: jest.fn().mockResolvedValue(undefined),
-    };
-    const queueRepository = {
-      getNextPosition: jest.fn().mockResolvedValue(2),
-      create: jest.fn().mockResolvedValue(undefined),
-    };
-    const logsRepository = { create: jest.fn().mockResolvedValue(undefined) };
-    const prisma = {
-      transaction: jest.fn(async (work: (transaction: unknown) => unknown) =>
-        work(tx),
-      ),
-    };
-    const eventEmitter = { emit: jest.fn() };
-    const service = new CheckInService(
-      devicesRepository as unknown as DevicesRepository,
-      tokenRepository as unknown as VisitTokensRepository,
-      assignmentsRepository as unknown as VisitAssignmentsRepository,
-      stepsRepository as unknown as VisitStepsRepository,
-      queueRepository as unknown as RoomQueueEntriesRepository,
-      logsRepository as unknown as CheckInLogsRepository,
-      prisma as unknown as PrismaService,
-      eventEmitter as unknown as EventEmitter2,
-    );
-
-    const result = await service.checkIn('device-1', { token: 'qr-value' });
-
-    expect(result).toEqual({
-      visitStepId: 12,
-      status: VisitStepStatus.CHECKED_IN,
-      roomId: 4,
-      queuePosition: 2,
-    });
-    expect(tokenRepository.markUsed).toHaveBeenCalledWith('token-1', tx);
-    expect(tx.$queryRaw).toHaveBeenCalledTimes(1);
-    expect(assignmentsRepository.updateStatus).toHaveBeenCalledWith(
-      9,
-      AssignmentStatus.CHECKED_IN,
-      expect.objectContaining({ checkedInAt: expect.any(Date) }),
-      tx,
-    );
-    expect(stepsRepository.updateStatus).toHaveBeenCalledWith(
-      12,
-      VisitStepStatus.CHECKED_IN,
-      {},
-      tx,
-    );
-    expect(queueRepository.create).toHaveBeenCalled();
-    expect(logsRepository.create).toHaveBeenCalledWith(
-      expect.objectContaining({ success: true }),
-      tx,
-    );
+  it('consumes and enqueues atomically', async () => {
+    const f = checkInFixture();
+    await expect(f.service.checkIn('device-1', { token: 'opaque' }, 0)).resolves.toEqual({visitStepId:12,status:'CHECKED_IN',roomId:4,queuePosition:2});
+    expect(f.state.assignment.status).toBe('CHECKED_IN');
+    expect(f.state.step.status).toBe('CHECKED_IN');
+    expect(f.state.token.usedAt).toEqual(f.state.assignment.checkedInAt);
+    expect(f.logs.create).toHaveBeenCalledWith(expect.objectContaining({success:true}),f.tx);
   });
 
-  it('serializes concurrent check-ins in one room so queue positions stay unique and no patient is lost', async () => {
-    const devicesRepository = {
-      findById: jest.fn().mockResolvedValue({ id: 'device-1', roomId: 4 }),
-      update: jest.fn().mockResolvedValue(undefined),
-    };
-    const tokenRepository = {
-      findByToken: jest.fn(async (token: string) => ({
-        id: `token-${token.slice(-1)}`,
-        visitAssignmentId: Number(token.slice(-1)),
-        usedAt: null,
-        expiresAt: new Date(Date.now() + 60_000),
-      })),
-      markUsed: jest.fn().mockResolvedValue(undefined),
-    };
-    const assignmentsRepository = {
-      findById: jest.fn(async (id: number) => ({
-        id,
-        roomId: 4,
-        visitStepId: 10 + id,
-        status: AssignmentStatus.WAITING,
-      })),
-      updateStatus: jest.fn().mockResolvedValue(undefined),
-    };
-    const stepsRepository = {
-      findById: jest.fn(async (id: number) => ({
-        id,
-        visitId: `visit-${id}`,
-        status: VisitStepStatus.ASSIGNED,
-      })),
-      updateStatus: jest.fn().mockResolvedValue(undefined),
-    };
-
-    const positions: number[] = [];
-    const queueRepository = {
-      getNextPosition: jest.fn(async () => (positions.length === 0 ? 1 : Math.max(...positions) + 1)),
-      create: jest.fn(async (data: { position: number }) => {
-        // Yield once to make the original unlocked max+1 race deterministic.
-        await Promise.resolve();
-        positions.push(data.position);
-      }),
-    };
-    const logsRepository = { create: jest.fn().mockResolvedValue(undefined) };
-
-    // A tiny transaction/row-lock harness: every transaction starts, but its
-    // SELECT ... FOR UPDATE waits for the prior holder of room #4 to commit.
-    let roomLockTail = Promise.resolve();
-    const prisma = {
-      transaction: jest.fn(async (work: (tx: { $queryRaw: jest.Mock }) => Promise<unknown>) => {
-        const previousHolder = roomLockTail;
-        let releaseRoomLock!: () => void;
-        roomLockTail = new Promise<void>((resolve) => {
-          releaseRoomLock = resolve;
-        });
-        const tx = { $queryRaw: jest.fn(async () => previousHolder) };
-        try {
-          return await work(tx);
-        } finally {
-          releaseRoomLock();
-        }
-      }),
-    };
-    const service = new CheckInService(
-      devicesRepository as unknown as DevicesRepository,
-      tokenRepository as unknown as VisitTokensRepository,
-      assignmentsRepository as unknown as VisitAssignmentsRepository,
-      stepsRepository as unknown as VisitStepsRepository,
-      queueRepository as unknown as RoomQueueEntriesRepository,
-      logsRepository as unknown as CheckInLogsRepository,
-      prisma as unknown as PrismaService,
-      { emit: jest.fn() } as unknown as EventEmitter2,
-    );
-
-    const results = await Promise.all([
-      service.checkIn('device-1', { token: 'qr-1' }),
-      service.checkIn('device-1', { token: 'qr-2' }),
-    ]);
-
-    expect(results.map((result) => result.queuePosition).sort()).toEqual([1, 2]);
-    expect(positions.sort()).toEqual([1, 2]);
-    expect(queueRepository.create).toHaveBeenCalledTimes(2);
+  it('returns a stable sequential retry without another transition', async () => {
+    const f = checkInFixture();
+    const first = await f.service.checkIn('device-1',{token:'opaque'},0);
+    const at = f.state.assignment.checkedInAt;
+    expect(await f.service.checkIn('device-1',{token:'opaque'},0)).toEqual(first);
+    expect(f.state.assignment.checkedInAt).toEqual(at);
+    expect(f.queue.create).toHaveBeenCalledTimes(1);
+    expect(f.tokens.consumeUnused).toHaveBeenCalledTimes(1);
+    expect(f.logs.create).toHaveBeenCalledTimes(1);
   });
 
   it('cancels a no-show and atomically removes every source of phantom room load', async () => {
     const tx = {
+      $queryRaw:jest.fn().mockResolvedValue([]),
       visitStep: {
         findMany: jest.fn().mockResolvedValue([
           {
@@ -198,14 +52,15 @@ describe('CheckInService characterization', () => {
       roomRuntime: { updateMany: jest.fn().mockResolvedValue({ count: 0 }) },
       visitAssignment: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
       routingQueue: { deleteMany: jest.fn().mockResolvedValue({ count: 1 }) },
-      visit: { update: jest.fn().mockResolvedValue({}) },
+      visit: {findUnique:jest.fn().mockResolvedValue({status:'WAITING'}), update: jest.fn().mockResolvedValue({}) },
     };
     const prisma = {
+      visitAssignment:{findMany:jest.fn().mockResolvedValue([{roomId:4}])},
       transaction: jest.fn(async (work: (transaction: typeof tx) => unknown) =>
         work(tx),
       ),
     };
-    const eventEmitter = { emit: jest.fn() };
+    const eventEmitter = { emitAsync: jest.fn().mockResolvedValue([]) };
     const service = new CheckInService(
       {} as DevicesRepository,
       {} as VisitTokensRepository,

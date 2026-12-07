@@ -1,0 +1,15 @@
+# Phase 1C.3 routing recovery and final validation plan
+
+**PROPOSED — NOT EXECUTED.** Depends on approved/verified 1C.2 and O16/O17 decisions. Uses existing RoutingQueue only. No outbox, broker, distributed mutex or general architecture rewrite.
+
+| Stage | Targets/dependencies | Deliverable and verification gate | Stop/rollback |
+|---|---|---|---|
+| 1C.3.1 Queue reliability audit | routing-engine, routing-queue repository, visits resolver, doctor completion; 1C.2 schema | Confirm every READY transition writes work atomically; repair plan for orphan/PROCESSING/exhausted rows, no silent clinical repair. Gate: DB03/04 restart recovery proof | Missing durable work or unsafe legacy reconciliation blocks further rollout; keep compatible reader |
+| 1C.3.2 Bounded retry/recovery | engine/cron/process-now, queue metadata, recovery DTO/controller, audit; O16 | Central suspended/terminal/active/due/exhaustion gate; bounded batches, safe error-bookkeeping version predicates, explicit scoped reset; U12/DB02/05/06 | Stop on stale bookkeeping/limit bypass or duplicate allocation. Worker flag off; retain pending/failed records |
+| 1C.3.3 Completion contract | doctor.service/DTO contract tests, Visit lifecycle read, existing frontend client characterization; O17 | Return committed completion success with separate authoritative progress; distinguish delayed, exhausted and failed notification. Fault after commit/process kill must not lose work | Do not change error contract without approval. Revert only to compatible documented semantics, never undo clinical completion |
+| 1C.3.4 Full lifecycle validation | disposable MySQL multi-process harness, auth/security/API tests, migration rehearsal | All R01–R22 permutations, actual contention, batch/clock/response-loss tests, 10 Phase1A+43 Phase1B scenarios, simulation isolation and schema compatibility | Any illegal state/security/data-loss failure stops activation; preserve failure evidence |
+| 1C.3.5 Final Phase1 assessment | rollout/runbook/status projections/protected manifests | Typechecks/backend build/scoped lint/regression and source preservation; classify actual executed vs planned; operational exhaustion/readiness checks | No production-ready claim for untested deployment/hardware; obtain rollout authorization separately |
+
+Deferred: versioned admin reorder/Float rebalance, durable notifications, general WebSocket authorization refactor, new clinical prioritization, nurse/scanner/room display interfaces, navigation and travel-aware experiments. Existing unversioned reorder applies current relative IDs; notifications remain best effort with authoritative reads. These limitations are disclosed and do not justify broadening 1C.3.
+
+Rehearse migration deployment, feature disable and compatible rollback with existing SUSPENDED/EXPIRED data. Multi-instance verification must cover both schedulers, mixed deployment prevention and restarts. Historical research is hashed, not rerun. Final Phase 1 verdict requires actual implementation evidence; this plan does not supply it.

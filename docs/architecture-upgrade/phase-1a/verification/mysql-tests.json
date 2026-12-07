@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-25T04:39:37.421Z",
+  "identity": {
+    "dataDir": "D:\\IU IT\\Y5-S1\\Thesis\\HospitalManagement\\artifacts\\phase1a-mysql\\data\\",
+    "port": "33371",
+    "version": "8.0.41",
+    "isolation": "REPEATABLE-READ"
+  },
+  "results": [
+    {
+      "scenario": "2 simultaneous duplicate requests and lost-response retry",
+      "requests": 3,
+      "status": "PASS",
+      "assertions": "one queue, one success audit, consumed token, matching timestamps, stable response/state"
+    },
+    {
+      "scenario": "8 simultaneous duplicate requests and lost-response retry",
+      "requests": 9,
+      "status": "PASS",
+      "assertions": "one queue, one success audit, consumed token, matching timestamps, stable response/state"
+    },
+    {
+      "scenario": "8 distinct patients in one room",
+      "requests": 9,
+      "status": "PASS",
+      "assertions": "8 unique append positions, one row/audit per assignment, unchanged routing workload, fractional retry preserved"
+    },
+    {
+      "scenario": "conditional token update affects zero rows",
+      "requests": 1,
+      "status": "PASS",
+      "assertions": "real updateMany condition fails; no consumption, status, queue or successful audit"
+    },
+    {
+      "scenario": "rollback after token, status and queue writes",
+      "requests": 2,
+      "status": "PASS",
+      "assertions": "audit failure rolls back all writes; subsequent retry succeeds"
+    },
+    {
+      "scenario": "post-commit heartbeat and async listener rejection",
+      "requests": 1,
+      "status": "PASS",
+      "assertions": "successful response and committed state despite observable operational failures"
+    },
+    {
+      "scenario": "later lifecycle retries",
+      "requests": 3,
+      "status": "PASS",
+      "assertions": "IN_PROGRESS returned without rewind; COMPLETED rejects 409 without queue recreation"
+    },
+    {
+      "scenario": "expiry and deletion revocation after commit",
+      "requests": 3,
+      "status": "PASS",
+      "assertions": "expired 409, deleted 404, no duplicate successful mutation"
+    },
+    {
+      "scenario": "cross-room authorization",
+      "requests": 1,
+      "status": "PASS",
+      "assertions": "403; both assignments untouched"
+    },
+    {
+      "scenario": "committed device revocation while check-in waits for room lock",
+      "requests": 1,
+      "status": "PASS",
+      "assertions": "post-lock read rejects inactive device; no stale authorization"
+    }
+  ],
+  "cleanup": "fixture deletion and all clients disconnected"
+}

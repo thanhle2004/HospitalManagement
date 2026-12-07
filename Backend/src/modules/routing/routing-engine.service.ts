@@ -1,3 +1,6 @@
+import { lifecycleNow } from '../../prisma/lifecycle-clock';
+import { lifecycleError } from '../visits/lifecycle-policy.service';
+import { lockLifecycle, retryLifecycle, LifecycleContention, notifyLifecycle } from '../../prisma/lifecycle-locks';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
@@ -103,15 +106,18 @@ export class RoutingEngineService {
     let noEligibleRunId: string | null = null;
 
     try {
-      const transactionResult = await this.prisma.transaction(async (tx) => {
+      const transactionResult = await retryLifecycle(() => this.prisma.transaction(async (tx) => {
+        noEligibleStepIds.length = 0;
+        noEligibleRunId = null;
         // Serialize routing decisions for this Visit across application instances.
-        await tx.$queryRaw`SELECT id FROM visits WHERE id = ${visitId} FOR UPDATE`;
+        await lockLifecycle(tx, {visits:[visitId]});
 
         const visit = await this.visitsRepository.findById(visitId, tx);
         if (
           !visit ||
           visit.status === VisitStatus.COMPLETED ||
           visit.status === VisitStatus.CANCELLED ||
+          visit.status === VisitStatus.SUSPENDED ||
           (await this.visitAssignmentsRepository.countActiveByVisit(visitId, tx)) > 0
         ) {
           return null;
@@ -196,6 +202,18 @@ export class RoutingEngineService {
           );
         }
 
+        // Scoring above is observational. Serialize only the selected room;
+        // transaction-local READ COMMITTED makes these authoritative reads fresh.
+        await lockLifecycle(tx, {rooms:[selected.room.id]});
+        const [duties, devices] = await Promise.all([
+          tx.doctorAssignment.findMany({where:{roomId:selected.room.id},select:{doctorId:true}}),
+          tx.device.findMany({where:{roomId:selected.room.id},select:{id:true}}),
+        ]);
+        await lockLifecycle(tx, {users:duties.map(d=>d.doctorId),devices:devices.map(d=>d.id)});
+        const selectedStep = readySteps.find(step=>step.id===selected.visitStepId)!;
+        const eligibleNow = await this.roomsRepository.findRoutingEligibleByRoomType(selectedStep.roomTypeId, new Date(), tx);
+        if (!eligibleNow.some(room=>room.id===selected.room.id)) throw new LifecycleContention('Selected room eligibility changed');
+
         const claim = await tx.visitStep.updateMany({
           where: { id: selected.visitStepId, visitId, status: VisitStepStatus.READY },
           data: { status: VisitStepStatus.ASSIGNED },
@@ -205,20 +223,28 @@ export class RoutingEngineService {
           throw new VisitAlreadyActiveError();
         }
 
+        const patient = await tx.patient.findUnique({where:{id:visit.patientId}});
+        const production = visit.simulationRunId === null && patient?.simulationRunId === null;
+        const policy = production ? await tx.lifecyclePolicyConfig.findUnique({where:{id:1}}) : null;
+        const assignedAt = policy?.policyEnabled ? await lifecycleNow(tx) : new Date();
+        const seconds = policy?.checkInDeadlineSeconds;
+        const qrExpiresInSeconds = this.configService.get<number>('routing.qrExpiresInSeconds')!;
+        if (policy?.policyEnabled && (!Number.isInteger(seconds) || seconds! < 60 || seconds! > 1800 || qrExpiresInSeconds < seconds!)) lifecycleError(503,'POLICY_NOT_READY');
+        const checkInDeadlineAt = policy?.policyEnabled ? new Date(assignedAt.getTime()+seconds!*1000) : null;
         const assignment = await this.visitAssignmentsRepository.create(
           {
             visitStep: { connect: { id: selected.visitStepId } },
             room: { connect: { id: selected.room.id } },
             status: AssignmentStatus.WAITING,
+            ...(policy?.policyEnabled ? {assignedAt, checkInDeadlineAt} : {}),
           },
           tx,
         );
-        const qrExpiresInSeconds = this.configService.get<number>('routing.qrExpiresInSeconds')!;
         await this.visitTokensRepository.create(
           {
             visitAssignment: { connect: { id: assignment.id } },
             token: generateQrToken(),
-            expiresAt: new Date(Date.now() + qrExpiresInSeconds * 1000),
+            expiresAt: new Date((policy?.policyEnabled ? assignedAt.getTime() : Date.now()) + qrExpiresInSeconds * 1000),
           },
           tx,
         );
@@ -232,7 +258,7 @@ export class RoutingEngineService {
           reason: decision.reason,
           candidates,
         };
-      });
+      }, {isolationLevel:Prisma.TransactionIsolationLevel.ReadCommitted}));
       outcome = transactionResult;
     } catch (err) {
       if (err instanceof AlreadyClaimedError || err instanceof VisitAlreadyActiveError) return;
@@ -257,7 +283,7 @@ export class RoutingEngineService {
       `Visit #${visitId}, VisitStep #${outcome.visitStepId} -> Room #${outcome.selectedRoomId}, strategy=${outcome.strategyName}, reason=${outcome.reason}`,
     );
     await this.recordDecision(outcome);
-    this.eventEmitter.emit(VISIT_UPDATED_EVENT, new VisitUpdatedEvent(visitId));
+    await notifyLifecycle('visit event', () => this.eventEmitter.emitAsync(VISIT_UPDATED_EVENT, new VisitUpdatedEvent(visitId)));
   }
 
   private async findSimulationRoomIds(

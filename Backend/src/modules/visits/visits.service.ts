@@ -1,3 +1,5 @@
+import { ActivityLogService } from '../activity-log/activity-log.service';
+import { lockLifecycle, retryLifecycle, notifyLifecycle } from '../../prisma/lifecycle-locks';
 import {
   BadRequestException,
   ConflictException,
@@ -44,6 +46,7 @@ export class VisitsService {
     private readonly roomTypesRepository: RoomTypesRepository,
     private readonly prisma: PrismaService,
     private readonly eventEmitter: EventEmitter2,
+    private readonly lifecycleAudit: ActivityLogService,
   ) {}
 
   /**
@@ -71,6 +74,7 @@ export class VisitsService {
 
     const { visitId, readyStepIds } = await this.prisma.transaction(
       async (tx) => {
+        if (simulationRunId) await lockLifecycle(tx, {runs:[simulationRunId]});
         const visit = await this.visitsRepository.create(
           {
             patient: { connect: { id: patientId } },
@@ -138,12 +142,17 @@ export class VisitsService {
           tx,
         );
 
+        if (!simulationRunId) {
+          const patient=await tx.patient.findUnique({where:{id:patientId}});
+          const policy=await tx.lifecyclePolicyConfig.findUnique({where:{id:1}});
+          if(patient?.simulationRunId===null && policy?.policyEnabled) await this.lifecycleAudit.log({action:'VISIT_LIFECYCLE_CREATED',entity:'Visit',entityId:visit.id,metadata:{actorType:'SYSTEM',reason:'COMPLETE_RETAINED_HISTORY_FROM_CREATION'}},tx);
+        }
         return { visitId: visit.id, readyStepIds };
       },
     );
 
-    this.emitReadyEvents(readyStepIds);
-    this.emitVisitUpdated(visitId);
+    await this.emitReadyEvents(readyStepIds);
+    await this.emitVisitUpdated(visitId);
 
     return this.findDetailById(visitId, patientId);
   }
@@ -188,25 +197,28 @@ export class VisitsService {
     visitId: string,
     dto: AddAdHocStepDto,
   ): Promise<VisitDetailResponseDto> {
-    const visit = await this.visitsRepository.findById(visitId);
+    const {newStepId, initialStatus} = await retryLifecycle(() => this.prisma.transaction(async tx => {
+      await lockLifecycle(tx, {visits:[visitId]});
+    const visit = await this.visitsRepository.findById(visitId, tx);
     if (!visit) {
       throw new NotFoundException(`Visit #${visitId} không tồn tại`);
     }
     if (
       visit.status === VisitStatus.COMPLETED ||
-      visit.status === VisitStatus.CANCELLED
+      visit.status === VisitStatus.CANCELLED ||
+      visit.status === VisitStatus.SUSPENDED
     ) {
       throw new BadRequestException(
         'Visit đã kết thúc — không thể điều chỉnh Workflow',
       );
     }
 
-    const roomType = await this.roomTypesRepository.findById(dto.roomTypeId);
+    const roomType = await this.roomTypesRepository.findById(dto.roomTypeId, tx);
     if (!roomType) {
       throw new NotFoundException(`RoomType #${dto.roomTypeId} không tồn tại`);
     }
 
-    const allSteps = await this.visitStepsRepository.findAllByVisit(visitId);
+    const allSteps = await this.visitStepsRepository.findAllByVisit(visitId, tx);
     const allStepIds = new Set(allSteps.map((s) => s.id));
     for (const depId of dto.dependsOn) {
       if (!allStepIds.has(depId)) {
@@ -225,7 +237,6 @@ export class VisitsService {
         ? VisitStepStatus.READY
         : VisitStepStatus.LOCKED;
 
-    const newStepId = await this.prisma.transaction(async (tx) => {
       const newStep = await this.visitStepsRepository.create(
         {
           visit: { connect: { id: visitId } },
@@ -252,13 +263,13 @@ export class VisitsService {
         await this.routingQueueRepository.enqueueMany([newStep.id], tx);
       }
 
-      return newStep.id;
-    });
+      return {newStepId:newStep.id, initialStatus};
+    }));
 
     if (initialStatus === VisitStepStatus.READY) {
-      this.emitReadyEvents([newStepId]);
+      await this.emitReadyEvents([newStepId]);
     }
-    this.emitVisitUpdated(visitId);
+    await this.emitVisitUpdated(visitId);
 
     return this.findDetailById(visitId, null);
   }
@@ -271,7 +282,11 @@ export class VisitsService {
    * ở RoutingModule) — nằm ngoài phạm vi Phase 8, để dành cho Phase 10.
    */
   async skipStep(visitId: string, stepId: number): Promise<VisitDetailResponseDto> {
-    const step = await this.visitStepsRepository.findById(stepId);
+    const readyStepIds = await retryLifecycle(() => this.prisma.transaction(async tx => {
+      await lockLifecycle(tx, {visits:[visitId]});
+    const visit = await this.visitsRepository.findById(visitId, tx);
+    if (!visit || ['SUSPENDED','COMPLETED','CANCELLED'].includes(visit.status)) throw new ConflictException('Visit không cho phép điều chỉnh Workflow');
+    const step = await this.visitStepsRepository.findById(stepId, tx);
     if (!step || step.visitId !== visitId) {
       throw new NotFoundException(
         `VisitStep #${stepId} không tồn tại trong Visit #${visitId}`,
@@ -292,7 +307,6 @@ export class VisitsService {
       );
     }
 
-    const readyStepIds = await this.prisma.transaction(async (tx) => {
       await this.visitStepsRepository.updateStatus(
         stepId,
         VisitStepStatus.SKIPPED,
@@ -303,10 +317,10 @@ export class VisitsService {
       await this.routingQueueRepository.deleteIfExists(stepId, tx);
 
       return this.resolveDependenciesAndCheckCompletion(visitId, tx);
-    });
+    }));
 
-    this.emitReadyEvents(readyStepIds);
-    this.emitVisitUpdated(visitId);
+    await this.emitReadyEvents(readyStepIds);
+    await this.emitVisitUpdated(visitId);
 
     return this.findDetailById(visitId, null);
   }
@@ -323,6 +337,8 @@ export class VisitsService {
     visitId: string,
     tx: Prisma.TransactionClient,
   ): Promise<number[]> {
+    const visit = await this.visitsRepository.findById(visitId, tx);
+    if (!visit || ['SUSPENDED','COMPLETED','CANCELLED'].includes(visit.status)) return [];
     const [allSteps, allDependencies] = await Promise.all([
       this.visitStepsRepository.findAllByVisit(visitId, tx),
       this.visitStepDependenciesRepository.findAllByVisit(visitId, tx),
@@ -376,9 +392,9 @@ export class VisitsService {
    * RoutingEngineService (lắng nghe event) có thể đọc phải dữ liệu chưa
    * commit hoặc bị lock chờ transaction hiện tại, tạo deadlock tiềm ẩn.
    */
-  private emitReadyEvents(visitStepIds: number[]): void {
+  private async emitReadyEvents(visitStepIds: number[]): Promise<void> {
     for (const visitStepId of visitStepIds) {
-      this.eventEmitter.emit(
+      await this.eventEmitter.emitAsync(
         VISIT_STEP_READY_EVENT,
         new VisitStepReadyEvent(visitStepId),
       );
@@ -386,7 +402,7 @@ export class VisitsService {
   }
 
   /** [Phase 9] Báo RealtimeGateway push cập nhật cho Patient đang theo dõi Visit này qua WebSocket */
-  private emitVisitUpdated(visitId: string): void {
-    this.eventEmitter.emit(VISIT_UPDATED_EVENT, new VisitUpdatedEvent(visitId));
+  private async emitVisitUpdated(visitId: string): Promise<void> {
+    await notifyLifecycle('visit event', () => this.eventEmitter.emitAsync(VISIT_UPDATED_EVENT, new VisitUpdatedEvent(visitId)));
   }
 }
