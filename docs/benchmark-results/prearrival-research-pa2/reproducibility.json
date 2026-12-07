@@ -1,0 +1,18 @@
+{
+  "sourceDirectory": "D:\\IU IT\\Y5-S1\\Thesis\\HospitalManagement\\docs\\benchmark-results\\prearrival-research-v1",
+  "analysisDirectory": "D:\\IU IT\\Y5-S1\\Thesis\\HospitalManagement\\docs\\benchmark-results\\prearrival-research-pa2",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "sourceHashes": {
+    "analysis.py": "aabd6590387072ef05c56a8d514a9ee76d154906e1b572b2de3488bfc485a225",
+    "evidence.py": "b6b3f138f1589d0ffb2e9cbe31725389fed8f25fcba23e74026634374896be49",
+    "render.py": "ac604e308fc84066da42434358096dfada46286e5de774494ca4d39d16dbeb4d",
+    "test_analysis.py": "223a16794d6448e960ce215db8998250a6cca3cec810c1869fc50b4f833482dc",
+    "validate.py": "ce2b5afe3de44fbea4749d19f8bb2d626aff59c7775dc052db0cd1cd3584c043"
+  },
+  "originalVerificationSha256": "9143fb0b7882e9359c9a2729101ba18c0603b082918870abd628df94c6d4b5ae",
+  "commands": "See README.md; all stages are read-only analyses of existing runs.",
+  "externalDependenciesAdded": [],
+  "families": "Four separate Holm families; 18 cells per primary metric",
+  "delta": "B-A",
+  "scope": "S1,S2,S3 only; seeds 20261001..20261030"
+}

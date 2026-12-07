@@ -1,0 +1,105 @@
+{
+  "status": "LOCKED",
+  "lockedAtUtc": "2026-10-29T18:32:40.703320+00:00",
+  "holdoutInputsGeneratedAtLock": 0,
+  "holdoutOutcomesGeneratedAtLock": 0,
+  "exploratoryComplete": true,
+  "exploratoryPrimaryCounts": {
+    "losSeconds": {
+      "A": 54,
+      "B": 0,
+      "inconclusive": 18
+    },
+    "p95LosSeconds": {
+      "A": 42,
+      "B": 0,
+      "inconclusive": 30
+    },
+    "physicalWaitSeconds": {
+      "A": 54,
+      "B": 0,
+      "inconclusive": 18
+    },
+    "p95PhysicalWaitSeconds": {
+      "A": 42,
+      "B": 0,
+      "inconclusive": 30
+    },
+    "readyToServiceSeconds": {
+      "A": 55,
+      "B": 0,
+      "inconclusive": 17
+    }
+  },
+  "changesToPreregisteredDesign": [],
+  "files": [
+    {
+      "path": "Backend/src/modules/routing/strategies/min-estimated-waiting-time.strategy.ts",
+      "sha256": "19efe734fa831d5827cb87ead05066698fb07017648badbf79dca9deb1dbf4bc"
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark-scenario.generator.ts",
+      "sha256": "64b466d904313f06bdf1fe704436f17d714e9d7f6541eb69b3030f194705856e"
+    },
+    {
+      "path": "Backend/src/modules/simulation/engine/rng.ts",
+      "sha256": "bde193fa5640adfcd8cddc616d4f55bd1a80079fc0fcf2ea3e148cc113a7bb37"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-research/arrival-input.ts",
+      "sha256": "669e2c2c0778a52275e9e8f1782f8af048e26f6680dc0f60f145c6f762ec95a7"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-research/pa5-runner.ts",
+      "sha256": "c3da3d462779e86f39be252cfc3bdc713c00a3513bca986312ef0ab89ac83306"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-research/simulator.ts",
+      "sha256": "ecb1dd59fd210270c85123981d410f11f732d0e46d9389581579046d99eb812c"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa2/analysis.py",
+      "sha256": "aabd6590387072ef05c56a8d514a9ee76d154906e1b572b2de3488bfc485a225"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa4/analysis/metrics.py",
+      "sha256": "345508ae8a4e4aedb7e6c303a25aa0e21d8416bdfc44c921929650b6c97b74d8"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa4/analysis/verify_events.py",
+      "sha256": "a0a10256b6bc89b240fdfb80dee1c8c29dcd74ca44692adc7a7654fc3586485b"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa5/analysis/analyze.py",
+      "sha256": "025b3d907f2563b19c535f75e2e2d50a4b4fc945445bfc42d1271c4f9535ec50"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa5/analysis/common.py",
+      "sha256": "6671146082ec2883586495cd2af280d3b8fca8db28e4ab305cc2e4ddb5cb99ef"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa5/analysis/derive.py",
+      "sha256": "f26e6dce45432ef42bbbb8a89ab951804853fa594664fac461703b856473e7f7"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa5/analysis/verify.py",
+      "sha256": "ffc012373403bc610701ca4be2187975613b7997f332adf60fe00154c3588a72"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa5/experiment-config.json",
+      "sha256": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa5/locked-analysis-plan.md",
+      "sha256": "9970a07dc2f058a577a2acd4b3fb3efb480de4dc8e3304823e12277e08ee2703"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa5/preregistration.md",
+      "sha256": "8557d30320aeb3173f2694e359c924bcb8b05fedf5543ca218861fd011603a5c"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa5/seed-registry.json",
+      "sha256": "f0ab402b6d89239138df902719b45bcc4cedb77bebd862e7c29e42c0989d8f11"
+    }
+  ]
+}

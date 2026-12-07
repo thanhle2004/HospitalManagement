@@ -1,0 +1,30 @@
+{
+  "primaryWins": {
+    "10": {
+      "physicalWaitSeconds": "13/5/0",
+      "p95PhysicalWaitSeconds": "10/2/6",
+      "losSeconds": "13/5/0",
+      "p95LosSeconds": "15/2/1",
+      "readyToServiceSeconds": "17/1/0"
+    },
+    "30": {
+      "physicalWaitSeconds": "18/0/0",
+      "p95PhysicalWaitSeconds": "7/0/11",
+      "losSeconds": "18/0/0",
+      "p95LosSeconds": "18/0/0",
+      "readyToServiceSeconds": "18/0/0"
+    },
+    "60": {
+      "physicalWaitSeconds": "18/0/0",
+      "p95PhysicalWaitSeconds": "10/0/8",
+      "losSeconds": "18/0/0",
+      "p95LosSeconds": "16/0/2",
+      "readyToServiceSeconds": "18/0/0"
+    }
+  },
+  "losInteraction10to60": {
+    "weakened": 7,
+    "strengthened": 6,
+    "reversed": 5
+  }
+}

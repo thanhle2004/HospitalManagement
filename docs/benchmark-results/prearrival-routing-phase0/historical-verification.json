@@ -1,0 +1,16 @@
+{
+  "source": "docs/benchmark-results/final-multiseed/raw-results.csv",
+  "rows": 900,
+  "pairs": 30,
+  "profile": "HOMOGENEOUS",
+  "workflow": "SEQUENTIAL",
+  "contrast": "ROUND_ROBIN minus SYSTEM",
+  "metric": "avgStepWaitSeconds",
+  "mean": -46.01946666666668,
+  "samplePairedSD": 10.357465872111492,
+  "ci95Low": -49.887007984575696,
+  "ci95High": -42.151925348757665,
+  "method": "Paired Student t, df=29; scenarioId equality checked",
+  "newSimulations": 0,
+  "testsRerun": false
+}

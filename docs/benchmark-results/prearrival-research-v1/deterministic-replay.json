@@ -1,0 +1,6 @@
+{
+  "repeatedFullRuns": 12,
+  "patientsPerRun": 100,
+  "comparison": "deep equality of metrics, rooms, all events, service records and routing decisions",
+  "passed": true
+}

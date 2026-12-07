@@ -1,0 +1,35 @@
+[
+  {
+    "case": "case-a",
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "seed": 20261021,
+    "medianDeltaLosSeconds": 1142.0869150000008,
+    "selectedDeltaLosSeconds": 1147.4573600000003,
+    "distanceFromMedianSeconds": 5.370444999999563,
+    "rule": "Minimize absolute distance to median paired LOS difference; ties choose smallest seed."
+  },
+  {
+    "case": "case-b",
+    "workflow": "PARTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "seed": 20261019,
+    "medianDeltaLosSeconds": -2105.276785000001,
+    "selectedDeltaLosSeconds": -2035.0154500000008,
+    "distanceFromMedianSeconds": 70.26133500000014,
+    "rule": "Minimize absolute distance to median paired LOS difference; ties choose smallest seed."
+  },
+  {
+    "case": "case-c",
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "seed": 20261016,
+    "medianDeltaLosSeconds": -1058.9932350000017,
+    "selectedDeltaLosSeconds": -1114.4092700000037,
+    "distanceFromMedianSeconds": 55.41603500000201,
+    "rule": "Minimize absolute distance to median paired LOS difference; ties choose smallest seed."
+  }
+]

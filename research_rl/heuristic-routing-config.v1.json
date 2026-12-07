@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "experiment": "heuristic-routing-v1",
+  "patientCount": 100,
+  "cellOrder": [
+    {"workflow":"INDEPENDENT","processingProfile":"HOMOGENEOUS","roomAllocation":"BALANCED"},
+    {"workflow":"INDEPENDENT","processingProfile":"HOMOGENEOUS","roomAllocation":"UNEVEN"},
+    {"workflow":"INDEPENDENT","processingProfile":"HETEROGENEOUS","roomAllocation":"BALANCED"},
+    {"workflow":"INDEPENDENT","processingProfile":"HETEROGENEOUS","roomAllocation":"UNEVEN"},
+    {"workflow":"SEQUENTIAL","processingProfile":"HOMOGENEOUS","roomAllocation":"BALANCED"},
+    {"workflow":"SEQUENTIAL","processingProfile":"HOMOGENEOUS","roomAllocation":"UNEVEN"},
+    {"workflow":"SEQUENTIAL","processingProfile":"HETEROGENEOUS","roomAllocation":"BALANCED"},
+    {"workflow":"SEQUENTIAL","processingProfile":"HETEROGENEOUS","roomAllocation":"UNEVEN"},
+    {"workflow":"PARTIAL","processingProfile":"HOMOGENEOUS","roomAllocation":"BALANCED"},
+    {"workflow":"PARTIAL","processingProfile":"HOMOGENEOUS","roomAllocation":"UNEVEN"},
+    {"workflow":"PARTIAL","processingProfile":"HETEROGENEOUS","roomAllocation":"BALANCED"},
+    {"workflow":"PARTIAL","processingProfile":"HETEROGENEOUS","roomAllocation":"UNEVEN"}
+  ],
+  "developmentSeeds": [5100001,5100002,5100003,5100004,5100005,5100006,5100007,5100008,5100009,5100010,5100011,5100012,5100013,5100014,5100015,5100016,5100017,5100018,5100019,5100020,5100021,5100022,5100023,5100024,5100025,5100026,5100027,5100028,5100029,5100030,5100031,5100032,5100033,5100034,5100035,5100036],
+  "confirmationSeeds": [5101001,5101002,5101003,5101004,5101005,5101006,5101007,5101008,5101009,5101010,5101011,5101012,5101013,5101014,5101015,5101016,5101017,5101018,5101019,5101020,5101021,5101022,5101023,5101024,5101025,5101026,5101027,5101028,5101029,5101030,5101031,5101032,5101033,5101034,5101035,5101036,5101037,5101038,5101039,5101040,5101041,5101042,5101043,5101044,5101045,5101046,5101047,5101048,5101049,5101050,5101051,5101052,5101053,5101054,5101055,5101056,5101057,5101058,5101059,5101060],
+  "allocationRule": "Seeds are assigned contiguously in cellOrder: 3 per development cell and 5 per confirmation cell.",
+  "unevenServiceRoomCounts": {"SERVICE_A":1,"SERVICE_B":3,"SERVICE_C":1,"SERVICE_D":2,"SERVICE_E":1},
+  "developmentStrategies": ["SYSTEM","ROUND_ROBIN","RESIDUAL_WORKLOAD_ETA","PROJECTED_WORKLOAD","CONDITIONAL_RR_SYSTEM"],
+  "confirmationStrategies": ["SYSTEM","DEVELOPMENT_SELECTED_ONE_ONLY"],
+  "strategyParameters": {
+    "durationDistribution": {"family":"UNIFORM","lowerExpectedMultiplier":0.8,"upperExpectedMultiplier":1.2},
+    "residualWorkload": "sum conditional expected remaining active milliseconds plus queued_count times expected service milliseconds, divided by room capacity",
+    "projectedWorkload": "residual workload plus candidate expected service milliseconds divided by room capacity",
+    "conditionalRoundRobin": "Use unmodified Round Robin for HOMOGENEOUS+SEQUENTIAL; otherwise exact SYSTEM adapter"
+  },
+  "tieBreaking": "Score, then visit-step display order, room sort order, stable visit-step ID, stable room ID. Round Robin and SYSTEM preserve their existing semantics.",
+  "primaryEstimand": "100 * sum(heuristic mean-wait - SYSTEM mean-wait) / sum(SYSTEM mean-wait) across paired scenarios; improvement is <= -2%.",
+  "p95Estimand": "100 * sum(heuristic P95 - SYSTEM P95) / sum(SYSTEM P95) across paired scenarios; safety requires <= +2%.",
+  "secondaryEndpoints": ["averageLengthOfStayMs","throughputPerSimHour","averageRoomUtilizationPct","completedPatientCount","completedWaitingObservations","invalidActions","decisionDisagreementRate","runtimeMs"],
+  "statistics": {"clusterUnit":"scenario identity","bootstrapResamples":2000,"bootstrapSeed":5109999,"confidenceLevel":0.95},
+  "selectionRule": "Eligible iff pooled relative mean wait <= -2%, pooled relative P95 <= +2%, zero invalid actions, all 36 scenarios complete 500 waiting observations. Among eligible strategies choose the smallest pooled relative mean-wait change; break exact ties by developmentStrategies order.",
+  "confirmationRule": "Pass only if pooled relative mean wait <= -2%, pooled relative P95 <= +2%, upper bootstrap CI for relative mean wait <= +1%, zero invalid actions, and all 60 scenarios complete 500 waiting observations.",
+  "runtimeBudget": {"maximumFullSimulations":300,"development":180,"confirmation":120,"scenarioTimeoutSeconds":30},
+  "failureHandling": "Record failure and stop; never replace a scenario or add a seed.",
+  "stopConditions": ["SYSTEM parity failure","invalid action","completion mismatch","seed overlap","runtime budget exceeded","no development heuristic eligible","confirmation gate failure"],
+  "excludedSeeds": {"reservedAi4c2Holdout":{"start":5002001,"count":40},"frozenFinal":{"start":20261001,"count":30}},
+  "historicalPoolExclusion": "All AI-3/AI-4 seed pools recorded in existing configs and artifacts."
+}

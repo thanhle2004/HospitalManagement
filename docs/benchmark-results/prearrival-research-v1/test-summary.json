@@ -1,0 +1,17 @@
+{
+  "suitesPassed": 11,
+  "testsPassed": 115,
+  "testsFailed": 0,
+  "typecheckExitCode": 0,
+  "initialFailures": [
+    {
+      "file": "test-infrastructure-failure.json",
+      "reason": "Temporary cache rename EPERM before assertions"
+    },
+    {
+      "file": "test-loopback-failure.json",
+      "reason": "5 existing API tests denied local loopback connection; rerun with access passed"
+    }
+  ],
+  "supplementalLifecycleResult": "lifecycle-tests.json"
+}

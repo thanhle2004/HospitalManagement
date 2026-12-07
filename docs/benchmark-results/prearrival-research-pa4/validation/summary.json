@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "newRuns": 2160,
+  "historicalRunsReused": 1080,
+  "totalRuns": 3240,
+  "policyPairs": 1620,
+  "cells": 54,
+  "pairedSeedsPerCell": 30,
+  "highSimulationsExecuted": 0,
+  "preflightRunsIncludedInNewMatrix": 4,
+  "resumeGeneratedZeroNewRuns": true,
+  "eventsIndependentlyReconstructed": 15228000,
+  "visits": 324000,
+  "steps": 1620000,
+  "inputParity": {
+    "status": "PASS",
+    "archivedFixtures": 540,
+    "intervalInputsChecked": 1620,
+    "patientServiceSampleChecks": 810000,
+    "defaultInputsExactlyEqual": true,
+    "unchangedExecutionSourcesVerified": true,
+    "highSimulationRuns": 0,
+    "invalidIntervalsRejected": 5
+  },
+  "statistics": {
+    "status": "PASS",
+    "pairs": 1620,
+    "cells": 54,
+    "seedsPerCell": 30,
+    "statisticalRows": 2484,
+    "primaryHolmValues": 270,
+    "exploratoryInteractionHolmValues": 270,
+    "interactionRows": 1242,
+    "historicalPa3DefinitionsMatched": true,
+    "pValueMethod": "Independent transformed Student-t tail quadrature, not incomplete beta"
+  },
+  "figures": 16,
+  "figureFormats": [
+    "PNG",
+    "SVG",
+    "PDF"
+  ],
+  "chartSourceDataVerified": true,
+  "protectedFilesUnchanged": 11262,
+  "existingSourceFilesChanged": 0,
+  "newResearchSourceFiles": 2,
+  "productionFilesChanged": 0,
+  "frontendFilesChanged": 0,
+  "prismaFilesChanged": 0,
+  "historicalArtifactsChanged": 0,
+  "newPolicies": 0,
+  "commitsOrPushes": 0,
+  "limitations": [
+    "Previously explored seeds",
+    "All offered arrival-period loads exceed nominal capacity",
+    "Finite 100-patient full-drain windows",
+    "Heterogeneous profile has 64% more expected work",
+    "Illustrative practical margins, not clinical cutoffs",
+    "Mechanism pathways remain coupled"
+  ]
+}

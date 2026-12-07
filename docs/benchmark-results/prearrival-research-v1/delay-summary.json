@@ -1,0 +1,167 @@
+[
+  {
+    "delay": "S0",
+    "physicalWaitSeconds": {
+      "meanA": 3451.9870777777774,
+      "meanB": 3451.9870777777774,
+      "meanDelta": 0
+    },
+    "p95PhysicalWaitSeconds": {
+      "meanA": 10601.166666666666,
+      "meanB": 10601.166666666666,
+      "meanDelta": 0
+    },
+    "readyToServiceSeconds": {
+      "meanA": 5693.892888888889,
+      "meanB": 5693.892888888889,
+      "meanDelta": 0
+    },
+    "losSeconds": {
+      "meanA": 19244.35138888889,
+      "meanB": 19244.35138888889,
+      "meanDelta": 0
+    },
+    "throughputPerHour": {
+      "meanA": 13.881614545848388,
+      "meanB": 13.881614545848388,
+      "meanDelta": 0
+    },
+    "utilizationPct": {
+      "meanA": 68.34149914999702,
+      "meanB": 68.34149914999702,
+      "meanDelta": 0
+    }
+  },
+  {
+    "delay": "S1",
+    "physicalWaitSeconds": {
+      "meanA": 3438.803656344445,
+      "meanB": 3478.2197999333334,
+      "meanDelta": 39.41614358888884
+    },
+    "p95PhysicalWaitSeconds": {
+      "meanA": 10564.272511111112,
+      "meanB": 10717.511877777779,
+      "meanDelta": 153.2393666666668
+    },
+    "readyToServiceSeconds": {
+      "meanA": 5736.1794889444445,
+      "meanB": 5822.261299488889,
+      "meanDelta": 86.08181054444435
+    },
+    "losSeconds": {
+      "meanA": 19403.25062638889,
+      "meanB": 19600.33134433333,
+      "meanDelta": 197.0807179444444
+    },
+    "throughputPerHour": {
+      "meanA": 13.792618290725349,
+      "meanB": 13.664350978197962,
+      "meanDelta": -0.12826731252738596
+    },
+    "utilizationPct": {
+      "meanA": 67.93878524408319,
+      "meanB": 67.35829131191724,
+      "meanDelta": -0.5804939321659728
+    }
+  },
+  {
+    "delay": "S2",
+    "physicalWaitSeconds": {
+      "meanA": 3390.7383569,
+      "meanB": 3357.786981488889,
+      "meanDelta": -32.95137541111118
+    },
+    "p95PhysicalWaitSeconds": {
+      "meanA": 10519.28871111111,
+      "meanB": 10803.656877777777,
+      "meanDelta": 284.36816666666675
+    },
+    "readyToServiceSeconds": {
+      "meanA": 5906.746986844444,
+      "meanB": 6180.684984511112,
+      "meanDelta": 273.9379976666667
+    },
+    "losSeconds": {
+      "meanA": 19987.00584216667,
+      "meanB": 19822.24896511111,
+      "meanDelta": -164.75687705555552
+    },
+    "throughputPerHour": {
+      "meanA": 13.453770692761065,
+      "meanB": 13.056351809331074,
+      "meanDelta": -0.3974188834299909
+    },
+    "utilizationPct": {
+      "meanA": 66.40766782295927,
+      "meanB": 64.61196164062497,
+      "meanDelta": -1.7957061823343035
+    }
+  },
+  {
+    "delay": "S3",
+    "physicalWaitSeconds": {
+      "meanA": 3239.6781683,
+      "meanB": 3203.2459533222222,
+      "meanDelta": -36.4322149777778
+    },
+    "p95PhysicalWaitSeconds": {
+      "meanA": 10202.510849999999,
+      "meanB": 11006.16772222222,
+      "meanDelta": 803.6568722222222
+    },
+    "readyToServiceSeconds": {
+      "meanA": 6270.56704648889,
+      "meanB": 7163.834821688889,
+      "meanDelta": 893.2677752
+    },
+    "losSeconds": {
+      "meanA": 21179.133637166666,
+      "meanB": 20996.972562277777,
+      "meanDelta": -182.16107488888875
+    },
+    "throughputPerHour": {
+      "meanA": 12.814361189945698,
+      "meanB": 11.723736027517417,
+      "meanDelta": -1.0906251624282808
+    },
+    "utilizationPct": {
+      "meanA": 63.522437966323935,
+      "meanB": 58.6156305120623,
+      "meanDelta": -4.906807454261629
+    }
+  },
+  {
+    "delay": "S4",
+    "physicalWaitSeconds": {
+      "meanA": 3347.6923983333327,
+      "meanB": 3344.6151804666665,
+      "meanDelta": -3.077217866666589
+    },
+    "p95PhysicalWaitSeconds": {
+      "meanA": 10378.178761111112,
+      "meanB": 10565.224083333333,
+      "meanDelta": 187.04532222222224
+    },
+    "readyToServiceSeconds": {
+      "meanA": 5943.935077677778,
+      "meanB": 6004.957408866667,
+      "meanDelta": 61.02233118888887
+    },
+    "losSeconds": {
+      "meanA": 20131.272255,
+      "meanB": 20115.88616566667,
+      "meanDelta": -15.386089333333643
+    },
+    "throughputPerHour": {
+      "meanA": 13.308652288834116,
+      "meanB": 13.16772121622138,
+      "meanDelta": -0.14093107261273805
+    },
+    "utilizationPct": {
+      "meanA": 65.78395311602317,
+      "meanB": 65.13398624592521,
+      "meanDelta": -0.64996687009795
+    }
+  }
+]

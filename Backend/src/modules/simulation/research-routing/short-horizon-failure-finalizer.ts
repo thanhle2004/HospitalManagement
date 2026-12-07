@@ -1,0 +1,10 @@
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+const root=resolve(__dirname,'../../../../..'),out=resolve(root,'research_rl/artifacts/short-horizon-queue-area-v1'),shards=resolve(out,'scenario-shards');
+const atomic=(name:string,value:unknown)=>{const path=resolve(out,name),tmp=path+'.tmp';writeFileSync(tmp,JSON.stringify(value,null,2));renameSync(tmp,path);};
+const files=readdirSync(shards).filter(x=>x.endsWith('.json')).sort(),all=files.map(x=>JSON.parse(readFileSync(resolve(shards,x),'utf8'))),records=all.flatMap(x=>x.records);
+atomic('scenario-manifest.partial.json',all.map(({records:_,parity:_parity,...x}:any)=>x));atomic('snapshot-manifest.partial.json',all.flatMap((x:any)=>x.manifest.map((m:any)=>({seed:x.seed,...m}))));
+const raw=records.map((x:any)=>JSON.stringify(x)).join('\n')+'\n';writeFileSync(resolve(out,'raw-counterfactual-records.partial.jsonl'),raw);
+atomic('replay-integrity.json',{status:'INCOMPLETE',verdict:'EXPERIMENT FAILED',reason:'The frozen maximum of 768 replay branches was exhausted after 47 of 48 scenarios; the final scenario was not committed.',completedScenarios:all.length,plannedScenarios:48,completedSnapshots:all.reduce((n:number,x:any)=>n+x.selectedSnapshots,0),completedBranches:all.reduce((n:number,x:any)=>n+x.branches,0),missingSeeds:[5300048],completedReplayParity:all.every((x:any)=>x.parity.every((p:any)=>p.status==='PASS'))?'PASS':'FAIL',partialRawSha256:createHash('sha256').update(raw).digest('hex')});
+atomic('reproducibility-metadata.json',{schemaVersion:1,node:process.version,platform:process.platform,configSha256:createHash('sha256').update(readFileSync(resolve(root,'research_rl/short-horizon-queue-area-config.v1.json'))).digest('hex'),shardCount:files.length,generatedAt:new Date().toISOString(),historicalArtifactsOverwritten:false,modelsTrained:false,frozenSeedsUsed:false,reservedHoldoutUsed:false});

@@ -1,0 +1,14 @@
+{
+  "completedRuns": 6720,
+  "expectedRuns": 6720,
+  "cpuSeconds": 1502.39,
+  "wallSeconds": 5399.558070599999,
+  "newBytesEstimate": 298563874,
+  "resources": {
+    "cumulativeCpuSecondsWithReserve": 2190.6090000000004,
+    "peakRssBytes": 539430912,
+    "projectedDevelopmentCpuSeconds": 1502.39,
+    "projectedBytesWithReserve": 524941450
+  },
+  "holdoutRuns": 0
+}

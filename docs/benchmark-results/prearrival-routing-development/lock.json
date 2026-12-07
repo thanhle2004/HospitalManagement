@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-02",
+  "stage": "DEVELOPMENT_ONLY",
+  "configHash": "02cec5e7bcc13df86544dd52733402a07654f79074acdf43833dafea2a4be5e9",
+  "sources": [
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-development/analyze.py",
+      "sha256": "8cc714217c4d6b1492a2e4db800f3caf287ab44dae6452ab422b1d3e9bc4a6b7"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-development/freeze.ts",
+      "sha256": "566a17a99fe2e508af5e42c6878c33c6ccde20a141c1a03930b9e0c8c29c8337"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-development/integrity.ts",
+      "sha256": "b116a0143dde26075622d5f44d1206068626374c3cd11093d3f8520b709cf35b"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-development/preflight.ts",
+      "sha256": "21e4600c4a4ed4735904ccee0679f92b0b458c4ab86188ef26a6d265d413115f"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-development/protocol.ts",
+      "sha256": "eb55dbdec404705dbaa5afc86f0cb096cdbb5464de6f2895341926f11ecd6940"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-development/report.py",
+      "sha256": "fa0b7be8f10c98b62171fe7dd746057d3b2d96b140f3a40a9af787954e86b163"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-development/requalify.py",
+      "sha256": "5a325c1a9985b3d19128e82eb6a00d243caaae6ccf81f3da4b5d580c8e3df385"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-development/run.ts",
+      "sha256": "6894acad843e03219d7f9c8e47b01952412fafed7c80c620950d237541007474"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-development/tsconfig.json",
+      "sha256": "f967c8cf64c1932df6f1c2c6131d3212190051f7d833e7e03cdb7d586914b095"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-development/verify.ts",
+      "sha256": "4edd92953eee4a4707d2e6272fac18dbfc9eb4c9e61e900534aa10146dfae23b"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-qualification/diagnostics.ts",
+      "sha256": "0b3827b8344f7fb2d31e79d9ca4d3e9fd17f9d0dccb887ec0541a32d477b1fb8"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-qualification/policies.ts",
+      "sha256": "2981a818f29de7427d218b90f682bd9c5fc4f854f049c41ace6bb52613b31cfe"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-qualification/prepare.ts",
+      "sha256": "8355aba642d59e2010842b1a688e23cf04999a68cd9fc5e68f4b97a4ec28b64a"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-qualification/qualify.ts",
+      "sha256": "460d027a7c6bef367555083caae1c75e32001cb7060a043895246b796ab7351a"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-qualification/README.md",
+      "sha256": "26d8d0de234dd8e69717f7114f8a0f39d332e7c44e53636905c24e184ca0e987"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-qualification/replay.ts",
+      "sha256": "8b7597719cca56e61f6fb79f7ab89254855c1dc917ed830caf04eea6c3ef43ed"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-qualification/simulator.ts",
+      "sha256": "fcd26fabe61334993d666d4684a1afc1356d01f1664bc51219ea6d06b772abf2"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-qualification/supplement.ts",
+      "sha256": "709c977868e28a852e028e85d88332e58e0e605803b60a3448a392295699f286"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-qualification/tsconfig.json",
+      "sha256": "f967c8cf64c1932df6f1c2c6131d3212190051f7d833e7e03cdb7d586914b095"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-routing-qualification/verify-archive.ts",
+      "sha256": "89417fb14a8a34d496c5e6e795a271e9f158a321cd123be31a43cd61ebf53988"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-routing-qualification/revised-experiment-design.md",
+      "sha256": "0f5fd1c14e50c225c82661cd021814bd60caf561107bc75d8b8dad433d7e807f"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-routing-qualification/seed-registry.json",
+      "sha256": "c5ef2161d31e58f37f514a6670440aa0adfe9a8f9055f473964a6035ac0329f4"
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-routing-qualification/delivery-manifest.json",
+      "sha256": "71a4e3e780fef87f9e88f842fcbde5785732a96d8b96cd6a86005e2b2659ed2b"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-research/arrival-input.ts",
+      "sha256": "669e2c2c0778a52275e9e8f1782f8af048e26f6680dc0f60f145c6f762ec95a7"
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-research/simulator.ts",
+      "sha256": "ecb1dd59fd210270c85123981d410f11f732d0e46d9389581579046d99eb812c"
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark-scenario.generator.ts",
+      "sha256": "64b466d904313f06bdf1fe704436f17d714e9d7f6541eb69b3030f194705856e"
+    },
+    {
+      "path": "Backend/src/modules/simulation/engine/rng.ts",
+      "sha256": "bde193fa5640adfcd8cddc616d4f55bd1a80079fc0fcf2ea3e148cc113a7bb37"
+    },
+    {
+      "path": "Backend/tsconfig.json",
+      "sha256": "94144e25e39a5fcbe48351fd84fc8475501e808162733668bcc1438281f99a91"
+    },
+    {
+      "path": "Backend/package.json",
+      "sha256": "218f63cdad34859559622349c207ccbcc16f3408725538c116346c4779071186"
+    },
+    {
+      "path": "Backend/src/modules/routing/strategies/least-utilised.strategy.ts",
+      "sha256": "23a3f864efa9a041c9b57938448d41af1bbb7df8e2325e84d74633a5056798dc"
+    },
+    {
+      "path": "Backend/src/modules/routing/strategies/min-estimated-waiting-time.strategy.ts",
+      "sha256": "19efe734fa831d5827cb87ead05066698fb07017648badbf79dca9deb1dbf4bc"
+    },
+    {
+      "path": "Backend/src/modules/routing/strategies/random.strategy.ts",
+      "sha256": "f2899a55de8f811f85f722d0c20f3506b2193405cc1c41c942d5c1d7771ae4a2"
+    },
+    {
+      "path": "Backend/src/modules/routing/strategies/round-robin.strategy.ts",
+      "sha256": "4a90c473adbe55d77b7533c08adf621e2a03dc48ee2efb69d5548c70b7fea720"
+    },
+    {
+      "path": "Backend/src/modules/routing/strategies/routing-strategy.interface.ts",
+      "sha256": "9e9ae71f954c57030c3b9d5fc901d23822282107f0927f53436b5acccc674de0"
+    },
+    {
+      "path": "Backend/src/modules/routing/strategies/routing-strategy.registry.ts",
+      "sha256": "95d524c2475a16f07efff545f21c082ea0cd5e6532d868381db144fdec92840c"
+    },
+    {
+      "path": "Backend/src/modules/routing/strategies/shortest-queue.strategy.ts",
+      "sha256": "9a7f7c861daac5c2f2ace14b7040daa5623a9b98176d4594d48ca214ed1c1024"
+    }
+  ],
+  "protection": {
+    "oldFiles": 32316,
+    "qualifiedFiles": 51,
+    "changed": 0
+  },
+  "lockPreparationCpuSeconds": 42.5,
+  "developmentRunsAtLock": 0,
+  "generatedHoldoutInputs": 0,
+  "holdoutOutcomes": 0,
+  "preOutcomeStatisticalValidation": {
+    "status": "PASS",
+    "beforeDevelopmentOutcomes": true,
+    "checks": [
+      "known df9 t critical",
+      "Cauchy tail",
+      "known t p",
+      "Holm monotonicity",
+      "zero and constant differences",
+      "sample paired SD",
+      "independent quadrature including simultaneous safety critical",
+      "transformed safety margin"
+    ],
+    "t95df9": 2.2621571627982036,
+    "tPrimarySimultaneous": 2.9333240883739853,
+    "tSafetyOneSided": 5.7567076277473,
+    "cpuSeconds": 0.4375,
+    "peakRssBytes": 21028864,
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "authorization": "User approved development only, seeds 1832000001–1832000010, 6720 runs. Holdout blocked."
+}

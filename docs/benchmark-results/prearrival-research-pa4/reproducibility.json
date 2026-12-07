@@ -1,0 +1,12 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "pythonExecutable": "C:\\Users\\Admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "node": "v22.13.1",
+  "matplotlib": "3.11.2 pre-existing artifacts/prearrival-python",
+  "externalDependenciesAdded": [],
+  "commands": "README.md",
+  "analysisMathHelperSha256": "aabd6590387072ef05c56a8d514a9ee76d154906e1b572b2de3488bfc485a225",
+  "implementationLock": "validation/execution-lock.json",
+  "seedStatus": "Discovery/reused, not untouched validation",
+  "sourceCodeChanges": "Two new research-only modules; zero existing source edits"
+}

@@ -1,0 +1,1227 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "corrected df9 critical",
+      "actual": 2.2621571627982036,
+      "reference": "2.262157162798205542607769637943216168573499909959832001416316911431477501550196",
+      "absoluteError": 1.7763568394002505e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "original failed tail assertion, corrected reference",
+      "actual": 0.04999999999999992,
+      "reference": "0.05",
+      "absoluteError": 8.326672684688674e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "80-digit incomplete-beta root versus independent NIST-density integral",
+      "reference": "2.262157162798205542607769637943216168573499909959832001416316911431477501550196",
+      "tail": "0.050000000000000000000000000000000000000000000000000000000000000000000000000000002",
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=1 t=0.0",
+      "actual": 1.0,
+      "reference": "1.0",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=1 t=0.1",
+      "actual": 0.9365489651388929,
+      "reference": "0.93654896513889286097004576279739599876134265481216930041909042841392603568471119",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=1 t=1.0",
+      "actual": 0.5000000000000008,
+      "reference": "0.5",
+      "absoluteError": 7.771561172376096e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=1 t=2.0",
+      "actual": 0.29516723530086636,
+      "reference": "0.29516723530086654835080215244948105190226904777383578919984462572542295357205267",
+      "absoluteError": 1.6653345369377348e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=1 t=5.0",
+      "actual": 0.12566591637800234,
+      "reference": "0.12566591637800236762749450487044289533048484982326727938190420557976769589376922",
+      "absoluteError": 2.7755575615628914e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=1 t=10.0",
+      "actual": 0.0634510348611071,
+      "reference": "0.063451034861107139029954237202604001238657345187830699580909571586073964315288804",
+      "absoluteError": 2.7755575615628914e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=2 t=0.0",
+      "actual": 1.0,
+      "reference": "1.0",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=2 t=0.1",
+      "actual": 0.9294654384141412,
+      "reference": "0.92946543841414017311962378834473344315367022624728395284485652427528730390208815",
+      "absoluteError": 9.992007221626409e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=2 t=1.0",
+      "actual": 0.4226497308103746,
+      "reference": "0.42264973081037423549085121949804254435239824872987312398139767351602232769706665",
+      "absoluteError": 3.885780586188048e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=2 t=2.0",
+      "actual": 0.18350341907227374,
+      "reference": "0.18350341907227396726757197509803620267801750644777662385576914424967987418089499",
+      "absoluteError": 2.220446049250313e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=2 t=5.0",
+      "actual": 0.0377495513506237,
+      "reference": "0.037749551350623725818085365830070907253997081216455206635662789193370546161777757",
+      "absoluteError": 2.0816681711721685e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=2 t=10.0",
+      "actual": 0.00985245702332569,
+      "reference": "0.0098524570233256908467268708755293420976569642667046135438211017328152142905170538",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=5 t=0.0",
+      "actual": 1.0,
+      "reference": "1.0",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=5 t=0.1",
+      "actual": 0.9242301411546616,
+      "reference": "0.92423014115466037446926330032896976865536435195680214961633566208663244529339367",
+      "absoluteError": 1.2212453270876722e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=5 t=1.0",
+      "actual": 0.3632174676491239,
+      "reference": "0.36321746764912262560014851999753688959830917024023602324088748580296305417250558",
+      "absoluteError": 1.27675647831893e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=5 t=2.0",
+      "actual": 0.10193947882985795,
+      "reference": "0.10193947882985835624536110584228743062139808116575610924991746555799062687555436",
+      "absoluteError": 4.163336342344337e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=5 t=5.0",
+      "actual": 0.0041047159800533225,
+      "reference": "0.0041047159800533224205068787546381637034196974487271808542264302655519828465998027",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=5 t=10.0",
+      "actual": 0.0001709475757429635,
+      "reference": "0.00017094757574296359070631676277476099827285595009130525006210693902757024868812619",
+      "absoluteError": 1.0842021724855044e-19,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=9 t=0.0",
+      "actual": 1.0,
+      "reference": "1.0",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=9 t=0.1",
+      "actual": 0.9225364479566809,
+      "reference": "0.92253644795668120829841827935026512140301072500958915086833766767858701614402757",
+      "absoluteError": 3.3306690738754696e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=9 t=1.0",
+      "actual": 0.343436396137915,
+      "reference": "0.34343639613791351487795849072273034515961622561459190394977970879153566801713349",
+      "absoluteError": 1.4988010832439613e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=9 t=2.0",
+      "actual": 0.07655282377070077,
+      "reference": "0.076552823770701041203331096055493205185693439571350274460302964855292919303677254",
+      "absoluteError": 2.636779683484747e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=9 t=5.0",
+      "actual": 0.0007389679098032411,
+      "reference": "0.00073896790980324270113872395049700036082159888823267832732284558591610838053924921",
+      "absoluteError": 1.6263032587282567e-18,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=9 t=10.0",
+      "actual": 3.5782374319247345e-06,
+      "reference": "0.0000035782374319247357879892841747822238942513789041177170851203794614751549802360328",
+      "absoluteError": 1.2705494208814505e-21,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=29 t=0.0",
+      "actual": 1.0,
+      "reference": "1.0",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=29 t=0.1",
+      "actual": 0.9210324444873697,
+      "reference": "0.92103244448737375033001873577810361615064312426045942231931172039973324954345432",
+      "absoluteError": 4.107825191113079e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=29 t=1.0",
+      "actual": 0.32558198801619576,
+      "reference": "0.32558198801619354110991925749405237351732741910349316611889440245512179846804329",
+      "absoluteError": 2.220446049250313e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=29 t=2.0",
+      "actual": 0.054943637182966756,
+      "reference": "0.054943637182967189248372288056426334188566601006783793262662086118521270864783243",
+      "absoluteError": 4.3021142204224816e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=29 t=5.0",
+      "actual": 2.536631573542316e-05,
+      "reference": "0.00002536631573542323222691274461265806412331909826421696801341770293274266593563393",
+      "absoluteError": 7.453889935837843e-20,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=29 t=10.0",
+      "actual": 6.599862576433482e-11,
+      "reference": "0.000000000065998625764335124079534078971263512599365369901060066298772600202474547390334913",
+      "absoluteError": 2.972680326362443e-25,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=99 t=0.0",
+      "actual": 1.0,
+      "reference": "1.0",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=99 t=0.1",
+      "actual": 0.9205465507375649,
+      "reference": "0.92054655073758228699369196391047795963749141691574959643851284773195939709797841",
+      "absoluteError": 1.7430501486614958e-14,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=99 t=1.0",
+      "actual": 0.31974847413929164,
+      "reference": "0.31974847413930140375584869291194831971443621279275502527311009070566903291682655",
+      "absoluteError": 9.769962616701378e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=99 t=2.0",
+      "actual": 0.048239693372633036,
+      "reference": "0.048239693372632922737782347115555308632381170743024989991719282245348075827555364",
+      "absoluteError": 1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=99 t=5.0",
+      "actual": 2.481396013040971e-06,
+      "reference": "0.0000024813960130409478238933791054148466987623830989770264418791658319658926002817547",
+      "absoluteError": 2.286988957586611e-20,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "two-sided tail df=99 t=10.0",
+      "actual": 1.0939757007992273e-16,
+      "reference": "0.00000000000000010939757007992109008256726615595581014077537962563163674076875449561715716507053",
+      "absoluteError": 1.639351568662415e-30,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=1 alpha=.5",
+      "actual": 1.0,
+      "reference": "1.0",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=1 alpha=.5",
+      "actual": 0.5000000000000008,
+      "reference": "0.5",
+      "absoluteError": 7.771561172376096e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=1 alpha=.1",
+      "actual": 6.313751514675037,
+      "reference": "6.3137515146750430989794642447681860594473205031493181513100534957853842141328959",
+      "absoluteError": 6.217248937900877e-15,
+      "tolerance": 6.313751514675043e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=1 alpha=.1",
+      "actual": 0.09999999999999994,
+      "reference": "0.1",
+      "absoluteError": 6.938893903907228e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=1 alpha=.05",
+      "actual": 12.706204736174694,
+      "reference": "12.70620473617470464602167997884208746766873833004756927928550210985681826776165",
+      "absoluteError": 1.0658141036401503e-14,
+      "tolerance": 1.2706204736174704e-11,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=1 alpha=.05",
+      "actual": 0.04999999999999995,
+      "reference": "0.05",
+      "absoluteError": 5.551115123125783e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=1 alpha=.01",
+      "actual": 63.656741162871526,
+      "reference": "63.656741162871580995002423310727845103496292112315652892888382067356786633251455",
+      "absoluteError": 5.684341886080802e-14,
+      "tolerance": 6.365674116287158e-11,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=1 alpha=.01",
+      "actual": 0.009999999999999992,
+      "reference": "0.01",
+      "absoluteError": 8.673617379884035e-18,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=1 alpha=0.016666666666666666",
+      "actual": 38.188459297025574,
+      "reference": "38.188459297025610583939428683017886449665129717167926579498407739853743399421651",
+      "absoluteError": 3.552713678800501e-14,
+      "tolerance": 3.8188459297025606e-11,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=1 alpha=0.016666666666666666",
+      "actual": 0.01666666666666666,
+      "reference": "0.016666666666666666",
+      "absoluteError": 6.938893903907228e-18,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=1 alpha=0.00027397260273972606",
+      "actual": 2323.6620256899505,
+      "reference": "2323.6620256899505125064114990552547003020265695702410121970872107180374211067007",
+      "absoluteError": 0.0,
+      "tolerance": 2.3236620256899506e-09,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=1 alpha=0.00027397260273972606",
+      "actual": 0.0002739726027397261,
+      "reference": "0.00027397260273972606",
+      "absoluteError": 5.421010862427522e-20,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=1 alpha=.000001",
+      "actual": 636619.7723670572,
+      "reference": "636619.77236705774429993666848843400672088544790502905916140618120946444377655093",
+      "absoluteError": 5.820766091346741e-10,
+      "tolerance": 6.366197723670577e-07,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=1 alpha=.000001",
+      "actual": 9.999999999999987e-07,
+      "reference": "0.000001",
+      "absoluteError": 1.2705494208814505e-21,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=2 alpha=.5",
+      "actual": 0.8164965809277265,
+      "reference": "0.816496580927726032732428024901963797321982493552223376144230855750320125819105",
+      "absoluteError": 4.440892098500626e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=2 alpha=.5",
+      "actual": 0.5000000000000002,
+      "reference": "0.5",
+      "absoluteError": 2.220446049250313e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=2 alpha=.1",
+      "actual": 2.919985580353724,
+      "reference": "2.9199855803537256869606174438467472645852955900526932054669025606381893080196305",
+      "absoluteError": 1.7763568394002505e-15,
+      "tolerance": 2.9199855803537256e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=2 alpha=.1",
+      "actual": 0.09999999999999994,
+      "reference": "0.1",
+      "absoluteError": 6.938893903907228e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=2 alpha=.05",
+      "actual": 4.302652729749463,
+      "reference": "4.3026527297494638523209438926211750081876448753255625307177911917586066365762413",
+      "absoluteError": 8.881784197001252e-16,
+      "tolerance": 4.302652729749464e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=2 alpha=.05",
+      "actual": 0.04999999999999997,
+      "reference": "0.05",
+      "absoluteError": 3.469446951953614e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=2 alpha=.01",
+      "actual": 9.924843200918293,
+      "reference": "9.924843200918293114742383624018663473435995346454545731573002915155036699933932",
+      "absoluteError": 0.0,
+      "tolerance": 9.924843200918292e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=2 alpha=.01",
+      "actual": 0.009999999999999997,
+      "reference": "0.01",
+      "absoluteError": 3.469446951953614e-18,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=2 alpha=0.016666666666666666",
+      "actual": 7.648803937915536,
+      "reference": "7.6488039379155399623858427730300289342739067114255318270497781589394465438740674",
+      "absoluteError": 3.552713678800501e-15,
+      "tolerance": 7.64880393791554e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=2 alpha=0.016666666666666666",
+      "actual": 0.016666666666666656,
+      "reference": "0.016666666666666666",
+      "absoluteError": 1.0408340855860843e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=2 alpha=0.00027397260273972606",
+      "actual": 60.40281507100919,
+      "reference": "60.402815071009183548711048181684491515664456521555675639835539680292241735214637",
+      "absoluteError": 0.0,
+      "tolerance": 6.040281507100919e-11,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=2 alpha=0.00027397260273972606",
+      "actual": 0.0002739726027397264,
+      "reference": "0.00027397260273972606",
+      "absoluteError": 3.2526065174565133e-19,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=2 alpha=.000001",
+      "actual": 999.9992499998439,
+      "reference": "999.99924999984374994531247802733435058177184869766148412187144141252702420852526",
+      "absoluteError": 1.1368683772161603e-13,
+      "tolerance": 9.999992499998437e-10,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=2 alpha=.000001",
+      "actual": 1.0000000000000006e-06,
+      "reference": "0.000001",
+      "absoluteError": 6.352747104407253e-22,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=5 alpha=.5",
+      "actual": 0.7266868438004235,
+      "reference": "0.7266868438004226530150011071574763764937072106382390714466401229259195636461385",
+      "absoluteError": 7.771561172376096e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=5 alpha=.5",
+      "actual": 0.5000000000000008,
+      "reference": "0.5",
+      "absoluteError": 7.771561172376096e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=5 alpha=.1",
+      "actual": 2.0150483733330207,
+      "reference": "2.015048373333024237840722028225977667527532016972820998137316551733189013692464",
+      "absoluteError": 3.552713678800501e-15,
+      "tolerance": 2.015048373333024e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=5 alpha=.1",
+      "actual": 0.09999999999999963,
+      "reference": "0.1",
+      "absoluteError": 3.7470027081099033e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=5 alpha=.05",
+      "actual": 2.5705818356363146,
+      "reference": "2.5705818356363155146962462174396335133415305573969981882665955186273441404516698",
+      "absoluteError": 8.881784197001252e-16,
+      "tolerance": 2.5705818356363156e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=5 alpha=.05",
+      "actual": 0.05,
+      "reference": "0.05",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=5 alpha=.01",
+      "actual": 4.032142983555227,
+      "reference": "4.0321429835552280783684195326912100205889289276334821486247917373688097082970254",
+      "absoluteError": 8.881784197001252e-16,
+      "tolerance": 4.032142983555228e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=5 alpha=.01",
+      "actual": 0.00999999999999999,
+      "reference": "0.01",
+      "absoluteError": 1.0408340855860843e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=5 alpha=0.016666666666666666",
+      "actual": 3.5341107040583655,
+      "reference": "3.5341107040583668344491552776418701006374650231313061404642244131766218998092572",
+      "absoluteError": 1.3322676295501878e-15,
+      "tolerance": 3.5341107040583668e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=5 alpha=0.016666666666666666",
+      "actual": 0.016666666666666635,
+      "reference": "0.016666666666666666",
+      "absoluteError": 3.122502256758253e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=5 alpha=0.00027397260273972606",
+      "actual": 9.059453041598303,
+      "reference": "9.0594530415983033105814478800876824924278871893275068907528228712006554841995832",
+      "absoluteError": 0.0,
+      "tolerance": 9.059453041598302e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=5 alpha=0.00027397260273972606",
+      "actual": 0.0002739726027397259,
+      "reference": "0.00027397260273972606",
+      "absoluteError": 1.6263032587282567e-19,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=5 alpha=.000001",
+      "actual": 28.47847346298419,
+      "reference": "28.478473462984209563951326354954182713472013175889795026323199379702766892951306",
+      "absoluteError": 1.7763568394002505e-14,
+      "tolerance": 2.8478473462984206e-11,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=5 alpha=.000001",
+      "actual": 9.999999999999978e-07,
+      "reference": "0.000001",
+      "absoluteError": 2.117582368135751e-21,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=9 alpha=.5",
+      "actual": 0.7027221467513274,
+      "reference": "0.70272214675132636718268641861653286124467325611804493397358906601651832550913936",
+      "absoluteError": 9.992007221626409e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=9 alpha=.5",
+      "actual": 0.5000000000000007,
+      "reference": "0.5",
+      "absoluteError": 6.661338147750939e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=9 alpha=.1",
+      "actual": 1.8331129326562343,
+      "reference": "1.8331129326562371686854665102355382482397095647291622887515314189483755214412552",
+      "absoluteError": 2.886579864025407e-15,
+      "tolerance": 1.8331129326562373e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=9 alpha=.1",
+      "actual": 0.09999999999999976,
+      "reference": "0.1",
+      "absoluteError": 2.498001805406602e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=9 alpha=.05",
+      "actual": 2.2621571627982036,
+      "reference": "2.262157162798205542607769637943216168573499909959832001416316911431477501550196",
+      "absoluteError": 1.7763568394002505e-15,
+      "tolerance": 2.262157162798205e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=9 alpha=.05",
+      "actual": 0.04999999999999992,
+      "reference": "0.05",
+      "absoluteError": 8.326672684688674e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=9 alpha=.01",
+      "actual": 3.249835541592126,
+      "reference": "3.2498355415921262756304767675527655208669443788531035376002524775883650902630827",
+      "absoluteError": 4.440892098500626e-16,
+      "tolerance": 3.2498355415921264e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=9 alpha=.01",
+      "actual": 0.009999999999999974,
+      "reference": "0.01",
+      "absoluteError": 2.6020852139652106e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=9 alpha=0.016666666666666666",
+      "actual": 2.9333240883739853,
+      "reference": "2.933324088373988130019739089536291197404638202608612485438313747786577703241941",
+      "absoluteError": 2.6645352591003757e-15,
+      "tolerance": 2.933324088373988e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=9 alpha=0.016666666666666666",
+      "actual": 0.016666666666666594,
+      "reference": "0.016666666666666666",
+      "absoluteError": 7.28583859910259e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=9 alpha=0.00027397260273972606",
+      "actual": 5.7567076277473,
+      "reference": "5.7567076277473007353589777167422550217404679883347424880400264283438157963148953",
+      "absoluteError": 8.881784197001252e-16,
+      "tolerance": 5.756707627747301e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=9 alpha=0.00027397260273972606",
+      "actual": 0.0002739726027397259,
+      "reference": "0.00027397260273972606",
+      "absoluteError": 1.6263032587282567e-19,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=9 alpha=.000001",
+      "actual": 11.636782027328888,
+      "reference": "11.63678202732888998048132455488567652736917379196998153376169514023769005725607",
+      "absoluteError": 1.7763568394002505e-15,
+      "tolerance": 1.1636782027328889e-11,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=9 alpha=.000001",
+      "actual": 9.99999999999999e-07,
+      "reference": "0.000001",
+      "absoluteError": 1.0587911840678754e-21,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=29 alpha=.5",
+      "actual": 0.6830438608216158,
+      "reference": "0.68304386082161315009199601171697778816554974997844705123000743595110520414955801",
+      "absoluteError": 2.6645352591003757e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=29 alpha=.5",
+      "actual": 0.5000000000000022,
+      "reference": "0.5",
+      "absoluteError": 2.220446049250313e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=29 alpha=.1",
+      "actual": 1.6991270265334908,
+      "reference": "1.6991270265334977506309776935689800403056038906482580800891656514677726138552662",
+      "absoluteError": 6.8833827526759706e-15,
+      "tolerance": 1.6991270265334977e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=29 alpha=.1",
+      "actual": 0.09999999999999885,
+      "reference": "0.1",
+      "absoluteError": 1.1518563880486e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=29 alpha=.05",
+      "actual": 2.0452296421327,
+      "reference": "2.0452296421327042981937722215070749576866071584982500475471093732411698994528193",
+      "absoluteError": 4.440892098500626e-15,
+      "tolerance": 2.045229642132704e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=29 alpha=.05",
+      "actual": 0.04999999999999947,
+      "reference": "0.05",
+      "absoluteError": 5.342948306008566e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=29 alpha=.01",
+      "actual": 2.756385903670603,
+      "reference": "2.7563859036706054885959898087329905554960741181228489540067464527185919477274625",
+      "absoluteError": 2.220446049250313e-15,
+      "tolerance": 2.7563859036706053e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=29 alpha=.01",
+      "actual": 0.009999999999999966,
+      "reference": "0.01",
+      "absoluteError": 3.469446951953614e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=29 alpha=0.016666666666666666",
+      "actual": 2.540908149498901,
+      "reference": "2.5409081494989028406392333566314225811108617543160815938984787358580053009316455",
+      "absoluteError": 1.7763568394002505e-15,
+      "tolerance": 2.540908149498903e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=29 alpha=0.016666666666666666",
+      "actual": 0.016666666666666562,
+      "reference": "0.016666666666666666",
+      "absoluteError": 1.0408340855860843e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=29 alpha=0.00027397260273972606",
+      "actual": 4.138974346268487,
+      "reference": "4.1389743462684880862285511436491706320653411073910257471433831184689643037667827",
+      "absoluteError": 8.881784197001252e-16,
+      "tolerance": 4.138974346268488e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=29 alpha=0.00027397260273972606",
+      "actual": 0.00027397260273972503,
+      "reference": "0.00027397260273972606",
+      "absoluteError": 1.0299920638612292e-18,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=29 alpha=.000001",
+      "actual": 6.1700561014188295,
+      "reference": "6.1700561014188311614212785945226762038736141251095253301987271180175078022512146",
+      "absoluteError": 1.7763568394002505e-15,
+      "tolerance": 6.170056101418831e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=29 alpha=.000001",
+      "actual": 9.999999999999961e-07,
+      "reference": "0.000001",
+      "absoluteError": 3.8116482626443515e-21,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=99 alpha=.5",
+      "actual": 0.6769759855461386,
+      "reference": "0.67697598554615262575680012895008531375042361289853162059450504787334353277258448",
+      "absoluteError": 1.4099832412739488e-14,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=99 alpha=.5",
+      "actual": 0.4999999999999908,
+      "reference": "0.5",
+      "absoluteError": 9.2148511043888e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=99 alpha=.1",
+      "actual": 1.6603911560169275,
+      "reference": "1.6603911560169909038817123520598802792281464553581025283824400871483699667703596",
+      "absoluteError": 6.328271240363392e-14,
+      "tolerance": 1.6603911560169908e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=99 alpha=.1",
+      "actual": 0.09999999999998732,
+      "reference": "0.1",
+      "absoluteError": 1.2684298056342413e-14,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=99 alpha=.05",
+      "actual": 1.9842169515864168,
+      "reference": "1.9842169515864174951046220784633291197855195503741362769039321413034654155863945",
+      "absoluteError": 6.661338147750939e-16,
+      "tolerance": 1.9842169515864174e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=99 alpha=.05",
+      "actual": 0.049999999999999725,
+      "reference": "0.05",
+      "absoluteError": 2.7755575615628914e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=99 alpha=.01",
+      "actual": 2.62640545728083,
+      "reference": "2.626405457280827506480539476509631374819410655002680266841509117309608463606254",
+      "absoluteError": 2.6645352591003757e-15,
+      "tolerance": 2.6264054572808273e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=99 alpha=.01",
+      "actual": 0.010000000000000073,
+      "reference": "0.01",
+      "absoluteError": 7.28583859910259e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=99 alpha=0.016666666666666666",
+      "actual": 2.435339300401675,
+      "reference": "2.4353393004016718549732227397804667565240611270283270375873363116185721287928561",
+      "absoluteError": 3.1086244689504383e-15,
+      "tolerance": 2.4353393004016717e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=99 alpha=0.016666666666666666",
+      "actual": 0.016666666666666875,
+      "reference": "0.016666666666666666",
+      "absoluteError": 2.0816681711721685e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=99 alpha=0.00027397260273972606",
+      "actual": 3.7739194958044973,
+      "reference": "3.7739194958044942194067563655850696718035158931141100161715578287005155733847253",
+      "absoluteError": 3.1086244689504383e-15,
+      "tolerance": 3.773919495804494e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=99 alpha=0.00027397260273972606",
+      "actual": 0.00027397260273972953,
+      "reference": "0.00027397260273972606",
+      "absoluteError": 3.469446951953614e-18,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile df=99 alpha=.000001",
+      "actual": 5.2171642066494694,
+      "reference": "5.2171642066494652888751601758975571623667952034761770000297988782815757644405572",
+      "absoluteError": 4.440892098500626e-15,
+      "tolerance": 5.2171642066494646e-12,
+      "passed": true
+    },
+    {
+      "name": "quantile tail roundtrip df=99 alpha=.000001",
+      "actual": 1.0000000000000088e-06,
+      "reference": "0.000001",
+      "absoluteError": 8.893845946170154e-21,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "paired mean difference",
+      "actual": 4.4,
+      "reference": "4.4",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "sample paired SD ddof=1",
+      "actual": 2.1186998109427604,
+      "reference": "2.1186998109427604536388030392903200369104157641041790983386829093652710012489839",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "CI lower alpha=.05",
+      "actual": 2.8843734585633563,
+      "reference": "2.8843734585633542122739985622626484363629973823567484908361856232039410380766595",
+      "absoluteError": 2.220446049250313e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "CI upper alpha=.05",
+      "actual": 5.9156265414366445,
+      "reference": "5.9156265414366457877260014377373515636370026176432515091638143767960589619233405",
+      "absoluteError": 8.881784197001252e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "CI lower alpha=0.016666666666666666",
+      "actual": 2.434697183693576,
+      "reference": "2.4346971836935731213258023692627149120029138689185753447765219826384988077469107",
+      "absoluteError": 2.6645352591003757e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "CI upper alpha=0.016666666666666666",
+      "actual": 6.365302816306425,
+      "reference": "6.3653028163064268786741976307372850879970861310814246552234780173615011922530893",
+      "absoluteError": 1.7763568394002505e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "seed-level domain mean",
+      "actual": 8.8,
+      "reference": "8.8",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "seed-level domain SD",
+      "actual": 4.237399621885521,
+      "reference": "4.2373996218855209072776060785806400738208315282083581966773658187305420024979678",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.01, 0.04, 0.03] index=0",
+      "actual": 0.03,
+      "reference": "0.03",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.01, 0.04, 0.03] index=1",
+      "actual": 0.06,
+      "reference": "0.06",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.01, 0.04, 0.03] index=2",
+      "actual": 0.06,
+      "reference": "0.06",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.0, 0.05, 0.5] index=0",
+      "actual": 0.0,
+      "reference": "0.0",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.0, 0.05, 0.5] index=1",
+      "actual": 0.1,
+      "reference": "0.1",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.0, 0.05, 0.5] index=2",
+      "actual": 0.5,
+      "reference": "0.5",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.01, 0.01, 0.01] index=0",
+      "actual": 0.03,
+      "reference": "0.03",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.01, 0.01, 0.01] index=1",
+      "actual": 0.03,
+      "reference": "0.03",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.01, 0.01, 0.01] index=2",
+      "actual": 0.03,
+      "reference": "0.03",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [1.0, 1.0, 1.0] index=0",
+      "actual": 1.0,
+      "reference": "1.0",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [1.0, 1.0, 1.0] index=1",
+      "actual": 1.0,
+      "reference": "1.0",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [1.0, 1.0, 1.0] index=2",
+      "actual": 1.0,
+      "reference": "1.0",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.001, 0.01, 0.02, 0.9] index=0",
+      "actual": 0.004,
+      "reference": "0.004",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.001, 0.01, 0.02, 0.9] index=1",
+      "actual": 0.03,
+      "reference": "0.03",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.001, 0.01, 0.02, 0.9] index=2",
+      "actual": 0.04,
+      "reference": "0.04",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Holm [0.001, 0.01, 0.02, 0.9] index=3",
+      "actual": 0.9,
+      "reference": "0.9",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "one-sided Bonferroni upper family=3",
+      "actual": 6.0814025191440715,
+      "reference": "6.0814025191440713375975487419356689362939696059748737947050690837466120900127366",
+      "absoluteError": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "one-sided Bonferroni upper family=18",
+      "actual": 6.826621680356343,
+      "reference": "6.8266216803563439699974861014246558345148729608312525242110865156497974791510452",
+      "absoluteError": 8.881784197001252e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "one-sided Bonferroni upper family=72",
+      "actual": 7.447466359530281,
+      "reference": "7.4474663595302815255651670695274800722634191606694530228822673077607705430777203",
+      "absoluteError": 8.881784197001252e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "one-sided Bonferroni upper family=365",
+      "actual": 8.256946376401217,
+      "reference": "8.2569463764012181133070619619047247091126681867611900502610247159695256979466097",
+      "absoluteError": 1.7763568394002505e-15,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "zero variance, constant nonzero signs, zero denominator",
+      "passed": true
+    }
+  ],
+  "mpmathVersion": "1.3.0",
+  "decimalDigits": 80,
+  "correctedCritical": "2.262157162798205542607769637943216168573499909959832001416316911431477501550196",
+  "originalFailurePreserved": true,
+  "formulasUnchanged": true,
+  "assertionToleranceUnchanged": "1e-12",
+  "cpuSeconds": 9.734375,
+  "peakRssBytes": 25247744,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "developmentRuns": 0,
+  "holdoutInputs": 0,
+  "holdoutRuns": 0
+}

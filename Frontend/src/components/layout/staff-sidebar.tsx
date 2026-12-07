@@ -46,6 +46,7 @@ const NAV_ITEMS = [
     { href: "/admin/queue", label: "Giám sát hàng đợi", icon: ListOrdered, built: true },
     { href: "/admin/activity-logs", label: "Nhật ký hoạt động", icon: Activity, built: true },
     { href: "/admin/simulation", label: "Mô phỏng luồng bệnh nhân", icon: FlaskConical, built: true },
+    { href: "/admin/ai-routing-lab", label: "AI Routing Lab", icon: FlaskConical, built: true },
   ]},
 ] as const;
 

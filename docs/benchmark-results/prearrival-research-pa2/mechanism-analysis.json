@@ -1,0 +1,42 @@
+[
+  {
+    "id": "M1",
+    "name": "Outstanding commitment awareness",
+    "classification": "Directly observed selection pattern; outcome contribution supported by descriptive association",
+    "evidence": "Both reconstructed choices match archived selectors. Higher pre-arrival concentration, choosing more-committed siblings, final assignment gaps and physical queue metrics quantify the pattern separately on each trajectory.",
+    "notEstablished": "No intervention isolates commitment concentration from subsequent scheduling; room balance is not universally equivalent to shorter LOS.",
+    "source": "case-mechanism-summaries.json; behavior-comparisons.json; decision-reconstructions/"
+  },
+  {
+    "id": "M2",
+    "name": "Premature room avoidance",
+    "classification": "Idle-with-commitments and avoided alternatives directly observed; avoidable capacity loss plausible but not established",
+    "evidence": "Derived intervals measure service-idle rooms with outstanding pre-arrivals. Candidate states identify physically loaded choices with idle committed alternatives.",
+    "notEstablished": "A travelling patient cannot instantly fill idle capacity. Post-hoc idle intervals do not establish a feasible alternative routing outcome; no counterfactual travel or service events are generated.",
+    "source": "case-*-timeline.json; behavior-comparisons.json"
+  },
+  {
+    "id": "M3",
+    "name": "DAG scheduling interaction",
+    "classification": "Different step orders directly observed; contribution to LOS supported by descriptive association",
+    "evidence": "Sequential runs cannot disagree on next eligible step. Partial/independent runs have multiple READY candidates, same-state step disagreements and trajectory order differences. READY-to-service decomposition is an exact arithmetic explanation.",
+    "notEstablished": "Room choice and step choice change together under this objective; separate causal contributions are not identified.",
+    "source": "trajectory-comparisons.json; case-mechanism-summaries.json"
+  },
+  {
+    "id": "M4",
+    "name": "Service duration heterogeneity",
+    "classification": "ETA weighting directly observed; profile interaction descriptively supported; pure heterogeneity effect not isolated",
+    "evidence": "Heterogeneous expected A\u2013E durations are 300/600/420/900/240 seconds versus 300 each. Exploratory matched-seed differences of policy effects are provided.",
+    "notEstablished": "Total expected service work rises from 1500 to 2460 seconds/visit (64%); the profile comparison also changes offered load and is not a same-work heterogeneity experiment.",
+    "source": "exploratory-profile-interactions.json; archived inputs/"
+  },
+  {
+    "id": "M5",
+    "name": "Tail waiting and makespan",
+    "classification": "Completion-tail patterns and throughput identity directly observed",
+    "evidence": "Recorded patient completions identify median, P95, P99, makespan and final-five completion gap. Makespan difference is exactly the sum of P95-completion difference and tail-gap difference.",
+    "notEstablished": "Changing or dropping late patients is not evaluated. Full-window throughput is a finite-batch drain statistic, not demonstrated steady-state capacity.",
+    "source": "case-distributions.json; case-mechanism-summaries.json; trajectory-comparisons.json"
+  }
+]

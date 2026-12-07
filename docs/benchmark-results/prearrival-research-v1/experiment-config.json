@@ -1,0 +1,91 @@
+{
+  "version": "prearrival-research-v1",
+  "patientCount": 100,
+  "seeds": [
+    20261001,
+    20261002,
+    20261003,
+    20261004,
+    20261005,
+    20261006,
+    20261007,
+    20261008,
+    20261009,
+    20261010,
+    20261011,
+    20261012,
+    20261013,
+    20261014,
+    20261015,
+    20261016,
+    20261017,
+    20261018,
+    20261019,
+    20261020,
+    20261021,
+    20261022,
+    20261023,
+    20261024,
+    20261025,
+    20261026,
+    20261027,
+    20261028,
+    20261029,
+    20261030
+  ],
+  "workflows": [
+    "INDEPENDENT",
+    "SEQUENTIAL",
+    "PARTIAL"
+  ],
+  "profiles": [
+    "HOMOGENEOUS",
+    "HETEROGENEOUS"
+  ],
+  "delays": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "policies": [
+    "SYSTEM_WITH_PREARRIVAL",
+    "SYSTEM_WITHOUT_PREARRIVAL"
+  ],
+  "delaySeconds": {
+    "S0": [
+      0,
+      0
+    ],
+    "S1": [
+      30,
+      60
+    ],
+    "S2": [
+      120,
+      300
+    ],
+    "S3": [
+      300,
+      900
+    ],
+    "S4": {
+      "components": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "probabilities": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    }
+  },
+  "measurementWindow": "first visit arrival through last visit completion; full drain; no warmup",
+  "eventOrder": "time, COMPLETE/CHECKIN/ARRIVAL, insertion; route by patient index after batch; zero-delay check-in synchronous; start FIFO rooms after routing",
+  "percentile": "nearest rank ceil(0.95*n)-1",
+  "delta": "B-A",
+  "ci": "two-sided Student-t df=29, critical=2.045229642132703"
+}

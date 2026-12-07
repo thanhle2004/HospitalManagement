@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "patientCount": 12,
+  "scenarioSeeds": [440201, 440202, 440203, 440204, 440205, 440206, 440207, 440208, 440209, 440210, 440211, 440212],
+  "design": "One seed for every workflow × processing-profile × room-allocation cell",
+  "workflows": ["INDEPENDENT", "SEQUENTIAL", "PARTIAL"],
+  "processingProfiles": ["HOMOGENEOUS", "HETEROGENEOUS"],
+  "roomAllocations": ["BALANCED", "UNEVEN"],
+  "unevenServiceRoomCounts": { "SERVICE_A": 1, "SERVICE_B": 3, "SERVICE_C": 1, "SERVICE_D": 2, "SERVICE_E": 1 },
+  "snapshotDecisionOrdinals": [0, 8, 20],
+  "samplingRule": "Systematically select the predeclared decision ordinals when at least two valid physical actions exist; no outcome-based filtering",
+  "maximumSnapshots": 36,
+  "maximumAlternativesPerSnapshot": 4,
+  "alternativeCategories": ["SECOND_LOWEST_WAIT", "DIFFERENT_ROOM", "DIFFERENT_STEP", "SEEDED_RANDOM"],
+  "episodeDecisionTimeout": 5000,
+  "totalBranchEvaluationBudget": 180,
+  "continuationPolicy": "SYSTEM_COMPATIBILITY",
+  "frozenFinalEvaluationSeedsExcluded": { "start": 20261001, "count": 30 }
+}

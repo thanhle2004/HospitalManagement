@@ -1,0 +1,7475 @@
+{
+  "sources": [
+    {
+      "path": "Backend/prisma/seed.ts",
+      "sha256": "6a49d04825bd0e8e7efab8b913bc083ba43cead30dc759822536d3f3737b3b8e",
+      "numericLiterals": [
+        1000,
+        901111111,
+        902222222,
+        903333333
+      ]
+    },
+    {
+      "path": "Backend/scripts/build-ai-lab-demo-report.ts",
+      "sha256": "ba44a1b628b2d3dbaff46905da35b5c8ffa5579d5dcc584e9fa3654c55b4f1ca",
+      "numericLiterals": [
+        3000,
+        3001,
+        180000
+      ]
+    },
+    {
+      "path": "Backend/scripts/build-ai-lab-diagnostics-report.ts",
+      "sha256": "e743f4d2a32e717d48fce09003973dd2b1c2489a7d84dabd43776e7d4c5863a1",
+      "numericLiterals": [
+        1000,
+        2000,
+        3001,
+        3600000,
+        90003001,
+        90003002,
+        90003011,
+        90003012,
+        90003060,
+        90003065
+      ]
+    },
+    {
+      "path": "Backend/scripts/e2e/run-isolated-system-test.ts",
+      "sha256": "057855e244d510b666e5825cdb865a6e5aec1df172d65b1f5e7326dd54b60b3d",
+      "numericLiterals": [
+        3100
+      ]
+    },
+    {
+      "path": "Backend/scripts/system-test.ts",
+      "sha256": "f4988203b1c49edf3ec7d7664d650c3f031fd9a06fc0372b1afb1e2eab8a3868",
+      "numericLiterals": [
+        3000
+      ]
+    },
+    {
+      "path": "Backend/scripts/verify-ai-lab-demo.ts",
+      "sha256": "c26973e2a249f7ea41eb44ab4a7d64d8bf7370eb609f66c25c1551931785b4a0",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/scripts/verify-ai-lab-diagnostics.ts",
+      "sha256": "b01c78adfc9e8af687c0c3b7f4de6a20b7179c567928086ace0fb0fbab6ef507",
+      "numericLiterals": [
+        3600000,
+        90003001,
+        90003002,
+        90003060
+      ]
+    },
+    {
+      "path": "Backend/scripts/verify-ai-routing-lab.ts",
+      "sha256": "d45699ccc1380993a4b9f478f119fadaa17e3656de0399905f63ae8a7e1283d4",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/patient-auth/patient-auth.service.ts",
+      "sha256": "c0b106405ac64515c75c488c1dcd3f2168d007481e1266f0ae335b0816e2a08c",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/routing/strategies/routing-strategy.interface.ts",
+      "sha256": "9e9ae71f954c57030c3b9d5fc901d23822282107f0927f53436b5acccc674de0",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/routing/strategies/routing-strategy.spec.ts",
+      "sha256": "0f40f3125036736392e22bfb50beedbd504b8bd19b8168ecf21d7165779348dd",
+      "numericLiterals": [
+        1000,
+        4294967296
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/actors/patient-flow-e2e.spec.ts",
+      "sha256": "bc0e5c96ba5e43189bdd9b347e42074be49c2db123c584893ff2fc12c8c921c5",
+      "numericLiterals": [
+        12345
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/ai-routing-lab/lab-api.spec.ts",
+      "sha256": "64753cbe0003d174e32c6644e6e636766d29ef51030f986454c0d15e5dd2d4d2",
+      "numericLiterals": [
+        5601001,
+        90000001
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/ai-routing-lab/lab-contract.ts",
+      "sha256": "cd324706ced9e670442c3bbf9511a80402fbea24d961cc5c581e6068eeb7c0fd",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/ai-routing-lab/lab-runner.ts",
+      "sha256": "0a72dd9256d48a465786e22ddaeb09956517d10fe4fa45f1ed3b7b242e63a4b5",
+      "numericLiterals": [
+        5609999
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/ai-routing-lab/lab-service.spec.ts",
+      "sha256": "4062861073a46d82d6dfbaf7ddc97aaf143398f7a8c2903ab4abef53b855a0c2",
+      "numericLiterals": [
+        90002081,
+        90002091
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/ai-routing-lab/lab.spec.ts",
+      "sha256": "427633a56c646036dfc56c545658d3863fe298a029300890ca9f621272f02ec8",
+      "numericLiterals": [
+        1001,
+        4095,
+        5002001,
+        5601001,
+        5601036,
+        20261001,
+        100000000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/ai-routing-lab/policy-registry.ts",
+      "sha256": "dadc9ec54a221be1611564f232aa996365a6114041dc7fe1baf4b3f1f795f8fb",
+      "numericLiterals": [
+        5609999,
+        90000000,
+        99999999
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark-api.spec.ts",
+      "sha256": "bfe050bf24ed0cc67bc14088cf795a921241e758154d92a4fe467c8877c028f6",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark-experiment.spec.ts",
+      "sha256": "c8a5601d8c840a894474bbdce1f5f36247d72ce0c24818b9f1ac2996fe854953",
+      "numericLiterals": [
+        302653,
+        20261001,
+        20261002
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark-experiment.ts",
+      "sha256": "4c7d4228ea7fe23b47eddb6cf0616dd47cf23d00b2040ce5442b793f989a6f34",
+      "numericLiterals": [
+        4523,
+        13145,
+        42272,
+        48407,
+        51831,
+        55529,
+        59539,
+        63899,
+        68658,
+        73873,
+        79614,
+        85963,
+        93024,
+        100922,
+        109816,
+        119905,
+        144787,
+        160369,
+        178813,
+        182446,
+        200985,
+        228139,
+        262157,
+        302653,
+        306004,
+        364624,
+        446912,
+        570582,
+        706205,
+        776445
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark-response.dto.ts",
+      "sha256": "492f9daa4f4481c5b61e005a9e875cc8327fcbefe5f2b172ec77419119a7b2bc",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark-runner.ts",
+      "sha256": "d04d02867f826f6c365a90f21ee4663872df96a15c72b406976ce2f45a0b1aab",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark-scenario.generator.ts",
+      "sha256": "64b466d904313f06bdf1fe704436f17d714e9d7f6541eb69b3030f194705856e",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark-strategy.factory.ts",
+      "sha256": "06d228a0c16878db6e4f11e7ebc8d7b31b47152ceff9a42e22d247251013b3aa",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark.dto.ts",
+      "sha256": "8b56211144950a076ad71a01cf17731cf3c8513db04ca1dd78f1e3f8fca02bc7",
+      "numericLiterals": [
+        1000,
+        20261002
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark.spec.ts",
+      "sha256": "f3adcf584920e298d6d333815045a208bb15f0f2d78774d8adc5cbd3fd8848fd",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/benchmark/benchmark.types.ts",
+      "sha256": "b5d84a4ba48a541a6d33f1891f8a38633d52c1062b2c35b8504e5751a7fea1bb",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/engine/event-scheduler.spec.ts",
+      "sha256": "49f5de136c9e1119c1338e4fb984107b05ffc273db48381b31526220d7f5f6c9",
+      "numericLiterals": [
+        2000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/engine/event-scheduler.ts",
+      "sha256": "30860204c835966fae25155b75020c9f2f456d0a69fae8adb82a1bdaff5ccac0",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/engine/rng.spec.ts",
+      "sha256": "1acdb5a9f42c251f6f1088f24b9b25e6d5f5b9b93ea5c82d6eb64b0f4dfb259f",
+      "numericLiterals": [
+        2000,
+        5000,
+        12345,
+        20000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/engine/rng.ts",
+      "sha256": "bde193fa5640adfcd8cddc616d4f55bd1a80079fc0fcf2ea3e148cc113a7bb37",
+      "numericLiterals": [
+        1779033703,
+        2246822507,
+        3266489909,
+        3432918353,
+        4294967296
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/engine/simulation-engine.spec.ts",
+      "sha256": "62c58831c4d94ee8c02dd8957dba2a6b1b50177bb3105bf450a400c633b509d2",
+      "numericLiterals": [
+        12345
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/engine/simulation-engine.ts",
+      "sha256": "b2700999e737f5af70b594249c0b59dec3470f9362294f6a2e1414e423968dce",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/fixtures/utils/generate-simulation-identifiers.util.ts",
+      "sha256": "00884f77b0c8c45c4897b166072097aae755981348f66f01d1bafa3b91f6953a",
+      "numericLiterals": [
+        2606
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/metrics/outcome-diff.ts",
+      "sha256": "35729e573844f7959c461aa0405bbe7e8b4a9e9f43fbb959a85bd50a51273a2f",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/orchestrator/dto/create-simulation-run.dto.ts",
+      "sha256": "04a538715c50c76e3e8e57eca72438a796849ea2980e55a350b7e20831a52810",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/orchestrator/simulation-orchestrator.service.ts",
+      "sha256": "52951fb538bea533dc4b0ba97b6e87b2403d8f146a6e71faa0105fea1b8b50e5",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/orchestrator/simulation-run-config.types.ts",
+      "sha256": "a07b17bc2d5725557cc4c89f76651775c2a1cbb53ff0e5aacde4708a7a0e2cee",
+      "numericLiterals": [
+        5000,
+        60000,
+        300000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-research/experiment.ts",
+      "sha256": "5adacd0b38b493e73ef3bc0a714db4524b3a62542b15979db5106fb8da3d1323",
+      "numericLiterals": [
+        1800,
+        20261001
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-research/pa4-runner.ts",
+      "sha256": "7a65057fd0ab6ace2997ba0d3976f289b633fb30d994856414dc347b2ed64832",
+      "numericLiterals": [
+        1,
+        1000,
+        1620,
+        2160,
+        4700,
+        20261001
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-research/simulator.spec.ts",
+      "sha256": "1430ab04c388a345437a733763ee395debd017381ccb5251b0d469a4bc4579fc",
+      "numericLiterals": [
+        1000,
+        3600,
+        5000,
+        10000,
+        100000,
+        200000,
+        300000,
+        20261001
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-research/simulator.ts",
+      "sha256": "ecb1dd59fd210270c85123981d410f11f732d0e46d9389581579046d99eb812c",
+      "numericLiterals": [
+        1000,
+        3600000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/prearrival-research/verify_report.py",
+      "sha256": "eae03b1e60a86de8aa6d0e5fdda4d18d010ef8a6ef99063b4a4e1b98f194f262",
+      "numericLiterals": [
+        1000,
+        1800,
+        2000,
+        30000,
+        60000,
+        120000,
+        300000,
+        900000,
+        3600000,
+        20261001,
+        20261030,
+        20261031
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/counterfactual-experiment.ts",
+      "sha256": "34b93b997dabf68fa3b07587af0603006cf8eca4cae04f84d10973d35ea26b2a",
+      "numericLiterals": [
+        1000,
+        20261001,
+        20261030
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/counterfactual-learning-baselines.ts",
+      "sha256": "3f40a2ce64e331d674d570a75471af36ed107c594bf32fff8b6a885b38a20cdf",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/counterfactual-learning-dataset-v2.ts",
+      "sha256": "aa42deb3ea5f299129241efa5cf5d7e6ddfdcf233aba3e58d9a636421503b506",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/counterfactual-learning-dataset.ts",
+      "sha256": "c044170adf8a9b85bf30b8dde5aa0e845a4197c8a06253d599ff834e1677aaba",
+      "numericLiterals": [
+        90000000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/counterfactual-replay.spec.ts",
+      "sha256": "a0159f584e74a7e0af6217b2a624b1848e9fdc0aef7163c6af10b0d996577431",
+      "numericLiterals": [
+        440101,
+        440102,
+        440103
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/enhanced-observable-features.spec.ts",
+      "sha256": "c5b08bf97d4c28635864f734bf39009411aab38194500b94563325e3ae4d62db",
+      "numericLiterals": [
+        987654,
+        4700001,
+        4700002
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/heuristic-routing-experiment.ts",
+      "sha256": "fa22a6e60c0f65f5d125b646135c30593ff18e57cac4eae827152f47410279fc",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/hospital-lookahead-experiment.ts",
+      "sha256": "86be72ec428be47b1fd3788794ea9c1d98b53bcb424cde13c3e1c72e0d19f47c",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/hospital-lookahead-oracle.ts",
+      "sha256": "4e9e38c4dff7ee040c9a1a5990d0b4053f648073d1db5eace396e45981eab28b",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/hospital-lookahead-planner.spec.ts",
+      "sha256": "7c191d8b3df40a59cf61e2d093070e04cbe3e15f63999faa25d5ce68c960fdf7",
+      "numericLiterals": [
+        1000,
+        12345,
+        77777,
+        88888,
+        99999,
+        5600999,
+        5609999
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/hospital-lookahead-planner.ts",
+      "sha256": "31c30acf2ae5a977f251f581f6ec9241f0e636c985a5e980ce31a91bc5e5fc87",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/learnability-feature-export.ts",
+      "sha256": "5b41bf0b9adf2cc4883c46689d289ac64be06b91ef24c59d78b93f94cbc689cb",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/queue-area-measurement.spec.ts",
+      "sha256": "65a92df381f9aa4068e0d001937c79d758c300aa1b0a3bd1de88d80182340d8a",
+      "numericLiterals": [
+        1000,
+        1100,
+        1200,
+        1650,
+        5300999
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/random-valid.policy.ts",
+      "sha256": "15e291f5845fe6a6050b69516583c3fa9686cfc7b06cace85b5ca06d1d0f2811",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/readiness-audit.ts",
+      "sha256": "f495876013f6ddfaf2580b29edf66cd54171713fea19c68cbc2664db10d93151",
+      "numericLiterals": [
+        1000,
+        1249,
+        4096
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/research-bridge.ts",
+      "sha256": "9d466992e6f4d7408b87a79f7a30592e5c15a2b125829b4e3814374de2e0bda7",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/research-episode.controller.ts",
+      "sha256": "f0529bed3d2cfd7b7798d64f2f31a86b1ad3caeb44e09c543b51efe661ef1b10",
+      "numericLiterals": []
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/research-episode.spec.ts",
+      "sha256": "2c58499156d4018b614017bc09301acda857aa2f4226f24de4a45bfed1da6f35",
+      "numericLiterals": [
+        20261001
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/research-routing.spec.ts",
+      "sha256": "99f59a0b861916fd837c09899e95c54918fe62cd8abdcb9f5e8c11ace45a0b1c",
+      "numericLiterals": [
+        20261001,
+        20261002,
+        20261003
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/research-scenario-variant.spec.ts",
+      "sha256": "05a11774fe180cb40d86f731ddbad16395ce2cd03491dcaa1bd0f3e0b6b0b450",
+      "numericLiterals": [
+        33010001
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/short-horizon-failure-finalizer.ts",
+      "sha256": "413400979e25004bcc22e40a041d1281fa68a097a3e84d7640c990666e033b08",
+      "numericLiterals": [
+        5300048
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/research-routing/short-horizon-queue-area-experiment.ts",
+      "sha256": "3367970c9f5501b8db0718d4d6e3cffa89645f389059e1b6c2251e4850e4e760",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "Backend/src/modules/simulation/simulation.controller.ts",
+      "sha256": "95197b4baa58f2485c87394f38020001a58c0aa4557f27aad93edbc6456cdeab",
+      "numericLiterals": []
+    },
+    {
+      "path": "docs/benchmark-results/final-multiseed/experiment-config.json",
+      "sha256": "355ad0df54ba42c5f1279338a8702f0a6bd149ac2be47219dd6c388c63f15aeb",
+      "numericLiterals": [
+        2026,
+        20261001,
+        20261002,
+        20261003,
+        20261004,
+        20261005,
+        20261006,
+        20261007,
+        20261008,
+        20261009,
+        20261010,
+        20261011,
+        20261012,
+        20261013,
+        20261014,
+        20261015,
+        20261016,
+        20261017,
+        20261018,
+        20261019,
+        20261020,
+        20261021,
+        20261022,
+        20261023,
+        20261024,
+        20261025,
+        20261026,
+        20261027,
+        20261028,
+        20261029,
+        20261030
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/final-multiseed/scripts/generate_thesis_artifacts.py",
+      "sha256": "ba19cd9b73619d50006a11ed4604a6f6ca7946bc0414944228aeb1dfc959e700",
+      "numericLiterals": [
+        1120,
+        1640,
+        1800,
+        2000,
+        4523,
+        536471,
+        20261001,
+        20261031
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa2/analysis.py",
+      "sha256": "aabd6590387072ef05c56a8d514a9ee76d154906e1b572b2de3488bfc485a225",
+      "numericLiterals": [
+        1000,
+        1080,
+        4700,
+        36000,
+        540000,
+        1080000,
+        3600000,
+        20261001,
+        20261031
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa2/evidence.py",
+      "sha256": "b6b3f138f1589d0ffb2e9cbe31725389fed8f25fcba23e74026634374896be49",
+      "numericLiterals": [
+        1000,
+        1500,
+        2460,
+        3000
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa2/render.py",
+      "sha256": "ac604e308fc84066da42434358096dfada46286e5de774494ca4d39d16dbeb4d",
+      "numericLiterals": [
+        1000,
+        3600,
+        36000,
+        60000,
+        111827,
+        20261001,
+        20261030
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa2/test_analysis.py",
+      "sha256": "223a16794d6448e960ce215db8998250a6cca3cec810c1869fc50b4f833482dc",
+      "numericLiterals": [
+        8192
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa2/validate.py",
+      "sha256": "ce2b5afe3de44fbea4749d19f8bb2d626aff59c7775dc052db0cd1cd3584c043",
+      "numericLiterals": [
+        1080,
+        540000,
+        5076000,
+        20261001,
+        20261030
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa3/analysis/core.py",
+      "sha256": "b056d3680b351fec0af42a23ba1b8d7ea7d8406f1946898aa9519e6e4cc279ab",
+      "numericLiterals": [
+        1000,
+        1080,
+        3600
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa3/analysis/finalize.py",
+      "sha256": "fb2c8f28e7afae89bd9f42d3745726ccc5d95e2cfb659a404702376001eb6685",
+      "numericLiterals": [
+        1080
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa3/analysis/finish.py",
+      "sha256": "7658a85fb62b883937ca80334972713da3b395c0e36d59b2722fb6f6d82c0ee1",
+      "numericLiterals": [
+        1000,
+        1080,
+        10800,
+        60000,
+        120000,
+        540000,
+        5076000,
+        20261019
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa3/analysis/report.py",
+      "sha256": "aad95e8a0bcd315112e2aa5ada9baeb6143e61c91f16c86d5a6cfee3f4879c38",
+      "numericLiterals": [
+        1000,
+        1500,
+        2460,
+        3600000,
+        20261001,
+        20261019,
+        20261030
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa3/source-manifest.json",
+      "sha256": "3c301295940d9abd99a2d602955c32ba56ef947956f0e2352517972d61e68b70",
+      "numericLiterals": [
+        20261001,
+        20261002,
+        20261003,
+        20261004,
+        20261005,
+        20261006,
+        20261007,
+        20261008,
+        20261009,
+        20261010,
+        20261011,
+        20261012,
+        20261013,
+        20261014,
+        20261015,
+        20261016,
+        20261017,
+        20261018,
+        20261019,
+        20261020,
+        20261021,
+        20261022,
+        20261023,
+        20261024,
+        20261025,
+        20261026,
+        20261027,
+        20261028,
+        20261029,
+        20261030
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa4/analysis/analyze.py",
+      "sha256": "fe0cc944f4d1f853326a1f97a43a3dc5cc7398886ac3f64e836087e600c4413d",
+      "numericLiterals": [
+        1080,
+        1620,
+        2160,
+        3240
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa4/analysis/audit.py",
+      "sha256": "19b0c951761f1256ca56e8ee149fff32039dd49c54e174c47827d3842871da21",
+      "numericLiterals": [
+        1000,
+        1080,
+        1500,
+        1620,
+        2160,
+        2460,
+        3240,
+        3600,
+        20261001
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa4/analysis/charts.py",
+      "sha256": "fd0c1d0fe8d9aefc754df5007dd0351c02966276e9e8be7f3a92b7db90623473",
+      "numericLiterals": []
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa4/analysis/common.py",
+      "sha256": "990bd91588952afefbe0b7e9ea78cb24f51e85dca1a495e1524489a4c9addc31",
+      "numericLiterals": []
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa4/analysis/finalize.py",
+      "sha256": "56fd0ce9a87aae4e665fabac78f1cc39b7365b24a0d990702b06fd72b81bd55e",
+      "numericLiterals": [
+        1080,
+        1620,
+        2000,
+        2160,
+        2400,
+        3240
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa4/analysis/report.py",
+      "sha256": "d1879925881f097f5bb23ed12b173ffccaf93d7112209569c21cc011da3ff9c4",
+      "numericLiterals": [
+        3600
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa4/analysis/verify.py",
+      "sha256": "af18630b82f851cb5fac350abb5b455c4570dedfa5a5105ab5319fe97e1e1dd5",
+      "numericLiterals": [
+        1620,
+        3240,
+        8192,
+        324000,
+        1620000,
+        15228000
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-pa4/experiment-config.json",
+      "sha256": "2e244a16c3c02f8f7a670f06f903baa7825349c0c71dd612cee6e62ede44394e",
+      "numericLiterals": [
+        1080,
+        1620,
+        2160,
+        3240,
+        3600,
+        20261001,
+        20261002,
+        20261003,
+        20261004,
+        20261005,
+        20261006,
+        20261007,
+        20261008,
+        20261009,
+        20261010,
+        20261011,
+        20261012,
+        20261013,
+        20261014,
+        20261015,
+        20261016,
+        20261017,
+        20261018,
+        20261019,
+        20261020,
+        20261021,
+        20261022,
+        20261023,
+        20261024,
+        20261025,
+        20261026,
+        20261027,
+        20261028,
+        20261029,
+        20261030
+      ]
+    },
+    {
+      "path": "docs/benchmark-results/prearrival-research-v1/experiment-config.json",
+      "sha256": "d1453bed9e85f0ff8a22d05aca16d9a752add20d84a5feb6170aa08941581e1c",
+      "numericLiterals": [
+        20261001,
+        20261002,
+        20261003,
+        20261004,
+        20261005,
+        20261006,
+        20261007,
+        20261008,
+        20261009,
+        20261010,
+        20261011,
+        20261012,
+        20261013,
+        20261014,
+        20261015,
+        20261016,
+        20261017,
+        20261018,
+        20261019,
+        20261020,
+        20261021,
+        20261022,
+        20261023,
+        20261024,
+        20261025,
+        20261026,
+        20261027,
+        20261028,
+        20261029,
+        20261030
+      ]
+    },
+    {
+      "path": "Frontend/e2e/ai-routing-lab.spec.ts",
+      "sha256": "eaec4a8c4c3bd7836559c0575fcb88a06124c6f4216d19f564cbda869e432fb6",
+      "numericLiterals": [
+        1000,
+        1111,
+        3000,
+        3001,
+        4111,
+        8111,
+        10240,
+        20000,
+        11111111,
+        20261001,
+        90000000,
+        90000001,
+        99999999
+      ]
+    },
+    {
+      "path": "Frontend/e2e/simulation-benchmark.spec.ts",
+      "sha256": "25f171177e91a5a6389ebdef15d37d8e5276d198d10e6493ac242677587f9830",
+      "numericLiterals": [
+        1111,
+        2026,
+        3001,
+        4111,
+        8111,
+        12000,
+        18000,
+        30000,
+        35000,
+        72000,
+        90000,
+        100000,
+        11111111,
+        20261002
+      ]
+    },
+    {
+      "path": "Frontend/e2e-live/ai-routing-diagnostics.spec.ts",
+      "sha256": "d09b79793bc045d02d41faf6246fb02d1621d6a81daee0f4a40ddf4f079be46b",
+      "numericLiterals": [
+        1280,
+        180000,
+        600000,
+        90000000,
+        90003011,
+        90003012,
+        99999999
+      ]
+    },
+    {
+      "path": "Frontend/e2e-live/ai-routing-lab.spec.ts",
+      "sha256": "02d7908db4302e356346a786b5669f822dac1548d2315a9081b9aa8bd14ef477",
+      "numericLiterals": [
+        1000,
+        90000000,
+        90002022,
+        90002025,
+        90002031,
+        99999999
+      ]
+    },
+    {
+      "path": "Frontend/src/features/ai-routing-lab/api.ts",
+      "sha256": "e817a26fdc7a56eb3f471a04034dc523627b1b32ec7682ad40b61571c51f329b",
+      "numericLiterals": []
+    },
+    {
+      "path": "Frontend/src/features/simulation/presentation.ts",
+      "sha256": "3ba338d9c17bbc8f02b16dfa69528b0748b76e9ba3105a1a992636c19ac8ba4b",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "Frontend/src/features/simulation/types.ts",
+      "sha256": "c411d069a8b3aaece3d682de8f051e5afbfb314f4f63405cf6032b3dd589d28f",
+      "numericLiterals": []
+    },
+    {
+      "path": "Frontend/src/generated/critical-staff-contract.ts",
+      "sha256": "e7cc8cbe7351caf96f4c977a309a01e71a75554785a89b52c06d5a89e264b22c",
+      "numericLiterals": [
+        20261002
+      ]
+    },
+    {
+      "path": "Frontend/tests/simulation-seconds.test.ts",
+      "sha256": "738f37ce462fcdcab73c05ef5719172f5f808933e83168fef4593ab6d1581266",
+      "numericLiterals": []
+    },
+    {
+      "path": "research_rl/analyze_bifurcation.py",
+      "sha256": "765540a6030aafed9e3f533b0176a82f56679f8b0d79b1512cd7ea361ee490c0",
+      "numericLiterals": [
+        2000,
+        410001,
+        410002,
+        410003,
+        410004,
+        410005
+      ]
+    },
+    {
+      "path": "research_rl/analyze_candidate_value_v2.py",
+      "sha256": "b78639da1009ff3a983a60cd31f83694fbec9f08f9677c7aa7c7d5c3635f755e",
+      "numericLiterals": [
+        1000,
+        2000,
+        5200001,
+        5200002,
+        5200003
+      ]
+    },
+    {
+      "path": "research_rl/analyze_counterfactual.py",
+      "sha256": "e7d5a9ad6ae6b7316045eb83e902062517b6c0ba32fa0d823c98c9aea158c28b",
+      "numericLiterals": [
+        1000,
+        2000,
+        718096
+      ]
+    },
+    {
+      "path": "research_rl/analyze_counterfactual_dataset_v2.py",
+      "sha256": "d507c12f34bf7e6e297e4f09c95ff1d1fba9e6cd7282752392add5bc4df38c90",
+      "numericLiterals": [
+        1000,
+        2000,
+        5100001
+      ]
+    },
+    {
+      "path": "research_rl/analyze_counterfactual_learning.py",
+      "sha256": "6a19f58081ff7933ac88069169c84e2d3eb04011fd8c19003adab79665264afc",
+      "numericLiterals": [
+        1800,
+        2000
+      ]
+    },
+    {
+      "path": "research_rl/analyze_diagnostics.py",
+      "sha256": "4006dd9048c780355a7065c1d0ad555254117d21a84d7e334a5fb647b4118d38",
+      "numericLiterals": [
+        1000,
+        2000,
+        32000001,
+        32000002,
+        32000003
+      ]
+    },
+    {
+      "path": "research_rl/analyze_generalization.py",
+      "sha256": "db02aa8e62b0508ec0d516250146f1d4911722ad63f3e9a7457e303e1e7ca19e",
+      "numericLiterals": [
+        1000,
+        2000,
+        31000001
+      ]
+    },
+    {
+      "path": "research_rl/analyze_heuristic_routing.py",
+      "sha256": "724b6ef347aa664dcb2a59e2cd4515470d0e6167ac413325c12cc8c7fc34902e",
+      "numericLiterals": [
+        2000
+      ]
+    },
+    {
+      "path": "research_rl/analyze_hospital_lookahead.py",
+      "sha256": "258e2acf4484ed8188290b843a0c60150d5cf3034324da1ee4e4562d1db58393",
+      "numericLiterals": [
+        999999
+      ]
+    },
+    {
+      "path": "research_rl/analyze_routing_opportunity.py",
+      "sha256": "2d867b591388c4ce8c35ae16e630136526b8ba59877bbffbb99a7500ef4f95aa",
+      "numericLiterals": [
+        7200,
+        90000
+      ]
+    },
+    {
+      "path": "research_rl/analyze_routing_strategy_redesign.py",
+      "sha256": "7422728779b0af7413175fdb712c755cb5d593a5b8f4d61ffc43f52590ebf780",
+      "numericLiterals": [
+        1000,
+        5002001,
+        5002040,
+        5100001,
+        5100037,
+        5101001,
+        5101061,
+        20261001,
+        20261030
+      ]
+    },
+    {
+      "path": "research_rl/analyze_short_horizon_queue_area.py",
+      "sha256": "cf6fd732abe6039ad99a762db59b20af2f8a3507015170b64a5944e2503b9d02",
+      "numericLiterals": [
+        1000,
+        2000
+      ]
+    },
+    {
+      "path": "research_rl/analyze_short_horizon_queue_area_v2.py",
+      "sha256": "79cb70ca9006723e3e306a83ea4291ca871f401e7d9313044e7ce377b5c407af",
+      "numericLiterals": [
+        1000,
+        2000
+      ]
+    },
+    {
+      "path": "research_rl/analyze_smoke.py",
+      "sha256": "a8e9aadb1b0e240340dc7cf46900c169e611a6773016ac8b0dbc5f554c26fb45",
+      "numericLiterals": [
+        2000
+      ]
+    },
+    {
+      "path": "research_rl/analyze_stabilization.py",
+      "sha256": "45d968b1146988033c3f445d55eb1daefcfdb9b5dad494d2299b0cf2e4eb8deb",
+      "numericLiterals": [
+        2000
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/candidate-v2/training-config.snapshot.json",
+      "sha256": "94b77b40d40de7f16cd809827ba60d3e0863870647defebd313916562f949259",
+      "numericLiterals": [
+        3,
+        10000,
+        31000001,
+        32000001,
+        32000002,
+        32000003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/candidate-value-v2/experiment-configuration.json",
+      "sha256": "5f9e084903c775c0e6015551d203fe664e180a4042b9d2a71592e4cf61805530",
+      "numericLiterals": [
+        1,
+        2000,
+        10000,
+        5002001,
+        5002002,
+        5002003,
+        5002004,
+        5002005,
+        5002006,
+        5002007,
+        5002008,
+        5002009,
+        5002010,
+        5002011,
+        5002012,
+        5002013,
+        5002014,
+        5002015,
+        5002016,
+        5002017,
+        5002018,
+        5002019,
+        5002020,
+        5002021,
+        5002022,
+        5002023,
+        5002024,
+        5002025,
+        5002026,
+        5002027,
+        5002028,
+        5002029,
+        5002030,
+        5002031,
+        5002032,
+        5002033,
+        5002034,
+        5002035,
+        5002036,
+        5002037,
+        5002038,
+        5002039,
+        5002040,
+        5003001,
+        5003002,
+        5003003,
+        5003004,
+        5003005,
+        5003006,
+        5003007,
+        5003008,
+        5003009,
+        5003010,
+        5003011,
+        5003012,
+        5003013,
+        5003014,
+        5003015,
+        5003016,
+        5003017,
+        5003018,
+        5003019,
+        5003020,
+        5003021,
+        5003022,
+        5003023,
+        5003024,
+        5004001,
+        5004002,
+        5004003,
+        5004004,
+        5004005,
+        5004006,
+        5004007,
+        5004008,
+        5004009,
+        5004010,
+        5004011,
+        5004012,
+        5004013,
+        5004014,
+        5004015,
+        5004016,
+        5004017,
+        5004018,
+        5004019,
+        5004020,
+        5004021,
+        5004022,
+        5004023,
+        5004024,
+        5200001,
+        5200002,
+        5200003,
+        5200999,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/candidate-value-v2/reproducibility-metadata.json",
+      "sha256": "b751b72b88a09be75c94df5caf844b18fc9d1f93e6edfd0ea52cd097fddd0a08",
+      "numericLiterals": [
+        5200001,
+        5200002,
+        5200003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/counterfactual-learning-v1/dataset-manifest.json",
+      "sha256": "2897e4a1c66971f5022f41ceadb78e96a33bbf03dd3e82a6eaa3bccdf612ec83",
+      "numericLiterals": [
+        440201,
+        440202,
+        440203,
+        440204,
+        440205,
+        440206,
+        440207,
+        440208,
+        440209,
+        440210,
+        440211,
+        440212,
+        20261001,
+        20261002,
+        20261003,
+        20261004,
+        20261005,
+        20261006,
+        20261007,
+        20261008,
+        20261009,
+        20261010,
+        20261011,
+        20261012,
+        20261013,
+        20261014,
+        20261015,
+        20261016,
+        20261017,
+        20261018,
+        20261019,
+        20261020,
+        20261021,
+        20261022,
+        20261023,
+        20261024,
+        20261025,
+        20261026,
+        20261027,
+        20261028,
+        20261029,
+        20261030
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/counterfactual-learning-v1/generation-config.snapshot.json",
+      "sha256": "a27ee792a15b7dca0a3c091f6a853c23e13f1cdd034705aa8fd137486301065f",
+      "numericLiterals": [
+        1,
+        1000,
+        2500,
+        5000,
+        10000,
+        20000,
+        440201,
+        440202,
+        440203,
+        440204,
+        440205,
+        440206,
+        440207,
+        440208,
+        440209,
+        440210,
+        440211,
+        440212,
+        4501001,
+        4501002,
+        4501003,
+        4501004,
+        4501005,
+        4501006,
+        4501007,
+        4501008,
+        4501009,
+        4501010,
+        4501011,
+        4501012,
+        4501013,
+        4501014,
+        4501015,
+        4501016,
+        4501017,
+        4501018,
+        4502001,
+        4502002,
+        4502003,
+        4502004,
+        4502005,
+        4502006,
+        4502007,
+        4502008,
+        4502009,
+        4503001,
+        4503002,
+        4503003,
+        4503004,
+        4503005,
+        4503006,
+        4503007,
+        4503008,
+        4503009,
+        4504001,
+        4504002,
+        4504003,
+        4504004,
+        4504005,
+        4504006,
+        4601001,
+        4601002,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/counterfactual-learning-v1/reproducibility-metadata.json",
+      "sha256": "3a3dc2081be9ad73bc96dd42b3447240913c54258f541c826e866f19e7dbf9b4",
+      "numericLiterals": [
+        4601001,
+        4601002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/counterfactual-learning-v1/split-manifest.json",
+      "sha256": "170364fedd28474189bff9a7f5f216a822420153749bebd5363c056ae9e56f35",
+      "numericLiterals": [
+        4501001,
+        4501002,
+        4501003,
+        4501004,
+        4501005,
+        4501006,
+        4501007,
+        4501008,
+        4501009,
+        4501010,
+        4501011,
+        4501012,
+        4501013,
+        4501014,
+        4501015,
+        4501016,
+        4501017,
+        4501018,
+        4502001,
+        4502002,
+        4502003,
+        4502004,
+        4502005,
+        4502006,
+        4502007,
+        4502008,
+        4502009,
+        4503001,
+        4503002,
+        4503003,
+        4503004,
+        4503005,
+        4503006,
+        4503007,
+        4503008,
+        4503009
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/counterfactual-learning-v2/generation-config.snapshot.json",
+      "sha256": "643fa3d27dab6dc05b88c829d76fbc5d6344a1ddd06a69aaacab5de940efeee8",
+      "numericLiterals": [
+        5000,
+        6000,
+        440201,
+        440202,
+        440203,
+        440204,
+        440205,
+        440206,
+        440207,
+        440208,
+        440209,
+        440210,
+        440211,
+        440212,
+        4501001,
+        4501002,
+        4501003,
+        4501004,
+        4501005,
+        4501006,
+        4501007,
+        4501008,
+        4501009,
+        4501010,
+        4501011,
+        4501012,
+        4501013,
+        4501014,
+        4501015,
+        4501016,
+        4501017,
+        4501018,
+        4502001,
+        4502002,
+        4502003,
+        4502004,
+        4502005,
+        4502006,
+        4502007,
+        4502008,
+        4502009,
+        4503001,
+        4503002,
+        4503003,
+        4503004,
+        4503005,
+        4503006,
+        4503007,
+        4503008,
+        4503009,
+        4504001,
+        4504002,
+        4504003,
+        4504004,
+        4504005,
+        4504006,
+        5000001,
+        5000002,
+        5000003,
+        5000004,
+        5000005,
+        5000006,
+        5000007,
+        5000008,
+        5000009,
+        5000010,
+        5000011,
+        5000012,
+        5000013,
+        5000014,
+        5000015,
+        5000016,
+        5000017,
+        5000018,
+        5000019,
+        5000020,
+        5000021,
+        5000022,
+        5000023,
+        5000024,
+        5000025,
+        5000026,
+        5000027,
+        5000028,
+        5000029,
+        5000030,
+        5000031,
+        5000032,
+        5000033,
+        5000034,
+        5000035,
+        5000036,
+        5000037,
+        5000038,
+        5000039,
+        5000040,
+        5000041,
+        5000042,
+        5000043,
+        5000044,
+        5000045,
+        5000046,
+        5000047,
+        5000048,
+        5000049,
+        5000050,
+        5000051,
+        5000052,
+        5000053,
+        5000054,
+        5000055,
+        5000056,
+        5000057,
+        5000058,
+        5000059,
+        5000060,
+        5000061,
+        5000062,
+        5000063,
+        5000064,
+        5000065,
+        5000066,
+        5000067,
+        5000068,
+        5000069,
+        5000070,
+        5000071,
+        5000072,
+        5000073,
+        5000074,
+        5000075,
+        5000076,
+        5000077,
+        5000078,
+        5000079,
+        5000080,
+        5000081,
+        5000082,
+        5000083,
+        5000084,
+        5000085,
+        5000086,
+        5000087,
+        5000088,
+        5000089,
+        5000090,
+        5000091,
+        5000092,
+        5000093,
+        5000094,
+        5000095,
+        5000096,
+        5000097,
+        5000098,
+        5000099,
+        5000100,
+        5000101,
+        5000102,
+        5000103,
+        5000104,
+        5000105,
+        5000106,
+        5000107,
+        5000108,
+        5000109,
+        5000110,
+        5000111,
+        5000112,
+        5000113,
+        5000114,
+        5000115,
+        5000116,
+        5000117,
+        5000118,
+        5000119,
+        5000120,
+        5001001,
+        5001002,
+        5001003,
+        5001004,
+        5001005,
+        5001006,
+        5001007,
+        5001008,
+        5001009,
+        5001010,
+        5001011,
+        5001012,
+        5001013,
+        5001014,
+        5001015,
+        5001016,
+        5001017,
+        5001018,
+        5001019,
+        5001020,
+        5001021,
+        5001022,
+        5001023,
+        5001024,
+        5001025,
+        5001026,
+        5001027,
+        5001028,
+        5001029,
+        5001030,
+        5001031,
+        5001032,
+        5001033,
+        5001034,
+        5001035,
+        5001036,
+        5001037,
+        5001038,
+        5001039,
+        5001040,
+        5002001,
+        5002002,
+        5002003,
+        5002004,
+        5002005,
+        5002006,
+        5002007,
+        5002008,
+        5002009,
+        5002010,
+        5002011,
+        5002012,
+        5002013,
+        5002014,
+        5002015,
+        5002016,
+        5002017,
+        5002018,
+        5002019,
+        5002020,
+        5002021,
+        5002022,
+        5002023,
+        5002024,
+        5002025,
+        5002026,
+        5002027,
+        5002028,
+        5002029,
+        5002030,
+        5002031,
+        5002032,
+        5002033,
+        5002034,
+        5002035,
+        5002036,
+        5002037,
+        5002038,
+        5002039,
+        5002040,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/counterfactual-learning-v2/scenario-split-manifest.json",
+      "sha256": "294b954bc438b785da39051a841672b3fb35ee64303d221f670939caf3b1fb1a",
+      "numericLiterals": [
+        5000001,
+        5000002,
+        5000003,
+        5000004,
+        5000005,
+        5000006,
+        5000007,
+        5000008,
+        5000009,
+        5000010,
+        5000011,
+        5000012,
+        5000013,
+        5000014,
+        5000015,
+        5000016,
+        5000017,
+        5000018,
+        5000019,
+        5000020,
+        5000021,
+        5000022,
+        5000023,
+        5000024,
+        5000025,
+        5000026,
+        5000027,
+        5000028,
+        5000029,
+        5000030,
+        5000031,
+        5000032,
+        5000033,
+        5000034,
+        5000035,
+        5000036,
+        5000037,
+        5000038,
+        5000039,
+        5000040,
+        5000041,
+        5000042,
+        5000043,
+        5000044,
+        5000045,
+        5000046,
+        5000047,
+        5000048,
+        5000049,
+        5000050,
+        5000051,
+        5000052,
+        5000053,
+        5000054,
+        5000055,
+        5000056,
+        5000057,
+        5000058,
+        5000059,
+        5000060,
+        5000061,
+        5000062,
+        5000063,
+        5000064,
+        5000065,
+        5000066,
+        5000067,
+        5000068,
+        5000069,
+        5000070,
+        5000071,
+        5000072,
+        5000073,
+        5000074,
+        5000075,
+        5000076,
+        5000077,
+        5000078,
+        5000079,
+        5000080,
+        5000081,
+        5000082,
+        5000083,
+        5000084,
+        5000085,
+        5000086,
+        5000087,
+        5000088,
+        5000089,
+        5000090,
+        5000091,
+        5000092,
+        5000093,
+        5000094,
+        5000095,
+        5000096,
+        5000097,
+        5000098,
+        5000099,
+        5000100,
+        5000101,
+        5000102,
+        5000103,
+        5000104,
+        5000105,
+        5000106,
+        5000107,
+        5000108,
+        5000109,
+        5000110,
+        5000111,
+        5000112,
+        5000113,
+        5000114,
+        5000115,
+        5000116,
+        5000117,
+        5000118,
+        5000119,
+        5000120,
+        5001001,
+        5001002,
+        5001003,
+        5001004,
+        5001005,
+        5001006,
+        5001007,
+        5001008,
+        5001009,
+        5001010,
+        5001011,
+        5001012,
+        5001013,
+        5001014,
+        5001015,
+        5001016,
+        5001017,
+        5001018,
+        5001019,
+        5001020,
+        5001021,
+        5001022,
+        5001023,
+        5001024,
+        5001025,
+        5001026,
+        5001027,
+        5001028,
+        5001029,
+        5001030,
+        5001031,
+        5001032,
+        5001033,
+        5001034,
+        5001035,
+        5001036,
+        5001037,
+        5001038,
+        5001039,
+        5001040
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/counterfactual-learning-v2/train-scenario-manifest.json",
+      "sha256": "3b552bdce3a6a0361bb55d0aa340c0448f5a707584c325f5ba166d3eb6136314",
+      "numericLiterals": [
+        5472,
+        9501,
+        5000001,
+        5000002,
+        5000003,
+        5000004,
+        5000005,
+        5000006,
+        5000007,
+        5000008,
+        5000009,
+        5000010,
+        5000011,
+        5000012,
+        5000013,
+        5000014,
+        5000015,
+        5000016,
+        5000017,
+        5000018,
+        5000019,
+        5000020,
+        5000021,
+        5000022,
+        5000023,
+        5000024,
+        5000025,
+        5000026,
+        5000027,
+        5000028,
+        5000029,
+        5000030,
+        5000031,
+        5000032,
+        5000033,
+        5000034,
+        5000035,
+        5000036,
+        5000037,
+        5000038,
+        5000039,
+        5000040,
+        5000041,
+        5000042,
+        5000043,
+        5000044,
+        5000045,
+        5000046,
+        5000047,
+        5000048,
+        5000049,
+        5000050,
+        5000051,
+        5000052,
+        5000053,
+        5000054,
+        5000055,
+        5000056,
+        5000057,
+        5000058,
+        5000059,
+        5000060,
+        5000061,
+        5000062,
+        5000063,
+        5000064,
+        5000065,
+        5000066,
+        5000067,
+        5000068,
+        5000069,
+        5000070,
+        5000071,
+        5000072,
+        5000073,
+        5000074,
+        5000075,
+        5000076,
+        5000077,
+        5000078,
+        5000079,
+        5000080,
+        5000081,
+        5000082,
+        5000083,
+        5000084,
+        5000085,
+        5000086,
+        5000087,
+        5000088,
+        5000089,
+        5000090,
+        5000091,
+        5000092,
+        5000093,
+        5000094,
+        5000095,
+        5000096,
+        5000097,
+        5000098,
+        5000099,
+        5000100,
+        5000101,
+        5000102,
+        5000103,
+        5000104,
+        5000105,
+        5000106,
+        5000107,
+        5000108,
+        5000109,
+        5000110,
+        5000111,
+        5000112,
+        5000113,
+        5000114,
+        5000115,
+        5000116,
+        5000117,
+        5000118,
+        5000119,
+        5000120
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/counterfactual-learning-v2/untouched-holdout-reservation.json",
+      "sha256": "093d670e9bd321ef06146d2f2d2aa88a9685744be6180d29599f59cd13d36ef5",
+      "numericLiterals": [
+        5002001,
+        5002002,
+        5002003,
+        5002004,
+        5002005,
+        5002006,
+        5002007,
+        5002008,
+        5002009,
+        5002010,
+        5002011,
+        5002012,
+        5002013,
+        5002014,
+        5002015,
+        5002016,
+        5002017,
+        5002018,
+        5002019,
+        5002020,
+        5002021,
+        5002022,
+        5002023,
+        5002024,
+        5002025,
+        5002026,
+        5002027,
+        5002028,
+        5002029,
+        5002030,
+        5002031,
+        5002032,
+        5002033,
+        5002034,
+        5002035,
+        5002036,
+        5002037,
+        5002038,
+        5002039,
+        5002040
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/counterfactual-learning-v2/validation-scenario-manifest.json",
+      "sha256": "b58794e8962bbf181799bf3d75f6faf2e3f3737147413ae539fec72f0ee431a9",
+      "numericLiterals": [
+        5001001,
+        5001002,
+        5001003,
+        5001004,
+        5001005,
+        5001006,
+        5001007,
+        5001008,
+        5001009,
+        5001010,
+        5001011,
+        5001012,
+        5001013,
+        5001014,
+        5001015,
+        5001016,
+        5001017,
+        5001018,
+        5001019,
+        5001020,
+        5001021,
+        5001022,
+        5001023,
+        5001024,
+        5001025,
+        5001026,
+        5001027,
+        5001028,
+        5001029,
+        5001030,
+        5001031,
+        5001032,
+        5001033,
+        5001034,
+        5001035,
+        5001036,
+        5001037,
+        5001038,
+        5001039,
+        5001040
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/generalization-v1/experiment-manifest.json",
+      "sha256": "e85c4d50fb086e479cac239ceba2f8121f19a1383a39b9ccf456afe10e3bc875",
+      "numericLiterals": [
+        3,
+        1000,
+        5000,
+        10240,
+        20000,
+        410001,
+        410002,
+        410003,
+        410004,
+        410005,
+        20261001,
+        31010001,
+        32010001,
+        32010002,
+        32010003,
+        32010004,
+        32010005,
+        33010001,
+        33010002,
+        33010003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/generalization-v1/seed-410001/experiment-config.snapshot.json",
+      "sha256": "e85c4d50fb086e479cac239ceba2f8121f19a1383a39b9ccf456afe10e3bc875",
+      "numericLiterals": [
+        3,
+        1000,
+        5000,
+        10240,
+        20000,
+        410001,
+        410002,
+        410003,
+        410004,
+        410005,
+        20261001,
+        31010001,
+        32010001,
+        32010002,
+        32010003,
+        32010004,
+        32010005,
+        33010001,
+        33010002,
+        33010003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/generalization-v1/seed-410002/experiment-config.snapshot.json",
+      "sha256": "e85c4d50fb086e479cac239ceba2f8121f19a1383a39b9ccf456afe10e3bc875",
+      "numericLiterals": [
+        3,
+        1000,
+        5000,
+        10240,
+        20000,
+        410001,
+        410002,
+        410003,
+        410004,
+        410005,
+        20261001,
+        31010001,
+        32010001,
+        32010002,
+        32010003,
+        32010004,
+        32010005,
+        33010001,
+        33010002,
+        33010003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/generalization-v1/seed-410003/experiment-config.snapshot.json",
+      "sha256": "e85c4d50fb086e479cac239ceba2f8121f19a1383a39b9ccf456afe10e3bc875",
+      "numericLiterals": [
+        3,
+        1000,
+        5000,
+        10240,
+        20000,
+        410001,
+        410002,
+        410003,
+        410004,
+        410005,
+        20261001,
+        31010001,
+        32010001,
+        32010002,
+        32010003,
+        32010004,
+        32010005,
+        33010001,
+        33010002,
+        33010003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/generalization-v1/seed-410004/experiment-config.snapshot.json",
+      "sha256": "e85c4d50fb086e479cac239ceba2f8121f19a1383a39b9ccf456afe10e3bc875",
+      "numericLiterals": [
+        3,
+        1000,
+        5000,
+        10240,
+        20000,
+        410001,
+        410002,
+        410003,
+        410004,
+        410005,
+        20261001,
+        31010001,
+        32010001,
+        32010002,
+        32010003,
+        32010004,
+        32010005,
+        33010001,
+        33010002,
+        33010003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/generalization-v1/seed-410005/experiment-config.snapshot.json",
+      "sha256": "e85c4d50fb086e479cac239ceba2f8121f19a1383a39b9ccf456afe10e3bc875",
+      "numericLiterals": [
+        3,
+        1000,
+        5000,
+        10240,
+        20000,
+        410001,
+        410002,
+        410003,
+        410004,
+        410005,
+        20261001,
+        31010001,
+        32010001,
+        32010002,
+        32010003,
+        32010004,
+        32010005,
+        33010001,
+        33010002,
+        33010003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/generalization-v1/selected/experiment-manifest.json",
+      "sha256": "e85c4d50fb086e479cac239ceba2f8121f19a1383a39b9ccf456afe10e3bc875",
+      "numericLiterals": [
+        3,
+        1000,
+        5000,
+        10240,
+        20000,
+        410001,
+        410002,
+        410003,
+        410004,
+        410005,
+        20261001,
+        31010001,
+        32010001,
+        32010002,
+        32010003,
+        32010004,
+        32010005,
+        33010001,
+        33010002,
+        33010003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/heuristic-routing-v1/frozen-experiment-configuration.json",
+      "sha256": "88a627e1954f1be42f8ee5417b18d1ff7032a0e2827b92c282d8d3e2d48dc58f",
+      "numericLiterals": [
+        2000,
+        5002001,
+        5100001,
+        5100002,
+        5100003,
+        5100004,
+        5100005,
+        5100006,
+        5100007,
+        5100008,
+        5100009,
+        5100010,
+        5100011,
+        5100012,
+        5100013,
+        5100014,
+        5100015,
+        5100016,
+        5100017,
+        5100018,
+        5100019,
+        5100020,
+        5100021,
+        5100022,
+        5100023,
+        5100024,
+        5100025,
+        5100026,
+        5100027,
+        5100028,
+        5100029,
+        5100030,
+        5100031,
+        5100032,
+        5100033,
+        5100034,
+        5100035,
+        5100036,
+        5101001,
+        5101002,
+        5101003,
+        5101004,
+        5101005,
+        5101006,
+        5101007,
+        5101008,
+        5101009,
+        5101010,
+        5101011,
+        5101012,
+        5101013,
+        5101014,
+        5101015,
+        5101016,
+        5101017,
+        5101018,
+        5101019,
+        5101020,
+        5101021,
+        5101022,
+        5101023,
+        5101024,
+        5101025,
+        5101026,
+        5101027,
+        5101028,
+        5101029,
+        5101030,
+        5101031,
+        5101032,
+        5101033,
+        5101034,
+        5101035,
+        5101036,
+        5101037,
+        5101038,
+        5101039,
+        5101040,
+        5101041,
+        5101042,
+        5101043,
+        5101044,
+        5101045,
+        5101046,
+        5101047,
+        5101048,
+        5101049,
+        5101050,
+        5101051,
+        5101052,
+        5101053,
+        5101054,
+        5101055,
+        5101056,
+        5101057,
+        5101058,
+        5101059,
+        5101060,
+        5109999,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/heuristic-routing-v1/reproducibility-metadata.json",
+      "sha256": "ee407439c0ccbd2de7e9005656f03570baac8925a3d567b1105247a4470946d7",
+      "numericLiterals": []
+    },
+    {
+      "path": "research_rl/artifacts/heuristic-routing-v1/scenario-seed-manifests.json",
+      "sha256": "e60ee3eaab24a4b3724681694eac11ad3c5e52e5a098ea962f84e66f04eff04f",
+      "numericLiterals": [
+        5100001,
+        5100002,
+        5100003,
+        5100004,
+        5100005,
+        5100006,
+        5100007,
+        5100008,
+        5100009,
+        5100010,
+        5100011,
+        5100012,
+        5100013,
+        5100014,
+        5100015,
+        5100016,
+        5100017,
+        5100018,
+        5100019,
+        5100020,
+        5100021,
+        5100022,
+        5100023,
+        5100024,
+        5100025,
+        5100026,
+        5100027,
+        5100028,
+        5100029,
+        5100030,
+        5100031,
+        5100032,
+        5100033,
+        5100034,
+        5100035,
+        5100036,
+        5101001,
+        5101002,
+        5101003,
+        5101004,
+        5101005,
+        5101006,
+        5101007,
+        5101008,
+        5101009,
+        5101010,
+        5101011,
+        5101012,
+        5101013,
+        5101014,
+        5101015,
+        5101016,
+        5101017,
+        5101018,
+        5101019,
+        5101020,
+        5101021,
+        5101022,
+        5101023,
+        5101024,
+        5101025,
+        5101026,
+        5101027,
+        5101028,
+        5101029,
+        5101030,
+        5101031,
+        5101032,
+        5101033,
+        5101034,
+        5101035,
+        5101036,
+        5101037,
+        5101038,
+        5101039,
+        5101040,
+        5101041,
+        5101042,
+        5101043,
+        5101044,
+        5101045,
+        5101046,
+        5101047,
+        5101048,
+        5101049,
+        5101050,
+        5101051,
+        5101052,
+        5101053,
+        5101054,
+        5101055,
+        5101056,
+        5101057,
+        5101058,
+        5101059,
+        5101060
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/hospital-lookahead-v1/confirmation-scenario-manifest.frozen.json",
+      "sha256": "e1e44afaa1fdf6c749bc148a2b302180f37c83a91b94132c6331be474937b239",
+      "numericLiterals": [
+        5601001,
+        5601002,
+        5601003,
+        5601004,
+        5601005,
+        5601006,
+        5601007,
+        5601008,
+        5601009,
+        5601010,
+        5601011,
+        5601012,
+        5601013,
+        5601014,
+        5601015,
+        5601016,
+        5601017,
+        5601018,
+        5601019,
+        5601020,
+        5601021,
+        5601022,
+        5601023,
+        5601024,
+        5601025,
+        5601026,
+        5601027,
+        5601028,
+        5601029,
+        5601030,
+        5601031,
+        5601032,
+        5601033,
+        5601034,
+        5601035,
+        5601036
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/hospital-lookahead-v1/development-scenario-manifest.json",
+      "sha256": "ac49f19afab594559e9ee7635bbb30d6ab20d7e50e3944c22f4dd1b7d3e066e3",
+      "numericLiterals": [
+        5600001,
+        5600002,
+        5600003,
+        5600004,
+        5600005,
+        5600006,
+        5600007,
+        5600008,
+        5600009,
+        5600010,
+        5600011,
+        5600012,
+        5600013,
+        5600014,
+        5600015,
+        5600016,
+        5600017,
+        5600018,
+        5600019,
+        5600020,
+        5600021,
+        5600022,
+        5600023,
+        5600024
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/hospital-lookahead-v1/experiment-config.snapshot.json",
+      "sha256": "7ea6b15cdf066df6ee727db9cbecf0fc7e0ff3cd581155fe85c1b6b4c9c9629f",
+      "numericLiterals": [
+        2000,
+        5002001,
+        5300001,
+        5400001,
+        5600001,
+        5600002,
+        5600003,
+        5600004,
+        5600005,
+        5600006,
+        5600007,
+        5600008,
+        5600009,
+        5600010,
+        5600011,
+        5600012,
+        5600013,
+        5600014,
+        5600015,
+        5600016,
+        5600017,
+        5600018,
+        5600019,
+        5600020,
+        5600021,
+        5600022,
+        5600023,
+        5600024,
+        5601001,
+        5601002,
+        5601003,
+        5601004,
+        5601005,
+        5601006,
+        5601007,
+        5601008,
+        5601009,
+        5601010,
+        5601011,
+        5601012,
+        5601013,
+        5601014,
+        5601015,
+        5601016,
+        5601017,
+        5601018,
+        5601019,
+        5601020,
+        5601021,
+        5601022,
+        5601023,
+        5601024,
+        5601025,
+        5601026,
+        5601027,
+        5601028,
+        5601029,
+        5601030,
+        5601031,
+        5601032,
+        5601033,
+        5601034,
+        5601035,
+        5601036,
+        5609998,
+        5609999,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/hospital-lookahead-v1/reproducibility-metadata.json",
+      "sha256": "4aedd66bffed195e1bc0295d140e3023e9276439f04ed98e540498ac65bdbf4a",
+      "numericLiterals": [
+        2000,
+        5600001,
+        5600024,
+        5601001,
+        5601036,
+        5609998,
+        5609999
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/learnability-audit-v1/reproducibility-metadata.json",
+      "sha256": "2d40fb39006ecce4bf9d25793d463d360fc6f7a2b7d20ceb2903869951ece62f",
+      "numericLiterals": [
+        1000,
+        4800001,
+        4800999
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/routing-strategy-redesign-v1/reproducibility-metadata.json",
+      "sha256": "e813b0df0959b16e095b8aadf4833ea423c0dbc38cb3c7ca1db41fcd20061cd0",
+      "numericLiterals": []
+    },
+    {
+      "path": "research_rl/artifacts/short-horizon-queue-area-v1/experiment-config.snapshot.json",
+      "sha256": "44597408622768144b7913001f2a94881bc9ad002d16ff8610e1d2f4421c1253",
+      "numericLiterals": [
+        1000,
+        1200,
+        2000,
+        5002001,
+        5300001,
+        5300002,
+        5300003,
+        5300004,
+        5300005,
+        5300006,
+        5300007,
+        5300008,
+        5300009,
+        5300010,
+        5300011,
+        5300012,
+        5300013,
+        5300014,
+        5300015,
+        5300016,
+        5300017,
+        5300018,
+        5300019,
+        5300020,
+        5300021,
+        5300022,
+        5300023,
+        5300024,
+        5300025,
+        5300026,
+        5300027,
+        5300028,
+        5300029,
+        5300030,
+        5300031,
+        5300032,
+        5300033,
+        5300034,
+        5300035,
+        5300036,
+        5300037,
+        5300038,
+        5300039,
+        5300040,
+        5300041,
+        5300042,
+        5300043,
+        5300044,
+        5300045,
+        5300046,
+        5300047,
+        5300048,
+        5309999,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/short-horizon-queue-area-v1/reproducibility-metadata.json",
+      "sha256": "3d0b5cc7c05f895ef868338f50cbaab1fd83b2127bdae62ee54e3439674f8b1d",
+      "numericLiterals": [
+        2026
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/short-horizon-queue-area-v1/scenario-manifest.partial.json",
+      "sha256": "0603d1bc825bc0471ca3834adcb5a0a0e6be9991e2dba6516b9fb34d2e618e95",
+      "numericLiterals": [
+        5300001,
+        5300002,
+        5300003,
+        5300004,
+        5300005,
+        5300006,
+        5300007,
+        5300008,
+        5300009,
+        5300010,
+        5300011,
+        5300012,
+        5300013,
+        5300014,
+        5300015,
+        5300016,
+        5300017,
+        5300018,
+        5300019,
+        5300020,
+        5300021,
+        5300022,
+        5300023,
+        5300024,
+        5300025,
+        5300026,
+        5300027,
+        5300028,
+        5300029,
+        5300030,
+        5300031,
+        5300032,
+        5300033,
+        5300034,
+        5300035,
+        5300036,
+        5300037,
+        5300038,
+        5300039,
+        5300040,
+        5300041,
+        5300042,
+        5300043,
+        5300044,
+        5300045,
+        5300046,
+        5300047
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/short-horizon-queue-area-v1/snapshot-manifest.partial.json",
+      "sha256": "c86bedb6568841fd85c2000856898b50b76ae142c6412cb910f259d31d680303",
+      "numericLiterals": [
+        5300001,
+        5300002,
+        5300003,
+        5300004,
+        5300005,
+        5300006,
+        5300007,
+        5300008,
+        5300009,
+        5300010,
+        5300011,
+        5300012,
+        5300013,
+        5300014,
+        5300015,
+        5300016,
+        5300017,
+        5300018,
+        5300019,
+        5300020,
+        5300021,
+        5300022,
+        5300023,
+        5300024,
+        5300025,
+        5300026,
+        5300027,
+        5300028,
+        5300029,
+        5300030,
+        5300031,
+        5300032,
+        5300033,
+        5300034,
+        5300035,
+        5300036,
+        5300037,
+        5300038,
+        5300039,
+        5300040,
+        5300041,
+        5300042,
+        5300043,
+        5300044,
+        5300045,
+        5300046,
+        5300047
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/short-horizon-queue-area-v2/experiment-config.snapshot.json",
+      "sha256": "df5cfb923a8159f14efb87951c9a86daf23be854790e5a1590a93c9d47b5d994",
+      "numericLiterals": [
+        1000,
+        1200,
+        2000,
+        5002001,
+        5300001,
+        5400001,
+        5400002,
+        5400003,
+        5400004,
+        5400005,
+        5400006,
+        5400007,
+        5400008,
+        5400009,
+        5400010,
+        5400011,
+        5400012,
+        5400013,
+        5400014,
+        5400015,
+        5400016,
+        5400017,
+        5400018,
+        5400019,
+        5400020,
+        5400021,
+        5400022,
+        5400023,
+        5400024,
+        5400025,
+        5400026,
+        5400027,
+        5400028,
+        5400029,
+        5400030,
+        5400031,
+        5400032,
+        5400033,
+        5400034,
+        5400035,
+        5400036,
+        5400037,
+        5400038,
+        5400039,
+        5400040,
+        5400041,
+        5400042,
+        5400043,
+        5400044,
+        5400045,
+        5400046,
+        5400047,
+        5400048,
+        5409999,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/short-horizon-queue-area-v2/reproducibility-metadata.json",
+      "sha256": "592b44a172d0ca50c046f126fcbaa64ba9b7532612d7cd656b9f7135a70824cb",
+      "numericLiterals": [
+        2000,
+        5409999
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/short-horizon-queue-area-v2/scenario-manifest.json",
+      "sha256": "afe157206978a9d87ba3da9d5e86e767ad069ad5cb6bc763482070cf2bcb7802",
+      "numericLiterals": [
+        5400001,
+        5400002,
+        5400003,
+        5400004,
+        5400005,
+        5400006,
+        5400007,
+        5400008,
+        5400009,
+        5400010,
+        5400011,
+        5400012,
+        5400013,
+        5400014,
+        5400015,
+        5400016,
+        5400017,
+        5400018,
+        5400019,
+        5400020,
+        5400021,
+        5400022,
+        5400023,
+        5400024,
+        5400025,
+        5400026,
+        5400027,
+        5400028,
+        5400029,
+        5400030,
+        5400031,
+        5400032,
+        5400033,
+        5400034,
+        5400035,
+        5400036,
+        5400037,
+        5400038,
+        5400039,
+        5400040,
+        5400041,
+        5400042,
+        5400043,
+        5400044,
+        5400045,
+        5400046,
+        5400047,
+        5400048
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/short-horizon-queue-area-v2/scenario-seed-manifest.json",
+      "sha256": "f8338c77bc06c570c827d61d55a25ac7fffc116152b2f37ea18163d177460232",
+      "numericLiterals": [
+        5400001,
+        5400002,
+        5400003,
+        5400004,
+        5400005,
+        5400006,
+        5400007,
+        5400008,
+        5400009,
+        5400010,
+        5400011,
+        5400012,
+        5400013,
+        5400014,
+        5400015,
+        5400016,
+        5400017,
+        5400018,
+        5400019,
+        5400020,
+        5400021,
+        5400022,
+        5400023,
+        5400024,
+        5400025,
+        5400026,
+        5400027,
+        5400028,
+        5400029,
+        5400030,
+        5400031,
+        5400032,
+        5400033,
+        5400034,
+        5400035,
+        5400036,
+        5400037,
+        5400038,
+        5400039,
+        5400040,
+        5400041,
+        5400042,
+        5400043,
+        5400044,
+        5400045,
+        5400046,
+        5400047,
+        5400048
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/short-horizon-queue-area-v2/snapshot-manifest.json",
+      "sha256": "c4f60209ad217ba88a3a870c30fc4b5f8e1a61d423bee233e845c6e93c88a677",
+      "numericLiterals": [
+        5400001,
+        5400002,
+        5400003,
+        5400004,
+        5400005,
+        5400006,
+        5400007,
+        5400008,
+        5400009,
+        5400010,
+        5400011,
+        5400012,
+        5400013,
+        5400014,
+        5400015,
+        5400016,
+        5400017,
+        5400018,
+        5400019,
+        5400020,
+        5400021,
+        5400022,
+        5400023,
+        5400024,
+        5400025,
+        5400026,
+        5400027,
+        5400028,
+        5400029,
+        5400030,
+        5400031,
+        5400032,
+        5400033,
+        5400034,
+        5400035,
+        5400036,
+        5400037,
+        5400038,
+        5400039,
+        5400040,
+        5400041,
+        5400042,
+        5400043,
+        5400044,
+        5400045,
+        5400046,
+        5400047,
+        5400048
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/smoke-v1/training-config.snapshot.json",
+      "sha256": "81853b546fe4043d9b82d59f8c4d2bee977d35979e37bf81234f05a8a60b9c6c",
+      "numericLiterals": [
+        3,
+        1000,
+        10000,
+        20261001,
+        31000001,
+        32000001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/experiment-config.json",
+      "sha256": "777259ca83e07e228678ce4af2bdb4c2c722f0c3cd55df57802732ac9c0b96e1",
+      "numericLiterals": [
+        1,
+        3,
+        1000,
+        1024,
+        10240,
+        30720,
+        510001,
+        510002,
+        510003,
+        510004,
+        510005,
+        520001,
+        520002,
+        520003,
+        520004,
+        520005,
+        530001,
+        530002,
+        530003,
+        530004,
+        530005,
+        20261001,
+        51010001,
+        54010001,
+        54010002,
+        55010001,
+        55010002,
+        55010003,
+        56010001,
+        56010002,
+        57010001,
+        57010002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/stage-a/common-state-probe.metadata.json",
+      "sha256": "c7a5679af2b50d84768859b994df5cd7bb5a3f0f5d6969f2f6167fb90d923b5f",
+      "numericLiterals": [
+        54010001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "5162d68363df1a9320a878e80149125af48ce071a4e845feaa1154c951698978",
+      "numericLiterals": [
+        3,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "6600dc4c4d2c39a3ef4aa049137f97157910a95698a4ee55dcc1f2134c432e6b",
+      "numericLiterals": [
+        3,
+        1024,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-003-step-001536/metadata.json",
+      "sha256": "c8b4740c63ea554531f90eb2fd419ff5875bcb648d9142cecc725145730e832e",
+      "numericLiterals": [
+        3,
+        1536,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-004-step-002048/metadata.json",
+      "sha256": "fe09f3a3ed3fcd9ac125a681d082d0e9904b77ffca5242e13dd3d116f0567ec4",
+      "numericLiterals": [
+        3,
+        2048,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-005-step-002560/metadata.json",
+      "sha256": "485076b89f52496b66409c2b93a39138b96c1b844497eece5d0480fc7d61f0eb",
+      "numericLiterals": [
+        3,
+        2560,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-006-step-003072/metadata.json",
+      "sha256": "41bb3f4966ce1e7a55b87b4730c9b20f391e2f0b1ed59b88fcc1a65525584d62",
+      "numericLiterals": [
+        3,
+        3072,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-007-step-003584/metadata.json",
+      "sha256": "4697e4e80b4a3ceac1aa8f85be271b46646f96afd5f77d018cd16b3cecd8e093",
+      "numericLiterals": [
+        3,
+        3584,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-008-step-004096/metadata.json",
+      "sha256": "cc22af7173be761f3ddfadda4de9c9ab69cf6c6ee11ae78edb8dbd4b5aa39f24",
+      "numericLiterals": [
+        3,
+        4096,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-009-step-004608/metadata.json",
+      "sha256": "84ae5bd1f6146639f8517635b1dd02e52e9745cc3b65100609b88ea4519ed9fc",
+      "numericLiterals": [
+        3,
+        4608,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-010-step-005120/metadata.json",
+      "sha256": "069d2e5126084dbf229a7fd9d8a4b78b5259393e5078e046c792a10ce78ae4be",
+      "numericLiterals": [
+        3,
+        5120,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-011-step-005632/metadata.json",
+      "sha256": "35164ae23f490e4be3059045d04cf6cc829e837b5ba97f1e817132a3b22f7992",
+      "numericLiterals": [
+        3,
+        5632,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-012-step-006144/metadata.json",
+      "sha256": "f2b737ceef5dbc5489757b8c89f8c8aa261c9005fbf853ab572786b819ebcc95",
+      "numericLiterals": [
+        3,
+        6144,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-013-step-006656/metadata.json",
+      "sha256": "e63265e295f53b7c1379c87949b1bf5d45e994716bcb7f11415ef6e0cebe9e3e",
+      "numericLiterals": [
+        3,
+        6656,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-014-step-007168/metadata.json",
+      "sha256": "9ae6e0f71a174f74423432ee3e6c3b5d61aa42256ae5774d9126141a0e9ef73b",
+      "numericLiterals": [
+        3,
+        7168,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-015-step-007680/metadata.json",
+      "sha256": "d738ad5a1f52ed5bec64c1055533744d08e5b5745192a9358a700aded3544014",
+      "numericLiterals": [
+        3,
+        7680,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-016-step-008192/metadata.json",
+      "sha256": "e4a19d2a76cf4e8b39f6039b990633324fd5adcf8c4b20267452ddeff17e58cf",
+      "numericLiterals": [
+        3,
+        8192,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-017-step-008704/metadata.json",
+      "sha256": "3633373b3316275aaa2a39120208ac13613b31daa49be34dfb901b8020d894fe",
+      "numericLiterals": [
+        3,
+        8704,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-018-step-009216/metadata.json",
+      "sha256": "80130710e20ec39efa3487b5fb81b4e5565c08cb2887ee289ae0d6c293e47013",
+      "numericLiterals": [
+        3,
+        9216,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-019-step-009728/metadata.json",
+      "sha256": "90762d4a7fdd95577fd5d8a4dfb846dc451cf95d17d294969a20eeaf8ec5824d",
+      "numericLiterals": [
+        3,
+        9728,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L1/checkpoints/rollout-020-step-010240/metadata.json",
+      "sha256": "ef3f2a289a59803bcd29ed2eb3bf1ee723a0badde168764807aea19c81bdfa98",
+      "numericLiterals": [
+        3,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "68c6c45a67bfa83faf8ee9aec2f3273a2eb0ae2414c71ed2d332fb6ba029df8d",
+      "numericLiterals": [
+        3,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "7a41599185222189d3ed9349d5efce176adf0b5438b1728ad2b21e8048393ce6",
+      "numericLiterals": [
+        3,
+        1024,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-003-step-001536/metadata.json",
+      "sha256": "c4935e735ac86cd5cc9914c1ca312e05c13df0c4f3a489a6ac556db6b2740cc0",
+      "numericLiterals": [
+        3,
+        1536,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-004-step-002048/metadata.json",
+      "sha256": "123cff8bd7ba7ae314f474f538dd5282f12c59847b97bab2ef4b52031726ce14",
+      "numericLiterals": [
+        3,
+        2048,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-005-step-002560/metadata.json",
+      "sha256": "8bca9cdc0608ed4f5296818dee0e0381a7a345478546b0fce23887f1abee6e41",
+      "numericLiterals": [
+        3,
+        2560,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-006-step-003072/metadata.json",
+      "sha256": "5a2342133b26e5981ff91f950dacb06b3f1e2442d4e9f209b95763998cbf9421",
+      "numericLiterals": [
+        3,
+        3072,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-007-step-003584/metadata.json",
+      "sha256": "94fa640dcbd18cafaa513f4a0048826c369cab9cc0e102023a25f0daf5338a14",
+      "numericLiterals": [
+        3,
+        3584,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-008-step-004096/metadata.json",
+      "sha256": "e78237e0cd0a4f9d43064bb4f83bd74500cbac3a04ea40742459b31bb9d20c87",
+      "numericLiterals": [
+        3,
+        4096,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-009-step-004608/metadata.json",
+      "sha256": "e0d3a739bed208623a76d9ba74968f2d4cdc916ac3abf49e2f6133056e90e3e3",
+      "numericLiterals": [
+        3,
+        4608,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-010-step-005120/metadata.json",
+      "sha256": "7d2416778b36c75c84e3f135280da598c456a1e432a38ed8299436ffedcc57dd",
+      "numericLiterals": [
+        3,
+        5120,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-011-step-005632/metadata.json",
+      "sha256": "426ed07d3ae4ed9af4ca0f123a478e3b71f45d031ad696df8e36a5b6e49e1f65",
+      "numericLiterals": [
+        3,
+        5632,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-012-step-006144/metadata.json",
+      "sha256": "d267ae6caa2a8fb07e70f15d08fd93fab9bf55e6ca355b8b6213a26178801241",
+      "numericLiterals": [
+        3,
+        6144,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-013-step-006656/metadata.json",
+      "sha256": "22869a71a30fb8342738ca2e35af188932bdd8e4aaa7536d3de47ea3c1e13856",
+      "numericLiterals": [
+        3,
+        6656,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-014-step-007168/metadata.json",
+      "sha256": "b92b016b7f8d8ee09a3cbf378090739b4f29c6b2da102aae881e64ef7e24ff10",
+      "numericLiterals": [
+        3,
+        7168,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-015-step-007680/metadata.json",
+      "sha256": "4ab1f48fed636899168f8d7958170eefbf507d51eac452133b0f2991a5c1a8a5",
+      "numericLiterals": [
+        3,
+        7680,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-016-step-008192/metadata.json",
+      "sha256": "176b468a7c4ed8f730f2a9395aebb4f50b12097ae31178bfedcc2b8a0968537a",
+      "numericLiterals": [
+        3,
+        8192,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-017-step-008704/metadata.json",
+      "sha256": "0182efcbb072c6ef0bc7bcad435fea367e90f1f8178ce8f74156e79d64b9eedb",
+      "numericLiterals": [
+        3,
+        8704,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-018-step-009216/metadata.json",
+      "sha256": "19e7bf768c0d2fb4f2e2a14d21a414a6ae356958a27784f0e2f8119b982affdc",
+      "numericLiterals": [
+        3,
+        9216,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-019-step-009728/metadata.json",
+      "sha256": "b307e7ddc12602972948ce099ca2ac98bfa1cf7143660e610fab1be64d524e41",
+      "numericLiterals": [
+        3,
+        9728,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L2/checkpoints/rollout-020-step-010240/metadata.json",
+      "sha256": "46b119b33e18b42766fbd5fb6ca875b7cf32e6b612ba9c1e0e9f64b00dfe2699",
+      "numericLiterals": [
+        3,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "9fb4645f7374515f3059ae17451672ae64da2e7b156cd46b86da5c81dd77e6ef",
+      "numericLiterals": [
+        3,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "0010c50add140d67c4264c36b681204698a513ffa7f39b8db895982cd91de235",
+      "numericLiterals": [
+        3,
+        1024,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-003-step-001536/metadata.json",
+      "sha256": "5071ed413cbe3577a47554561b534f2dbf9ce0892beee4048c56acd77f7646ac",
+      "numericLiterals": [
+        3,
+        1536,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-004-step-002048/metadata.json",
+      "sha256": "f838497be47ea83f74ff791cbe6e39a7317d968fe92eb1d3d864519c35a02f4f",
+      "numericLiterals": [
+        3,
+        2048,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-005-step-002560/metadata.json",
+      "sha256": "5d1fa3bbd3822b79db29fc5fdd6702d51484ee41c8de7ec417b3b258bf1615bc",
+      "numericLiterals": [
+        3,
+        2560,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-006-step-003072/metadata.json",
+      "sha256": "d6c655f4cc65497bdebdfaf44cfb0561f390a5ba6742c614add18149b5efeb5c",
+      "numericLiterals": [
+        3,
+        3072,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-007-step-003584/metadata.json",
+      "sha256": "b8244a8460db42bab6be26dd4ce192e0797e1071963da1f3d415d8701c8dcd74",
+      "numericLiterals": [
+        3,
+        3584,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-008-step-004096/metadata.json",
+      "sha256": "979002a7fa57b73a838bc203971220650c56bf374dca6f57ec7134c4604a5059",
+      "numericLiterals": [
+        3,
+        4096,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-009-step-004608/metadata.json",
+      "sha256": "706a423d068f3493c7e8476c24cc41f7ece26bc6068ba2d66ec1e40edb51f24a",
+      "numericLiterals": [
+        3,
+        4608,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-010-step-005120/metadata.json",
+      "sha256": "949ea166c79d8af3c2219f0dca250f440b07020bfd3bb597aaf217f1ca469780",
+      "numericLiterals": [
+        3,
+        5120,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-011-step-005632/metadata.json",
+      "sha256": "ec431e9c72489465644c3787378521342bf6a657a7af5f79cc2a6ae4d9287385",
+      "numericLiterals": [
+        3,
+        5632,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-012-step-006144/metadata.json",
+      "sha256": "9614bc528d7d46980dddfec42efde895918ff9fc73ce766e7ef5e94169661011",
+      "numericLiterals": [
+        3,
+        6144,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-013-step-006656/metadata.json",
+      "sha256": "0c92c78ba0e402e6afd78d3066602cf303a552c31056d9ea84226ed3f4963241",
+      "numericLiterals": [
+        3,
+        6656,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-014-step-007168/metadata.json",
+      "sha256": "d973aeb0389943d719da18d3c6ac60532f0fa55ad70710c232a2ff5d00874529",
+      "numericLiterals": [
+        3,
+        7168,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-015-step-007680/metadata.json",
+      "sha256": "540b7e0c2cc2cf030e3ee80dbbaa49be21044eb69dffd58e1a9ef5c4579c4266",
+      "numericLiterals": [
+        3,
+        7680,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-016-step-008192/metadata.json",
+      "sha256": "3e201c7e8bbb4006c5f86e3c6164fcde3c6128d514d4c6966251b990d2d28674",
+      "numericLiterals": [
+        3,
+        8192,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-017-step-008704/metadata.json",
+      "sha256": "e8ceb8c3c0ffa86774b1db4f300c8a10fdbee576665e24b81dea0f9a5397fd44",
+      "numericLiterals": [
+        3,
+        8704,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-018-step-009216/metadata.json",
+      "sha256": "64758fd7c5b2b162917fa0e68b16ebf4cd872c2f9a8ee9198aeacec0d6f148b6",
+      "numericLiterals": [
+        3,
+        9216,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-019-step-009728/metadata.json",
+      "sha256": "66d256fee8f083783f06a32278e1bc35444e5dcdb500cdb23727e054e9cff886",
+      "numericLiterals": [
+        3,
+        9728,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L3/checkpoints/rollout-020-step-010240/metadata.json",
+      "sha256": "ac62570b4347c2d9d038669f089b0d55d1415a7ff01bdc6402539590b23e274b",
+      "numericLiterals": [
+        3,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "0a28ccd90821dd5668341e4e87fd4f0b2f8a79261e1004de1ba24800afad5382",
+      "numericLiterals": [
+        3,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "ee00e8ea8012ebb296dabace3c6476e4f6dc48abb1010b24d3fbeedb20688773",
+      "numericLiterals": [
+        3,
+        1024,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-003-step-001536/metadata.json",
+      "sha256": "e64667231e9df4a695fd90bdd96e3f4021a3f1515cd60b5bd7d2cc54ed310486",
+      "numericLiterals": [
+        3,
+        1536,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-004-step-002048/metadata.json",
+      "sha256": "8383157aed545184504fc32c165375e4a43687bb6e3875d0bf65876a5ceba939",
+      "numericLiterals": [
+        3,
+        2048,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-005-step-002560/metadata.json",
+      "sha256": "cec01eaeb67c507bfd021c588fa27c48495a2df73a28bd669976769ef3232952",
+      "numericLiterals": [
+        3,
+        2560,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-006-step-003072/metadata.json",
+      "sha256": "50712a112262242c76a796c4261292d5bad72f51d58b1c58e4bfafc9a9a1e371",
+      "numericLiterals": [
+        3,
+        3072,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-007-step-003584/metadata.json",
+      "sha256": "0077ad9d2a3f503f1d541605bb92c2dcc91d9f4c1f39f5575d9e382fd5b451c3",
+      "numericLiterals": [
+        3,
+        3584,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-008-step-004096/metadata.json",
+      "sha256": "9d9ad627b01a87f7c837e43f88845de1001b353ad551fa38baa3704995bef512",
+      "numericLiterals": [
+        3,
+        4096,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-009-step-004608/metadata.json",
+      "sha256": "abe78fa6cedcc72440e268dc1b78345f98af7f448a4fc4000f621bbc0389a3b2",
+      "numericLiterals": [
+        3,
+        4608,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-010-step-005120/metadata.json",
+      "sha256": "67f6f4a5aa232cb45cb85a656a48635eb522ecbbb16a8fff7d4d2bb3520779ca",
+      "numericLiterals": [
+        3,
+        5120,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-011-step-005632/metadata.json",
+      "sha256": "f45596d401047bb6f5f1ed2e67c25db6909b1c688026f8ee3a66b324c3a8c4ff",
+      "numericLiterals": [
+        3,
+        5632,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-012-step-006144/metadata.json",
+      "sha256": "3c0279586de48db841ff3027ea48697dc60bb05925a5abfc9eaf76bb21f8e1a7",
+      "numericLiterals": [
+        3,
+        6144,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-013-step-006656/metadata.json",
+      "sha256": "07265b9d71008747304364fcbf4d5525314e498b872e6b91d8bcbd2a01194c3c",
+      "numericLiterals": [
+        3,
+        6656,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-014-step-007168/metadata.json",
+      "sha256": "c7b682d1e4ed7d615b509e57f576804adad7bec1797d8d0f8171429ade9bf16f",
+      "numericLiterals": [
+        3,
+        7168,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-015-step-007680/metadata.json",
+      "sha256": "0bd23dbe4e38676025c950f4db06b819dae312e5377255e86e390821c9a8b5b0",
+      "numericLiterals": [
+        3,
+        7680,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-016-step-008192/metadata.json",
+      "sha256": "f6a99395ac8319ee712981a6ede4bd74000ba3b990db23295223ba003c70c6fe",
+      "numericLiterals": [
+        3,
+        8192,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-017-step-008704/metadata.json",
+      "sha256": "26707e3e6935a6426d640f56641d11fad03b042abbc420940076f7c46e92fb69",
+      "numericLiterals": [
+        3,
+        8704,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-018-step-009216/metadata.json",
+      "sha256": "f68a17194abe95698bb2cc0b02784f525a6b76c71fc6b4c07b7fbceff072a1db",
+      "numericLiterals": [
+        3,
+        9216,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-019-step-009728/metadata.json",
+      "sha256": "61d1705cea9dbd8a2f5cfccd8da6effb05bb779e05f5e0020d5f3b8002f206d8",
+      "numericLiterals": [
+        3,
+        9728,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L4/checkpoints/rollout-020-step-010240/metadata.json",
+      "sha256": "65dff7c6002d8bcebfb2973249628eeb551363d349b947c897031ef497fd314d",
+      "numericLiterals": [
+        3,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "c2656fa551fb56a28976eda70802abe335fcb88c8b6863ec20db15e613ced374",
+      "numericLiterals": [
+        3,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "dd71d2a6c8497f39e56461727c1a530e0da4e1344e9918bc2588ea482a56076c",
+      "numericLiterals": [
+        3,
+        1024,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-003-step-001536/metadata.json",
+      "sha256": "d229f48a4bc9fa6d91d7ca68b96d160682cf841fcf130e92bde08117140988b2",
+      "numericLiterals": [
+        3,
+        1536,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-004-step-002048/metadata.json",
+      "sha256": "044337c7206b05ed20cec2165b5702ec1d121da863cdb3b93b203976ddf0ce00",
+      "numericLiterals": [
+        3,
+        2048,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-005-step-002560/metadata.json",
+      "sha256": "0bf165d906f64007f1e8ad6e19c1ce8d033d7ea6e5141e79d1f4aaf539efd8b5",
+      "numericLiterals": [
+        3,
+        2560,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-006-step-003072/metadata.json",
+      "sha256": "0e6ebe1fb2e40b511b345835bb8423f067c52fff162075aab40394efda77e4a5",
+      "numericLiterals": [
+        3,
+        3072,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-007-step-003584/metadata.json",
+      "sha256": "18f84f464184dd4fc8a2af953ba6013400f9444c24feda59b63fda8e6f2e2be3",
+      "numericLiterals": [
+        3,
+        3584,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-008-step-004096/metadata.json",
+      "sha256": "26281db4ef8b6f06e8703d12ee94a29974253bd4e7fbd28438bf2d742f746b8d",
+      "numericLiterals": [
+        3,
+        4096,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-009-step-004608/metadata.json",
+      "sha256": "33d4c65c09df6dfeb752b7ade53daae5f0ebe7142a6d1fd36e41d436a2364631",
+      "numericLiterals": [
+        3,
+        4608,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-010-step-005120/metadata.json",
+      "sha256": "149c0d3e683d1709d8c2ee3ee49cb77af828202db73e8bf705d06fd8bd6a2d73",
+      "numericLiterals": [
+        3,
+        5120,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-011-step-005632/metadata.json",
+      "sha256": "f5ccf68a0bc644e5c84fe24ccb80e68a88d7c5ae17ec4cc3e619135063f2aeda",
+      "numericLiterals": [
+        3,
+        5632,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-012-step-006144/metadata.json",
+      "sha256": "4e4473337158d164443fe951bcaf4ab24b78042369db69f6dd6f5430e12e3712",
+      "numericLiterals": [
+        3,
+        6144,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-013-step-006656/metadata.json",
+      "sha256": "6e3f515e17f0c0c5df8cb876371a28bf6f857082433f353a936839cac85230a3",
+      "numericLiterals": [
+        3,
+        6656,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-014-step-007168/metadata.json",
+      "sha256": "8a5730f7966402728810a3ec05ef5f100fbc4963569968fa0dfccf75264e6e7b",
+      "numericLiterals": [
+        3,
+        7168,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-015-step-007680/metadata.json",
+      "sha256": "dfdcba85901c8e3564e4eb0d7dcfcf48711ac359d4215c77e1f6ca544338e142",
+      "numericLiterals": [
+        3,
+        7680,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-016-step-008192/metadata.json",
+      "sha256": "c432f849d8bbb2e117899778e4eec6c0cf5a78cf5957403c863479c2d669ced5",
+      "numericLiterals": [
+        3,
+        8192,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-017-step-008704/metadata.json",
+      "sha256": "b59e421de8d45bc65aa1f6450fc61da56f78809606ed3230ee6053bd6ad5dccb",
+      "numericLiterals": [
+        3,
+        8704,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-018-step-009216/metadata.json",
+      "sha256": "dcbc6b5914a5878f4425d2423fa479f78c94daa3180a8fe864dad1e4148d6f4b",
+      "numericLiterals": [
+        3,
+        9216,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-019-step-009728/metadata.json",
+      "sha256": "001e95f7fcf222cbbc997bdbd3be48ca0c0e4fa9b993fff9aec6bea67cefc396",
+      "numericLiterals": [
+        3,
+        9728,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/CONTROL/L5/checkpoints/rollout-020-step-010240/metadata.json",
+      "sha256": "c9dddf8bf4d199dc8e075696630a56cba5bfe2d86bea9476ba29ca2413897dd2",
+      "numericLiterals": [
+        3,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/RNG_ABLATION/INIT_ONLY/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "a2bec08c3273ccceeeab1d449740a24aa3af875dc89cd9c6841e47ab3d2c1b98",
+      "numericLiterals": [
+        3,
+        1024,
+        510002,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/RNG_ABLATION/INIT_ONLY/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "1127262e711ab1e282f24378cf92f84544be0bfa4b3a0a58a97f4a56c62555c2",
+      "numericLiterals": [
+        3,
+        1024,
+        510002,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/RNG_ABLATION/MINIBATCH_ONLY/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "936d6c1864c01571f04ace715237477660283f57ec44185d4aaa907a4943fb85",
+      "numericLiterals": [
+        3,
+        1024,
+        510001,
+        520001,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/RNG_ABLATION/MINIBATCH_ONLY/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "5477b159361a18b16286366a50357ed07f0e448c6f65f35a82c523698074158d",
+      "numericLiterals": [
+        3,
+        1024,
+        510001,
+        520001,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/RNG_ABLATION/SAMPLING_ONLY/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "b80c7828679a99c43350efcb9311fe52fc888d4a2df509c2f484f93f89ab2cbf",
+      "numericLiterals": [
+        3,
+        1024,
+        510001,
+        520002,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/RNG_ABLATION/SAMPLING_ONLY/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "37c51a5bf08243ebecbf2d789232763fb8c00cb92de1bf66219c5ffa3a01914b",
+      "numericLiterals": [
+        3,
+        1024,
+        510001,
+        520002,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "a00466f489f41589057818030c5a4c5103755e26ecc44692e7b0635e22b5a5f3",
+      "numericLiterals": [
+        1,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "80b1e0998966762ffa4dbd418c223ed06af2eb126da0f755babf43be4bc3afcd",
+      "numericLiterals": [
+        1,
+        1024,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-003-step-001536/metadata.json",
+      "sha256": "b267e0d7a51a7c55b1f7cff17710f4f79e0c92b370dbf453f6cddc460af3e099",
+      "numericLiterals": [
+        1,
+        1536,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-004-step-002048/metadata.json",
+      "sha256": "72daa06b04b9598f4f20dc700998f2fd6eff002e7676716c4d81507dbfd158b2",
+      "numericLiterals": [
+        1,
+        2048,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-005-step-002560/metadata.json",
+      "sha256": "6f91efd02d4f1fe80be56f7d53b0476d1b10627c0b7a10cbed7c408eafccbf5d",
+      "numericLiterals": [
+        1,
+        2560,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-006-step-003072/metadata.json",
+      "sha256": "342463dfc2feeb4c2baad78bdac8f1ff401102e55f6d6b041f10619444a4f0b8",
+      "numericLiterals": [
+        1,
+        3072,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-007-step-003584/metadata.json",
+      "sha256": "0582e2fde2d409d12c69761f29d1b14cb252ccac5570b569f48928729bf4f7fa",
+      "numericLiterals": [
+        1,
+        3584,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-008-step-004096/metadata.json",
+      "sha256": "66a74b27ceca7e47930989711d4525800836409bf032987faf79d257576ff5c5",
+      "numericLiterals": [
+        1,
+        4096,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-009-step-004608/metadata.json",
+      "sha256": "4edb9e7ec4764ff8cb5914b29702fe4bf298f0388f09a3efaac655a82eb3038c",
+      "numericLiterals": [
+        1,
+        4608,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-010-step-005120/metadata.json",
+      "sha256": "31c932ca89ee823b2d9a37310fbddb046fb1a896e7e7fe27938b0a38529f58f0",
+      "numericLiterals": [
+        1,
+        5120,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-011-step-005632/metadata.json",
+      "sha256": "b72bbdd1aa57469b588c5d26b7ad2de23c1915aab9bba3c513f8bfa6a802a379",
+      "numericLiterals": [
+        1,
+        5632,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-012-step-006144/metadata.json",
+      "sha256": "83c20364a6f3d307cc1ecb1eeeb974541fa4f7ec87189a27bd95d739016dcefb",
+      "numericLiterals": [
+        1,
+        6144,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-013-step-006656/metadata.json",
+      "sha256": "a6e247780c62d0ccc0de26b3c3be268463de42e19e7e40d67eb8fb2b30f85c57",
+      "numericLiterals": [
+        1,
+        6656,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-014-step-007168/metadata.json",
+      "sha256": "493a4a462989d24c910f2e86065d13062a19aa304f4ecd5f526cbae9a76d3438",
+      "numericLiterals": [
+        1,
+        7168,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-015-step-007680/metadata.json",
+      "sha256": "c18eba1a4e44968d8bbfa844fcd57659a44f4744fe5b87688911d92893337388",
+      "numericLiterals": [
+        1,
+        7680,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-016-step-008192/metadata.json",
+      "sha256": "8feb9dc815ae0abf45c3473f4debc96ce91bfd6c7233c7fd15d4f857726c1089",
+      "numericLiterals": [
+        1,
+        8192,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-017-step-008704/metadata.json",
+      "sha256": "fc0a3b6205d7861b12464420bd3a180b2bc429eb7783f45b056e4ae98ba744e2",
+      "numericLiterals": [
+        1,
+        8704,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-018-step-009216/metadata.json",
+      "sha256": "fb919ee94f88e22205f407a51749ecc836d248ea873b98051edf1fda6b5c0524",
+      "numericLiterals": [
+        1,
+        9216,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-019-step-009728/metadata.json",
+      "sha256": "f33675f90df80edf1db055f3780316aac89b75bd8defed7da1db0cd5ae557437",
+      "numericLiterals": [
+        1,
+        9728,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L1/checkpoints/rollout-020-step-010240/metadata.json",
+      "sha256": "373123af348d31f88a1d90866450eb8a526a891dbc14cfbe5f41606fb2d35648",
+      "numericLiterals": [
+        1,
+        10240,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "3a1ba681c9083a045fcc46c50f34e3f7f835b5a578afedf9b7a128d6e6635aae",
+      "numericLiterals": [
+        1,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "3e9a1fcb85130afc6a459f7d500ae52eb17b6d81b90eb30e492e73dc23598a68",
+      "numericLiterals": [
+        1,
+        1024,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-003-step-001536/metadata.json",
+      "sha256": "5c072fa85babe29140866ad926d6c6862c8e02758ce6b16c6675ac1c12f495fb",
+      "numericLiterals": [
+        1,
+        1536,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-004-step-002048/metadata.json",
+      "sha256": "b2767e495be6e6e8be5cd829f7ccd31d944bb675fae848174e8402993ac7562e",
+      "numericLiterals": [
+        1,
+        2048,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-005-step-002560/metadata.json",
+      "sha256": "0d9bd495697984ac38aa1492948dbb094eb16776e42166aa75d2f273f0fa4dea",
+      "numericLiterals": [
+        1,
+        2560,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-006-step-003072/metadata.json",
+      "sha256": "53f0b71c56f0c3bb9d71f8330cf5a1971433f7fcaf2bf0659362b4e4568fde4e",
+      "numericLiterals": [
+        1,
+        3072,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-007-step-003584/metadata.json",
+      "sha256": "fea80f028a2e7b86ee4abc122ef2b6b5e3e1745aead389ebcf445506dd304e7f",
+      "numericLiterals": [
+        1,
+        3584,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-008-step-004096/metadata.json",
+      "sha256": "005f94ebd8a3ee0018635286c2c6b230fb7453c4bf7c5fb8c9ef8fca47ae4ea5",
+      "numericLiterals": [
+        1,
+        4096,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-009-step-004608/metadata.json",
+      "sha256": "2c9bf7bd4b8571bcad41d9f91b09ca91c78ed31a123221ec6816484f6ca1b32a",
+      "numericLiterals": [
+        1,
+        4608,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-010-step-005120/metadata.json",
+      "sha256": "f5d415b35a2949fc147b35d1abc28bc9df32874b987b70889b1dcd5290b33b66",
+      "numericLiterals": [
+        1,
+        5120,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-011-step-005632/metadata.json",
+      "sha256": "25b528ddbf28ec5e090d7eec2eafb342c95571331c990ca975ee92b9502b1bd5",
+      "numericLiterals": [
+        1,
+        5632,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-012-step-006144/metadata.json",
+      "sha256": "f5c49db53cb21084b1c28156e151180a2865c1ff5daeeb7f3d00cf249fe1fcdb",
+      "numericLiterals": [
+        1,
+        6144,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-013-step-006656/metadata.json",
+      "sha256": "3d5e33a2e367ada8362bc0d612b21d44962db53dd1c0bb9a017a5c9dbe9dbdf5",
+      "numericLiterals": [
+        1,
+        6656,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-014-step-007168/metadata.json",
+      "sha256": "04171129243effe01ec767cafc413fdc75395da218615279d90bbcc0faa6d580",
+      "numericLiterals": [
+        1,
+        7168,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-015-step-007680/metadata.json",
+      "sha256": "30adf448a70002b1872034f6387debc249f337e3776fda7360286aa7a024a5a1",
+      "numericLiterals": [
+        1,
+        7680,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-016-step-008192/metadata.json",
+      "sha256": "cfb1271982ee897cada787ac99549c08475ca9b02469e8f6544ece07fd5708b1",
+      "numericLiterals": [
+        1,
+        8192,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-017-step-008704/metadata.json",
+      "sha256": "a8a1875852e3ade8b692c300237406b64721a85cdee085c19fc1ab20c3003fef",
+      "numericLiterals": [
+        1,
+        8704,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-018-step-009216/metadata.json",
+      "sha256": "01a0b7f5dadc5efe27d8fd5ac460ecce36f3e274d2232306eac0bba38d69f94d",
+      "numericLiterals": [
+        1,
+        9216,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-019-step-009728/metadata.json",
+      "sha256": "8a58e13e5cc47f8e6dd6209e20de2239d506a9eb602199bc996b6cf960f08a47",
+      "numericLiterals": [
+        1,
+        9728,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L2/checkpoints/rollout-020-step-010240/metadata.json",
+      "sha256": "c74202c89498b3df29d605526b71e61d0a55ef1cc8112d51ecdf5e1fc64789a0",
+      "numericLiterals": [
+        1,
+        10240,
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "50afd00b36e1ff779b64051816d3ab531b6425c95b57db6922885b5e81151308",
+      "numericLiterals": [
+        1,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "ca9575c495308267eac0d25b8f77049532d5afdbed601169bc06441038f7a5d4",
+      "numericLiterals": [
+        1,
+        1024,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-003-step-001536/metadata.json",
+      "sha256": "20811a6bc7be9cde1592350c7fe8ddf109ed9b0309b306ad500714c10fc8dd20",
+      "numericLiterals": [
+        1,
+        1536,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-004-step-002048/metadata.json",
+      "sha256": "50338da21798769eebfc60fd62b60436ba658d7089bf0eb921d2fd6b1a440300",
+      "numericLiterals": [
+        1,
+        2048,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-005-step-002560/metadata.json",
+      "sha256": "c6bf0bba940a8d07b43236a2858a80708e82f54fb2411a7efdb9c2b3d7d08706",
+      "numericLiterals": [
+        1,
+        2560,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-006-step-003072/metadata.json",
+      "sha256": "41daaa7ad8990d4784d1aa32ba5ebfea2e2b55284f04e169fa5cb99fc922ac57",
+      "numericLiterals": [
+        1,
+        3072,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-007-step-003584/metadata.json",
+      "sha256": "d76f6361946847cce65f4cd0102d380282a3b8c984bc1f824545797db29392e4",
+      "numericLiterals": [
+        1,
+        3584,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-008-step-004096/metadata.json",
+      "sha256": "b3fcfe506af194cac72d5bcc156f2b84d5c638bca8a174bc9d4d409d24cb24e0",
+      "numericLiterals": [
+        1,
+        4096,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-009-step-004608/metadata.json",
+      "sha256": "87218ea040363caaba059800e1b7b2dacc00a7a36e9f863bc4204d291d07147e",
+      "numericLiterals": [
+        1,
+        4608,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-010-step-005120/metadata.json",
+      "sha256": "81595d312bf5c66be73c3e340a0eeae2f064238aa6dcccddec039ebec68ed5d9",
+      "numericLiterals": [
+        1,
+        5120,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-011-step-005632/metadata.json",
+      "sha256": "9c15bba0cd24befff29466227ac8e96ad9a65a858652e7bbb761baeef1b6b05a",
+      "numericLiterals": [
+        1,
+        5632,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-012-step-006144/metadata.json",
+      "sha256": "1e8fde8a1b54bed04507c1e65a14a3e25c8490e619399303c928f2cf93f42823",
+      "numericLiterals": [
+        1,
+        6144,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-013-step-006656/metadata.json",
+      "sha256": "041473132ec1ffafda1f102f79df5e03f21d75891e356cc4f9f645048f41a0c4",
+      "numericLiterals": [
+        1,
+        6656,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-014-step-007168/metadata.json",
+      "sha256": "3fb1f513fa0641d1788450f966f94188a685638a79c25abb74e3fcad81833ccf",
+      "numericLiterals": [
+        1,
+        7168,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-015-step-007680/metadata.json",
+      "sha256": "aa04bc19b432720d9f805c9f6fd323427d4b063b78e6b48ca077fdce8377d9cd",
+      "numericLiterals": [
+        1,
+        7680,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-016-step-008192/metadata.json",
+      "sha256": "c95bc3c47e837c677b66a67cc12474e564db8763b0361685a1bb054df2342e4f",
+      "numericLiterals": [
+        1,
+        8192,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-017-step-008704/metadata.json",
+      "sha256": "d50646acbf4669e7a9441d71a0423a08f68d27c7e3941bb7b3ff6d88f38f841e",
+      "numericLiterals": [
+        1,
+        8704,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-018-step-009216/metadata.json",
+      "sha256": "e25b166b4c17c17a1c795d901ff38357ced21936dc5a41022960eabc24fb5a2f",
+      "numericLiterals": [
+        1,
+        9216,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-019-step-009728/metadata.json",
+      "sha256": "4cda5a6f896e25670823902d9018c63cf9498386cc309db248a7792ab8d87122",
+      "numericLiterals": [
+        1,
+        9728,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L3/checkpoints/rollout-020-step-010240/metadata.json",
+      "sha256": "5b1c31fda8b9d58914cd38280e1be4ba30983948185361bd3db6a82712482dad",
+      "numericLiterals": [
+        1,
+        10240,
+        510003,
+        520003,
+        530003
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "663d05390f4ef089205db33d5a91e577c29777b350eedf76af37565e82ba900c",
+      "numericLiterals": [
+        1,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "390cab83766693b8a5538f1915a7b613a71faaea537583410f6887bca4e43f2d",
+      "numericLiterals": [
+        1,
+        1024,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-003-step-001536/metadata.json",
+      "sha256": "a046e7124a25f95a97fdf34efc63e9637ebc3693ac44b7776978fee8aafcabf1",
+      "numericLiterals": [
+        1,
+        1536,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-004-step-002048/metadata.json",
+      "sha256": "d2ef3a2b99430b8605b4e3a0e12c90b021627236a5e537571f4c6fe2fc283ea7",
+      "numericLiterals": [
+        1,
+        2048,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-005-step-002560/metadata.json",
+      "sha256": "4d3515ed44ae953999724a5b16b31931c7f8d0b01dfbb430480e3d88990dba0f",
+      "numericLiterals": [
+        1,
+        2560,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-006-step-003072/metadata.json",
+      "sha256": "23b177472a4f2a2d48358f4451a278545b463d060078040d692ac5421bf0c434",
+      "numericLiterals": [
+        1,
+        3072,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-007-step-003584/metadata.json",
+      "sha256": "e7ee4663390c7fec798979046713853b9998f7f8b26506672ad40a9dacc5aef2",
+      "numericLiterals": [
+        1,
+        3584,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-008-step-004096/metadata.json",
+      "sha256": "da8f0a7ec4411c5eafac8a8a3387343303386ce78760f7a602adefe98b31ed98",
+      "numericLiterals": [
+        1,
+        4096,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-009-step-004608/metadata.json",
+      "sha256": "fbec64c4279a932bc848a34f12cb101c14476b1bc1859e01eec25d69cfaf9739",
+      "numericLiterals": [
+        1,
+        4608,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-010-step-005120/metadata.json",
+      "sha256": "7d618b51c21d020dd58d700e97176ff59bb131390136d70d636d90f144f7603b",
+      "numericLiterals": [
+        1,
+        5120,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-011-step-005632/metadata.json",
+      "sha256": "c56f74a4188fd613856d4a7a5fe7a75b755635e3a7cf8a28cb5ad5d1c987ce79",
+      "numericLiterals": [
+        1,
+        5632,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-012-step-006144/metadata.json",
+      "sha256": "5e1c69c0951b9d8993e649cbc9396a9d1cfd8743413e98a5dfb829332339e34d",
+      "numericLiterals": [
+        1,
+        6144,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-013-step-006656/metadata.json",
+      "sha256": "e4c7e48e1759295b440985f71fe44633f2d0c34db53a3ada8a6e2afad73d9107",
+      "numericLiterals": [
+        1,
+        6656,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-014-step-007168/metadata.json",
+      "sha256": "99ca2473834c29edb7f03c671b19d18a5e8687d517e7597a8574539f448fe6a7",
+      "numericLiterals": [
+        1,
+        7168,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-015-step-007680/metadata.json",
+      "sha256": "97d6f8777df67694362af8d68e057b334ef6dd0aab7d91e3c8f3a33bdab1b5e6",
+      "numericLiterals": [
+        1,
+        7680,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-016-step-008192/metadata.json",
+      "sha256": "78cd775f22d4332ad5a1c761dfd38343b9451b195d919fea8851505a642df453",
+      "numericLiterals": [
+        1,
+        8192,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-017-step-008704/metadata.json",
+      "sha256": "a2b1bed5f1844ebb815b08e5873668513bb3e1873a5b5212bb9115b1899daf0e",
+      "numericLiterals": [
+        1,
+        8704,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-018-step-009216/metadata.json",
+      "sha256": "7e762d33a791c01d138201d9c22c2fb9e6418e719563fd1299c56305e248a0bf",
+      "numericLiterals": [
+        1,
+        9216,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-019-step-009728/metadata.json",
+      "sha256": "7b695cce51add380889abd7c97b4224e87bc0690d69167a77f3ccaff588fd77c",
+      "numericLiterals": [
+        1,
+        9728,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L4/checkpoints/rollout-020-step-010240/metadata.json",
+      "sha256": "b0c14485c82ba574115a9476c10270108b95c411bbfe4b0f37ef68e9f9fcb2ce",
+      "numericLiterals": [
+        1,
+        10240,
+        510004,
+        520004,
+        530004
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "097aa839a56facab4246f778f7e09fb31a638d3ec597a6b527e54ce306bf6310",
+      "numericLiterals": [
+        1,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "e0195507a9a3933605e598cf843bc5ec5083ec53f7a00a617742c959190e2e2a",
+      "numericLiterals": [
+        1,
+        1024,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-003-step-001536/metadata.json",
+      "sha256": "ec7fc03c8571edd4bdb59b061f686844a7521fa3be23bb1f220b5b38fc8ae84f",
+      "numericLiterals": [
+        1,
+        1536,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-004-step-002048/metadata.json",
+      "sha256": "bf44442275db243ab87070c17acc6391646d9210ca3165f4957b5db359d63c14",
+      "numericLiterals": [
+        1,
+        2048,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-005-step-002560/metadata.json",
+      "sha256": "01827da5185859b6a851ec5b3927145d93e72d68b5937fa0617f7845d08f6001",
+      "numericLiterals": [
+        1,
+        2560,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-006-step-003072/metadata.json",
+      "sha256": "00aa9d6a545caccec30de3190d090254771bab33cdc79f7fa0120a2ca4a2b876",
+      "numericLiterals": [
+        1,
+        3072,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-007-step-003584/metadata.json",
+      "sha256": "a4867d66529665f6f7d0d735a1d7e174ca40c58a77f94f190602b5a27331a11e",
+      "numericLiterals": [
+        1,
+        3584,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-008-step-004096/metadata.json",
+      "sha256": "e002202e2279687b09e470087cb0d5dd56d64007d20c609ff79ca4b2f9303919",
+      "numericLiterals": [
+        1,
+        4096,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-009-step-004608/metadata.json",
+      "sha256": "915cea1ecbe76cb5dd6279e0e8a707a907d967b4dc130fa36ae4afe33710a570",
+      "numericLiterals": [
+        1,
+        4608,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-010-step-005120/metadata.json",
+      "sha256": "191988a9d13773540b165b665f4d1ebd4fb6174a0da80178fc40000200ea77a0",
+      "numericLiterals": [
+        1,
+        5120,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-011-step-005632/metadata.json",
+      "sha256": "633ce36f6007df78e02d1de6168dfc1abd13740d0849b3f05a4250010c94d9ad",
+      "numericLiterals": [
+        1,
+        5632,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-012-step-006144/metadata.json",
+      "sha256": "2909588eee64d66142bfc0acc5260d1bdd087d17547bf7fe06edf711393705f8",
+      "numericLiterals": [
+        1,
+        6144,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-013-step-006656/metadata.json",
+      "sha256": "1d70f26216ff2976937962b3b79f678bba1508ff8e45fd30055fbf15d0fcfbd7",
+      "numericLiterals": [
+        1,
+        6656,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-014-step-007168/metadata.json",
+      "sha256": "52b52dd6af2d67da55f0b0e9849e0cbf2062abdf04fae370838bd21e8a2540fd",
+      "numericLiterals": [
+        1,
+        7168,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-015-step-007680/metadata.json",
+      "sha256": "b3fa30eed9da09006f9267a213e8f44a9dfb796d836a36e7a48b8655f415a07e",
+      "numericLiterals": [
+        1,
+        7680,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-016-step-008192/metadata.json",
+      "sha256": "d31d6346039e1487f805c1224b91910736287c62ff5b910cbf030a9aba8f03d3",
+      "numericLiterals": [
+        1,
+        8192,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-017-step-008704/metadata.json",
+      "sha256": "ddd7e86c9bad3c28aacb24718385702e156804886ac73bfb033afba0d2e7388f",
+      "numericLiterals": [
+        1,
+        8704,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-018-step-009216/metadata.json",
+      "sha256": "1504b8ad6e7884af013f185b3476b65d31f7c094cb41149f1a03c44f46e1d46e",
+      "numericLiterals": [
+        1,
+        9216,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-019-step-009728/metadata.json",
+      "sha256": "af1e5cc5e5a495c0b525c80b195268ec7c47333856538fe96a4257251238c562",
+      "numericLiterals": [
+        1,
+        9728,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/S1_LOWER_LR/L5/checkpoints/rollout-020-step-010240/metadata.json",
+      "sha256": "90524c717fad47aae42e6722c5550d8761526eed62889c7c679ffb2ede4dad75",
+      "numericLiterals": [
+        1,
+        10240,
+        510005,
+        520005,
+        530005
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/STAGE_A_INSTRUMENTED/L1/checkpoints/rollout-001-step-000512/metadata.json",
+      "sha256": "0f9c78d9ee03529c4ba5ea61739d3eda3f17695617378ab55c7ab54e7c5fc165",
+      "numericLiterals": [
+        3,
+        1024,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/artifacts/stabilization-v1/training/STAGE_A_INSTRUMENTED/L1/checkpoints/rollout-002-step-001024/metadata.json",
+      "sha256": "34e020a8ddfe44fa6f801a5800147227ff87df44a894c2abcc9fa6780501700c",
+      "numericLiterals": [
+        3,
+        1024,
+        510001,
+        520001,
+        530001
+      ]
+    },
+    {
+      "path": "research_rl/bifurcation-config.v1.json",
+      "sha256": "2b9913ccf9542ddfc8e78a830f07cfe4f8d6bdcebb954a64c4d433b1493bbced",
+      "numericLiterals": [
+        410001,
+        410002,
+        410003,
+        410004,
+        410005,
+        20261001,
+        34000001,
+        34000002,
+        34000003
+      ]
+    },
+    {
+      "path": "research_rl/candidate-training-config.v2.json",
+      "sha256": "94b77b40d40de7f16cd809827ba60d3e0863870647defebd313916562f949259",
+      "numericLiterals": [
+        3,
+        10000,
+        31000001,
+        32000001,
+        32000002,
+        32000003
+      ]
+    },
+    {
+      "path": "research_rl/candidate-value-v2-config.json",
+      "sha256": "877f56282a196910471898c14c1ab612b9f872a5b0292bf1db70af48c4aee834",
+      "numericLiterals": [
+        1,
+        2000,
+        10000,
+        5002001,
+        5002002,
+        5002003,
+        5002004,
+        5002005,
+        5002006,
+        5002007,
+        5002008,
+        5002009,
+        5002010,
+        5002011,
+        5002012,
+        5002013,
+        5002014,
+        5002015,
+        5002016,
+        5002017,
+        5002018,
+        5002019,
+        5002020,
+        5002021,
+        5002022,
+        5002023,
+        5002024,
+        5002025,
+        5002026,
+        5002027,
+        5002028,
+        5002029,
+        5002030,
+        5002031,
+        5002032,
+        5002033,
+        5002034,
+        5002035,
+        5002036,
+        5002037,
+        5002038,
+        5002039,
+        5002040,
+        5003001,
+        5003002,
+        5003003,
+        5003004,
+        5003005,
+        5003006,
+        5003007,
+        5003008,
+        5003009,
+        5003010,
+        5003011,
+        5003012,
+        5003013,
+        5003014,
+        5003015,
+        5003016,
+        5003017,
+        5003018,
+        5003019,
+        5003020,
+        5003021,
+        5003022,
+        5003023,
+        5003024,
+        5004001,
+        5004002,
+        5004003,
+        5004004,
+        5004005,
+        5004006,
+        5004007,
+        5004008,
+        5004009,
+        5004010,
+        5004011,
+        5004012,
+        5004013,
+        5004014,
+        5004015,
+        5004016,
+        5004017,
+        5004018,
+        5004019,
+        5004020,
+        5004021,
+        5004022,
+        5004023,
+        5004024,
+        5200001,
+        5200002,
+        5200003,
+        5200999,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/collect_bifurcation_diagnostics.py",
+      "sha256": "3e594c1db0c07d6ab43be8fa6c7951758dcd44d52813b1474ae1de57733eb050",
+      "numericLiterals": [
+        90000
+      ]
+    },
+    {
+      "path": "research_rl/counterfactual-config.v1.json",
+      "sha256": "733f31033f303580f89e65e6ad5c76c0d4b769a7a4d9d0ae7a4eddfa8996f708",
+      "numericLiterals": [
+        5000,
+        440201,
+        440202,
+        440203,
+        440204,
+        440205,
+        440206,
+        440207,
+        440208,
+        440209,
+        440210,
+        440211,
+        440212,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/counterfactual-learning-config.v1.json",
+      "sha256": "a27ee792a15b7dca0a3c091f6a853c23e13f1cdd034705aa8fd137486301065f",
+      "numericLiterals": [
+        1,
+        1000,
+        2500,
+        5000,
+        10000,
+        20000,
+        440201,
+        440202,
+        440203,
+        440204,
+        440205,
+        440206,
+        440207,
+        440208,
+        440209,
+        440210,
+        440211,
+        440212,
+        4501001,
+        4501002,
+        4501003,
+        4501004,
+        4501005,
+        4501006,
+        4501007,
+        4501008,
+        4501009,
+        4501010,
+        4501011,
+        4501012,
+        4501013,
+        4501014,
+        4501015,
+        4501016,
+        4501017,
+        4501018,
+        4502001,
+        4502002,
+        4502003,
+        4502004,
+        4502005,
+        4502006,
+        4502007,
+        4502008,
+        4502009,
+        4503001,
+        4503002,
+        4503003,
+        4503004,
+        4503005,
+        4503006,
+        4503007,
+        4503008,
+        4503009,
+        4504001,
+        4504002,
+        4504003,
+        4504004,
+        4504005,
+        4504006,
+        4601001,
+        4601002,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/counterfactual-learning-config.v2.json",
+      "sha256": "643fa3d27dab6dc05b88c829d76fbc5d6344a1ddd06a69aaacab5de940efeee8",
+      "numericLiterals": [
+        5000,
+        6000,
+        440201,
+        440202,
+        440203,
+        440204,
+        440205,
+        440206,
+        440207,
+        440208,
+        440209,
+        440210,
+        440211,
+        440212,
+        4501001,
+        4501002,
+        4501003,
+        4501004,
+        4501005,
+        4501006,
+        4501007,
+        4501008,
+        4501009,
+        4501010,
+        4501011,
+        4501012,
+        4501013,
+        4501014,
+        4501015,
+        4501016,
+        4501017,
+        4501018,
+        4502001,
+        4502002,
+        4502003,
+        4502004,
+        4502005,
+        4502006,
+        4502007,
+        4502008,
+        4502009,
+        4503001,
+        4503002,
+        4503003,
+        4503004,
+        4503005,
+        4503006,
+        4503007,
+        4503008,
+        4503009,
+        4504001,
+        4504002,
+        4504003,
+        4504004,
+        4504005,
+        4504006,
+        5000001,
+        5000002,
+        5000003,
+        5000004,
+        5000005,
+        5000006,
+        5000007,
+        5000008,
+        5000009,
+        5000010,
+        5000011,
+        5000012,
+        5000013,
+        5000014,
+        5000015,
+        5000016,
+        5000017,
+        5000018,
+        5000019,
+        5000020,
+        5000021,
+        5000022,
+        5000023,
+        5000024,
+        5000025,
+        5000026,
+        5000027,
+        5000028,
+        5000029,
+        5000030,
+        5000031,
+        5000032,
+        5000033,
+        5000034,
+        5000035,
+        5000036,
+        5000037,
+        5000038,
+        5000039,
+        5000040,
+        5000041,
+        5000042,
+        5000043,
+        5000044,
+        5000045,
+        5000046,
+        5000047,
+        5000048,
+        5000049,
+        5000050,
+        5000051,
+        5000052,
+        5000053,
+        5000054,
+        5000055,
+        5000056,
+        5000057,
+        5000058,
+        5000059,
+        5000060,
+        5000061,
+        5000062,
+        5000063,
+        5000064,
+        5000065,
+        5000066,
+        5000067,
+        5000068,
+        5000069,
+        5000070,
+        5000071,
+        5000072,
+        5000073,
+        5000074,
+        5000075,
+        5000076,
+        5000077,
+        5000078,
+        5000079,
+        5000080,
+        5000081,
+        5000082,
+        5000083,
+        5000084,
+        5000085,
+        5000086,
+        5000087,
+        5000088,
+        5000089,
+        5000090,
+        5000091,
+        5000092,
+        5000093,
+        5000094,
+        5000095,
+        5000096,
+        5000097,
+        5000098,
+        5000099,
+        5000100,
+        5000101,
+        5000102,
+        5000103,
+        5000104,
+        5000105,
+        5000106,
+        5000107,
+        5000108,
+        5000109,
+        5000110,
+        5000111,
+        5000112,
+        5000113,
+        5000114,
+        5000115,
+        5000116,
+        5000117,
+        5000118,
+        5000119,
+        5000120,
+        5001001,
+        5001002,
+        5001003,
+        5001004,
+        5001005,
+        5001006,
+        5001007,
+        5001008,
+        5001009,
+        5001010,
+        5001011,
+        5001012,
+        5001013,
+        5001014,
+        5001015,
+        5001016,
+        5001017,
+        5001018,
+        5001019,
+        5001020,
+        5001021,
+        5001022,
+        5001023,
+        5001024,
+        5001025,
+        5001026,
+        5001027,
+        5001028,
+        5001029,
+        5001030,
+        5001031,
+        5001032,
+        5001033,
+        5001034,
+        5001035,
+        5001036,
+        5001037,
+        5001038,
+        5001039,
+        5001040,
+        5002001,
+        5002002,
+        5002003,
+        5002004,
+        5002005,
+        5002006,
+        5002007,
+        5002008,
+        5002009,
+        5002010,
+        5002011,
+        5002012,
+        5002013,
+        5002014,
+        5002015,
+        5002016,
+        5002017,
+        5002018,
+        5002019,
+        5002020,
+        5002021,
+        5002022,
+        5002023,
+        5002024,
+        5002025,
+        5002026,
+        5002027,
+        5002028,
+        5002029,
+        5002030,
+        5002031,
+        5002032,
+        5002033,
+        5002034,
+        5002035,
+        5002036,
+        5002037,
+        5002038,
+        5002039,
+        5002040,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/diagnostic_experiments.py",
+      "sha256": "fa40ed4887b1f68796a0599df97ac4db2adebafd285b6b5c3f639c9737b88e26",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "research_rl/diagnostics-config.v1.json",
+      "sha256": "1d0acd69be85ee1008d6114131b55e58fc8cc0fb71637460d336dcb9a9b244bb",
+      "numericLiterals": [
+        1,
+        4096,
+        31000101,
+        32000001,
+        32000002,
+        32000003
+      ]
+    },
+    {
+      "path": "research_rl/evaluate_inference_modes.py",
+      "sha256": "d145be2a7afd51e83e2aaccb79c8b20ee2a8d0ef01334bccd8e6b72700a11b89",
+      "numericLiterals": [
+        410001,
+        410002,
+        410003,
+        410004,
+        410005
+      ]
+    },
+    {
+      "path": "research_rl/evaluate_stabilization.py",
+      "sha256": "4e25961b8da7bad258d8ca947e9b90895e7238357139522bc072171575c78605",
+      "numericLiterals": []
+    },
+    {
+      "path": "research_rl/generalization-config.v1.json",
+      "sha256": "e85c4d50fb086e479cac239ceba2f8121f19a1383a39b9ccf456afe10e3bc875",
+      "numericLiterals": [
+        3,
+        1000,
+        5000,
+        10240,
+        20000,
+        410001,
+        410002,
+        410003,
+        410004,
+        410005,
+        20261001,
+        31010001,
+        32010001,
+        32010002,
+        32010003,
+        32010004,
+        32010005,
+        33010001,
+        33010002,
+        33010003
+      ]
+    },
+    {
+      "path": "research_rl/heuristic-routing-config.v1.json",
+      "sha256": "9a90822f6f60ec300f59ae082de451541e60f17e5116d1ef8de0b41f494506a8",
+      "numericLiterals": [
+        2000,
+        5002001,
+        5100001,
+        5100002,
+        5100003,
+        5100004,
+        5100005,
+        5100006,
+        5100007,
+        5100008,
+        5100009,
+        5100010,
+        5100011,
+        5100012,
+        5100013,
+        5100014,
+        5100015,
+        5100016,
+        5100017,
+        5100018,
+        5100019,
+        5100020,
+        5100021,
+        5100022,
+        5100023,
+        5100024,
+        5100025,
+        5100026,
+        5100027,
+        5100028,
+        5100029,
+        5100030,
+        5100031,
+        5100032,
+        5100033,
+        5100034,
+        5100035,
+        5100036,
+        5101001,
+        5101002,
+        5101003,
+        5101004,
+        5101005,
+        5101006,
+        5101007,
+        5101008,
+        5101009,
+        5101010,
+        5101011,
+        5101012,
+        5101013,
+        5101014,
+        5101015,
+        5101016,
+        5101017,
+        5101018,
+        5101019,
+        5101020,
+        5101021,
+        5101022,
+        5101023,
+        5101024,
+        5101025,
+        5101026,
+        5101027,
+        5101028,
+        5101029,
+        5101030,
+        5101031,
+        5101032,
+        5101033,
+        5101034,
+        5101035,
+        5101036,
+        5101037,
+        5101038,
+        5101039,
+        5101040,
+        5101041,
+        5101042,
+        5101043,
+        5101044,
+        5101045,
+        5101046,
+        5101047,
+        5101048,
+        5101049,
+        5101050,
+        5101051,
+        5101052,
+        5101053,
+        5101054,
+        5101055,
+        5101056,
+        5101057,
+        5101058,
+        5101059,
+        5101060,
+        5109999,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/hospital-lookahead-config.v1.json",
+      "sha256": "7ea6b15cdf066df6ee727db9cbecf0fc7e0ff3cd581155fe85c1b6b4c9c9629f",
+      "numericLiterals": [
+        2000,
+        5002001,
+        5300001,
+        5400001,
+        5600001,
+        5600002,
+        5600003,
+        5600004,
+        5600005,
+        5600006,
+        5600007,
+        5600008,
+        5600009,
+        5600010,
+        5600011,
+        5600012,
+        5600013,
+        5600014,
+        5600015,
+        5600016,
+        5600017,
+        5600018,
+        5600019,
+        5600020,
+        5600021,
+        5600022,
+        5600023,
+        5600024,
+        5601001,
+        5601002,
+        5601003,
+        5601004,
+        5601005,
+        5601006,
+        5601007,
+        5601008,
+        5601009,
+        5601010,
+        5601011,
+        5601012,
+        5601013,
+        5601014,
+        5601015,
+        5601016,
+        5601017,
+        5601018,
+        5601019,
+        5601020,
+        5601021,
+        5601022,
+        5601023,
+        5601024,
+        5601025,
+        5601026,
+        5601027,
+        5601028,
+        5601029,
+        5601030,
+        5601031,
+        5601032,
+        5601033,
+        5601034,
+        5601035,
+        5601036,
+        5609998,
+        5609999,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/hospital_routing_env.py",
+      "sha256": "f6f53fecb6dcadcea8eea7746bdbc3fa4fa29eb82782c8be8abf010ca1f4f51d",
+      "numericLiterals": [
+        1249,
+        4096
+      ]
+    },
+    {
+      "path": "research_rl/probe_stabilization_checkpoints.py",
+      "sha256": "ee43994da50cda5239d401989b527768397fad876a5b62bb7f8f99fba94803b1",
+      "numericLiterals": []
+    },
+    {
+      "path": "research_rl/readiness_audit.py",
+      "sha256": "706f05871fd823072cf4eddb10029ece8ae1555bff41e1c944ede986664793ac",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "research_rl/routing-opportunity-config.v1.json",
+      "sha256": "b145316a2d61361907a8a25b81ed1ca72fe19dd43480a5fc451952f61ec3f93d",
+      "numericLiterals": [
+        410001,
+        410002,
+        410003,
+        410004,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/run_candidate_value_v2.py",
+      "sha256": "11d56928fd53a062cba7e6a660e42a92951da15d8c76aed630d991cfbaa63747",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "research_rl/run_generalization.py",
+      "sha256": "441c5488c6b7b96ab889bcb8954f11fdc81b403ddb292eceab9eeb30ee70f1ca",
+      "numericLiterals": [
+        4096,
+        90000,
+        31000001
+      ]
+    },
+    {
+      "path": "research_rl/run_learnability_audit.py",
+      "sha256": "c38b7c61b6293cff9e2ece79ceab7469853532451c8017f5b8eb7df500d1e9e6",
+      "numericLiterals": [
+        1000,
+        2000,
+        2500,
+        5000,
+        10000,
+        20000,
+        500000,
+        2000000,
+        4800001,
+        4800999
+      ]
+    },
+    {
+      "path": "research_rl/run_stabilization_experiments.py",
+      "sha256": "9cd6731f031699cf32057631a0c48bbe6229701375e7d340a732725c63c29f49",
+      "numericLiterals": [
+        510002,
+        520002,
+        530002
+      ]
+    },
+    {
+      "path": "research_rl/run_stabilization_stage_a.py",
+      "sha256": "be48d8f7ea0863ad9b09e2d0a37c71cd71bee76fd8b88dc3a1a49e52248f6cb2",
+      "numericLiterals": [
+        90000
+      ]
+    },
+    {
+      "path": "research_rl/short-horizon-queue-area-config.v1.json",
+      "sha256": "44597408622768144b7913001f2a94881bc9ad002d16ff8610e1d2f4421c1253",
+      "numericLiterals": [
+        1000,
+        1200,
+        2000,
+        5002001,
+        5300001,
+        5300002,
+        5300003,
+        5300004,
+        5300005,
+        5300006,
+        5300007,
+        5300008,
+        5300009,
+        5300010,
+        5300011,
+        5300012,
+        5300013,
+        5300014,
+        5300015,
+        5300016,
+        5300017,
+        5300018,
+        5300019,
+        5300020,
+        5300021,
+        5300022,
+        5300023,
+        5300024,
+        5300025,
+        5300026,
+        5300027,
+        5300028,
+        5300029,
+        5300030,
+        5300031,
+        5300032,
+        5300033,
+        5300034,
+        5300035,
+        5300036,
+        5300037,
+        5300038,
+        5300039,
+        5300040,
+        5300041,
+        5300042,
+        5300043,
+        5300044,
+        5300045,
+        5300046,
+        5300047,
+        5300048,
+        5309999,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/short-horizon-queue-area-config.v2.json",
+      "sha256": "df5cfb923a8159f14efb87951c9a86daf23be854790e5a1590a93c9d47b5d994",
+      "numericLiterals": [
+        1000,
+        1200,
+        2000,
+        5002001,
+        5300001,
+        5400001,
+        5400002,
+        5400003,
+        5400004,
+        5400005,
+        5400006,
+        5400007,
+        5400008,
+        5400009,
+        5400010,
+        5400011,
+        5400012,
+        5400013,
+        5400014,
+        5400015,
+        5400016,
+        5400017,
+        5400018,
+        5400019,
+        5400020,
+        5400021,
+        5400022,
+        5400023,
+        5400024,
+        5400025,
+        5400026,
+        5400027,
+        5400028,
+        5400029,
+        5400030,
+        5400031,
+        5400032,
+        5400033,
+        5400034,
+        5400035,
+        5400036,
+        5400037,
+        5400038,
+        5400039,
+        5400040,
+        5400041,
+        5400042,
+        5400043,
+        5400044,
+        5400045,
+        5400046,
+        5400047,
+        5400048,
+        5409999,
+        20261001
+      ]
+    },
+    {
+      "path": "research_rl/stabilization-config.v1.json",
+      "sha256": "777259ca83e07e228678ce4af2bdb4c2c722f0c3cd55df57802732ac9c0b96e1",
+      "numericLiterals": [
+        1,
+        3,
+        1000,
+        1024,
+        10240,
+        30720,
+        510001,
+        510002,
+        510003,
+        510004,
+        510005,
+        520001,
+        520002,
+        520003,
+        520004,
+        520005,
+        530001,
+        530002,
+        530003,
+        530004,
+        530005,
+        20261001,
+        51010001,
+        54010001,
+        54010002,
+        55010001,
+        55010002,
+        55010003,
+        56010001,
+        56010002,
+        57010001,
+        57010002
+      ]
+    },
+    {
+      "path": "research_rl/stabilization_instrumentation.py",
+      "sha256": "98b6c9b10b73c43f05a28cdea475838c04e0c44a0333ec024e8c4915fa3496f1",
+      "numericLiterals": []
+    },
+    {
+      "path": "research_rl/test_candidate_policy.py",
+      "sha256": "cf014a4ff4465e926ff2db806f52295a75046a0fe632212f5a4bc7396af9f9aa",
+      "numericLiterals": [
+        32000001
+      ]
+    },
+    {
+      "path": "research_rl/test_candidate_value_v2.py",
+      "sha256": "0fa70bcfbf1b3b83c7ab0b7bd4c941eaf36d00d1626c386d9d62ecfff95e7709",
+      "numericLiterals": [
+        20261001,
+        20261031
+      ]
+    },
+    {
+      "path": "research_rl/test_counterfactual_learning.py",
+      "sha256": "7ce950f7784dc22b8fee1c0ae5d6db6fab547e4bcb6012eff549768e9d936e3a",
+      "numericLiterals": [
+        440201,
+        440213,
+        20261001,
+        20261031
+      ]
+    },
+    {
+      "path": "research_rl/test_counterfactual_learning_v2.py",
+      "sha256": "219760286125d7abb848dc0e0e424a21f94d2554412542fdc366bca90f83bd41",
+      "numericLiterals": [
+        20261001,
+        20261031
+      ]
+    },
+    {
+      "path": "research_rl/test_heuristic_routing.py",
+      "sha256": "c23e3bc8c4e2e09e7cc690176557d7d95dc6f55b090e8fa375038f81dbba37ee",
+      "numericLiterals": [
+        5002001,
+        5002041,
+        20261001,
+        20261031
+      ]
+    },
+    {
+      "path": "research_rl/test_hospital_lookahead.py",
+      "sha256": "383e14330eea24b4ff9f476d0378a165015455ba252c7e5b10122e7095d9b721",
+      "numericLiterals": [
+        5002001,
+        5002041,
+        5300001,
+        5300049,
+        5400001,
+        5400049,
+        20261001,
+        20261031
+      ]
+    },
+    {
+      "path": "research_rl/test_hospital_routing_env.py",
+      "sha256": "27ef6772ca55ed1ae573b4fa92fed5141e270d8edbb4e09a4c2522baf50fdcc8",
+      "numericLiterals": []
+    },
+    {
+      "path": "research_rl/test_lab_inference.py",
+      "sha256": "7172becc5e9049936e9b4bf8a03a6c06757bebfb6c3a82b2045fbb521ad41c91",
+      "numericLiterals": [
+        1000,
+        4095,
+        4096,
+        4097,
+        90003051
+      ]
+    },
+    {
+      "path": "research_rl/test_routing_opportunity.py",
+      "sha256": "fc379b98f686a88a9536fb030d900b15953cb4a0786cc4effc1bee8d6cfeef2d",
+      "numericLiterals": [
+        20261001,
+        20261031
+      ]
+    },
+    {
+      "path": "research_rl/test_routing_strategy_redesign.py",
+      "sha256": "3b2dec631c71dfacd493a3141dc007c192762e670fce749b55c828840eea2118",
+      "numericLiterals": [
+        5002001,
+        5002041,
+        20261001,
+        20261031
+      ]
+    },
+    {
+      "path": "research_rl/test_short_horizon_queue_area.py",
+      "sha256": "873a6302d2a8f5bb02d2b04fb9b1fa89da385c1b1bd60bd4baefc7628b869082",
+      "numericLiterals": [
+        1200,
+        5002001,
+        5002041,
+        20261001,
+        20261031
+      ]
+    },
+    {
+      "path": "research_rl/test_short_horizon_queue_area_v2.py",
+      "sha256": "9b131feebff00e4b749fa18786c267efb13c873956cbc313afb93e656875a76f",
+      "numericLiterals": [
+        5002001,
+        5002041,
+        5300001,
+        5300049,
+        20261001,
+        20261031
+      ]
+    },
+    {
+      "path": "research_rl/test_stabilization_instrumentation.py",
+      "sha256": "1d1dc6f761c308229a2d031ba91c5a6ddd7293c92216abed2aead15722137eb5",
+      "numericLiterals": []
+    },
+    {
+      "path": "research_rl/train_candidate_ppo.py",
+      "sha256": "9a9ce2bb3dc20aee3e07efe17e8194dcf210035b35988f2bcea680508e002510",
+      "numericLiterals": [
+        1000,
+        4096,
+        32000001
+      ]
+    },
+    {
+      "path": "research_rl/train_counterfactual_value.py",
+      "sha256": "174023fb9066d02d823f0b61996941e47010d11e188f1b5016dce375409386f3",
+      "numericLiterals": [
+        1000
+      ]
+    },
+    {
+      "path": "research_rl/train_ppo.py",
+      "sha256": "fc10260edf79419d326aa549e0c63672fac32598dfef91dec291a2982d7e1086",
+      "numericLiterals": []
+    },
+    {
+      "path": "research_rl/training-config.v1.json",
+      "sha256": "81853b546fe4043d9b82d59f8c4d2bee977d35979e37bf81234f05a8a60b9c6c",
+      "numericLiterals": [
+        3,
+        1000,
+        10000,
+        20261001,
+        31000001,
+        32000001
+      ]
+    },
+    {
+      "path": "research_rl/verify_generalization_models.py",
+      "sha256": "f66dacc0a8aae972437cba5f6bec02011e2a963c4f6d88c2c8a1dae2229ad3b5",
+      "numericLiterals": []
+    }
+  ],
+  "conservativeNumericLiterals": [
+    1,
+    3,
+    1000,
+    1001,
+    1024,
+    1080,
+    1100,
+    1111,
+    1120,
+    1200,
+    1249,
+    1280,
+    1500,
+    1536,
+    1620,
+    1640,
+    1650,
+    1800,
+    2000,
+    2026,
+    2048,
+    2160,
+    2400,
+    2460,
+    2500,
+    2560,
+    2606,
+    3000,
+    3001,
+    3072,
+    3100,
+    3240,
+    3584,
+    3600,
+    4095,
+    4096,
+    4097,
+    4111,
+    4523,
+    4608,
+    4700,
+    5000,
+    5120,
+    5472,
+    5632,
+    6000,
+    6144,
+    6656,
+    7168,
+    7200,
+    7680,
+    8111,
+    8192,
+    8704,
+    9216,
+    9501,
+    9728,
+    10000,
+    10240,
+    10800,
+    12000,
+    12345,
+    13145,
+    18000,
+    20000,
+    30000,
+    30720,
+    35000,
+    36000,
+    42272,
+    48407,
+    51831,
+    55529,
+    59539,
+    60000,
+    63899,
+    68658,
+    72000,
+    73873,
+    77777,
+    79614,
+    85963,
+    88888,
+    90000,
+    93024,
+    99999,
+    100000,
+    100922,
+    109816,
+    111827,
+    119905,
+    120000,
+    144787,
+    160369,
+    178813,
+    180000,
+    182446,
+    200000,
+    200985,
+    228139,
+    262157,
+    300000,
+    302653,
+    306004,
+    324000,
+    364624,
+    410001,
+    410002,
+    410003,
+    410004,
+    410005,
+    440101,
+    440102,
+    440103,
+    440201,
+    440202,
+    440203,
+    440204,
+    440205,
+    440206,
+    440207,
+    440208,
+    440209,
+    440210,
+    440211,
+    440212,
+    440213,
+    446912,
+    500000,
+    510001,
+    510002,
+    510003,
+    510004,
+    510005,
+    520001,
+    520002,
+    520003,
+    520004,
+    520005,
+    530001,
+    530002,
+    530003,
+    530004,
+    530005,
+    536471,
+    540000,
+    570582,
+    600000,
+    706205,
+    718096,
+    776445,
+    900000,
+    987654,
+    999999,
+    1080000,
+    1620000,
+    2000000,
+    3600000,
+    4501001,
+    4501002,
+    4501003,
+    4501004,
+    4501005,
+    4501006,
+    4501007,
+    4501008,
+    4501009,
+    4501010,
+    4501011,
+    4501012,
+    4501013,
+    4501014,
+    4501015,
+    4501016,
+    4501017,
+    4501018,
+    4502001,
+    4502002,
+    4502003,
+    4502004,
+    4502005,
+    4502006,
+    4502007,
+    4502008,
+    4502009,
+    4503001,
+    4503002,
+    4503003,
+    4503004,
+    4503005,
+    4503006,
+    4503007,
+    4503008,
+    4503009,
+    4504001,
+    4504002,
+    4504003,
+    4504004,
+    4504005,
+    4504006,
+    4601001,
+    4601002,
+    4700001,
+    4700002,
+    4800001,
+    4800999,
+    5000001,
+    5000002,
+    5000003,
+    5000004,
+    5000005,
+    5000006,
+    5000007,
+    5000008,
+    5000009,
+    5000010,
+    5000011,
+    5000012,
+    5000013,
+    5000014,
+    5000015,
+    5000016,
+    5000017,
+    5000018,
+    5000019,
+    5000020,
+    5000021,
+    5000022,
+    5000023,
+    5000024,
+    5000025,
+    5000026,
+    5000027,
+    5000028,
+    5000029,
+    5000030,
+    5000031,
+    5000032,
+    5000033,
+    5000034,
+    5000035,
+    5000036,
+    5000037,
+    5000038,
+    5000039,
+    5000040,
+    5000041,
+    5000042,
+    5000043,
+    5000044,
+    5000045,
+    5000046,
+    5000047,
+    5000048,
+    5000049,
+    5000050,
+    5000051,
+    5000052,
+    5000053,
+    5000054,
+    5000055,
+    5000056,
+    5000057,
+    5000058,
+    5000059,
+    5000060,
+    5000061,
+    5000062,
+    5000063,
+    5000064,
+    5000065,
+    5000066,
+    5000067,
+    5000068,
+    5000069,
+    5000070,
+    5000071,
+    5000072,
+    5000073,
+    5000074,
+    5000075,
+    5000076,
+    5000077,
+    5000078,
+    5000079,
+    5000080,
+    5000081,
+    5000082,
+    5000083,
+    5000084,
+    5000085,
+    5000086,
+    5000087,
+    5000088,
+    5000089,
+    5000090,
+    5000091,
+    5000092,
+    5000093,
+    5000094,
+    5000095,
+    5000096,
+    5000097,
+    5000098,
+    5000099,
+    5000100,
+    5000101,
+    5000102,
+    5000103,
+    5000104,
+    5000105,
+    5000106,
+    5000107,
+    5000108,
+    5000109,
+    5000110,
+    5000111,
+    5000112,
+    5000113,
+    5000114,
+    5000115,
+    5000116,
+    5000117,
+    5000118,
+    5000119,
+    5000120,
+    5001001,
+    5001002,
+    5001003,
+    5001004,
+    5001005,
+    5001006,
+    5001007,
+    5001008,
+    5001009,
+    5001010,
+    5001011,
+    5001012,
+    5001013,
+    5001014,
+    5001015,
+    5001016,
+    5001017,
+    5001018,
+    5001019,
+    5001020,
+    5001021,
+    5001022,
+    5001023,
+    5001024,
+    5001025,
+    5001026,
+    5001027,
+    5001028,
+    5001029,
+    5001030,
+    5001031,
+    5001032,
+    5001033,
+    5001034,
+    5001035,
+    5001036,
+    5001037,
+    5001038,
+    5001039,
+    5001040,
+    5002001,
+    5002002,
+    5002003,
+    5002004,
+    5002005,
+    5002006,
+    5002007,
+    5002008,
+    5002009,
+    5002010,
+    5002011,
+    5002012,
+    5002013,
+    5002014,
+    5002015,
+    5002016,
+    5002017,
+    5002018,
+    5002019,
+    5002020,
+    5002021,
+    5002022,
+    5002023,
+    5002024,
+    5002025,
+    5002026,
+    5002027,
+    5002028,
+    5002029,
+    5002030,
+    5002031,
+    5002032,
+    5002033,
+    5002034,
+    5002035,
+    5002036,
+    5002037,
+    5002038,
+    5002039,
+    5002040,
+    5002041,
+    5003001,
+    5003002,
+    5003003,
+    5003004,
+    5003005,
+    5003006,
+    5003007,
+    5003008,
+    5003009,
+    5003010,
+    5003011,
+    5003012,
+    5003013,
+    5003014,
+    5003015,
+    5003016,
+    5003017,
+    5003018,
+    5003019,
+    5003020,
+    5003021,
+    5003022,
+    5003023,
+    5003024,
+    5004001,
+    5004002,
+    5004003,
+    5004004,
+    5004005,
+    5004006,
+    5004007,
+    5004008,
+    5004009,
+    5004010,
+    5004011,
+    5004012,
+    5004013,
+    5004014,
+    5004015,
+    5004016,
+    5004017,
+    5004018,
+    5004019,
+    5004020,
+    5004021,
+    5004022,
+    5004023,
+    5004024,
+    5076000,
+    5100001,
+    5100002,
+    5100003,
+    5100004,
+    5100005,
+    5100006,
+    5100007,
+    5100008,
+    5100009,
+    5100010,
+    5100011,
+    5100012,
+    5100013,
+    5100014,
+    5100015,
+    5100016,
+    5100017,
+    5100018,
+    5100019,
+    5100020,
+    5100021,
+    5100022,
+    5100023,
+    5100024,
+    5100025,
+    5100026,
+    5100027,
+    5100028,
+    5100029,
+    5100030,
+    5100031,
+    5100032,
+    5100033,
+    5100034,
+    5100035,
+    5100036,
+    5100037,
+    5101001,
+    5101002,
+    5101003,
+    5101004,
+    5101005,
+    5101006,
+    5101007,
+    5101008,
+    5101009,
+    5101010,
+    5101011,
+    5101012,
+    5101013,
+    5101014,
+    5101015,
+    5101016,
+    5101017,
+    5101018,
+    5101019,
+    5101020,
+    5101021,
+    5101022,
+    5101023,
+    5101024,
+    5101025,
+    5101026,
+    5101027,
+    5101028,
+    5101029,
+    5101030,
+    5101031,
+    5101032,
+    5101033,
+    5101034,
+    5101035,
+    5101036,
+    5101037,
+    5101038,
+    5101039,
+    5101040,
+    5101041,
+    5101042,
+    5101043,
+    5101044,
+    5101045,
+    5101046,
+    5101047,
+    5101048,
+    5101049,
+    5101050,
+    5101051,
+    5101052,
+    5101053,
+    5101054,
+    5101055,
+    5101056,
+    5101057,
+    5101058,
+    5101059,
+    5101060,
+    5101061,
+    5109999,
+    5200001,
+    5200002,
+    5200003,
+    5200999,
+    5300001,
+    5300002,
+    5300003,
+    5300004,
+    5300005,
+    5300006,
+    5300007,
+    5300008,
+    5300009,
+    5300010,
+    5300011,
+    5300012,
+    5300013,
+    5300014,
+    5300015,
+    5300016,
+    5300017,
+    5300018,
+    5300019,
+    5300020,
+    5300021,
+    5300022,
+    5300023,
+    5300024,
+    5300025,
+    5300026,
+    5300027,
+    5300028,
+    5300029,
+    5300030,
+    5300031,
+    5300032,
+    5300033,
+    5300034,
+    5300035,
+    5300036,
+    5300037,
+    5300038,
+    5300039,
+    5300040,
+    5300041,
+    5300042,
+    5300043,
+    5300044,
+    5300045,
+    5300046,
+    5300047,
+    5300048,
+    5300049,
+    5300999,
+    5309999,
+    5400001,
+    5400002,
+    5400003,
+    5400004,
+    5400005,
+    5400006,
+    5400007,
+    5400008,
+    5400009,
+    5400010,
+    5400011,
+    5400012,
+    5400013,
+    5400014,
+    5400015,
+    5400016,
+    5400017,
+    5400018,
+    5400019,
+    5400020,
+    5400021,
+    5400022,
+    5400023,
+    5400024,
+    5400025,
+    5400026,
+    5400027,
+    5400028,
+    5400029,
+    5400030,
+    5400031,
+    5400032,
+    5400033,
+    5400034,
+    5400035,
+    5400036,
+    5400037,
+    5400038,
+    5400039,
+    5400040,
+    5400041,
+    5400042,
+    5400043,
+    5400044,
+    5400045,
+    5400046,
+    5400047,
+    5400048,
+    5400049,
+    5409999,
+    5600001,
+    5600002,
+    5600003,
+    5600004,
+    5600005,
+    5600006,
+    5600007,
+    5600008,
+    5600009,
+    5600010,
+    5600011,
+    5600012,
+    5600013,
+    5600014,
+    5600015,
+    5600016,
+    5600017,
+    5600018,
+    5600019,
+    5600020,
+    5600021,
+    5600022,
+    5600023,
+    5600024,
+    5600999,
+    5601001,
+    5601002,
+    5601003,
+    5601004,
+    5601005,
+    5601006,
+    5601007,
+    5601008,
+    5601009,
+    5601010,
+    5601011,
+    5601012,
+    5601013,
+    5601014,
+    5601015,
+    5601016,
+    5601017,
+    5601018,
+    5601019,
+    5601020,
+    5601021,
+    5601022,
+    5601023,
+    5601024,
+    5601025,
+    5601026,
+    5601027,
+    5601028,
+    5601029,
+    5601030,
+    5601031,
+    5601032,
+    5601033,
+    5601034,
+    5601035,
+    5601036,
+    5609998,
+    5609999,
+    11111111,
+    15228000,
+    20261001,
+    20261002,
+    20261003,
+    20261004,
+    20261005,
+    20261006,
+    20261007,
+    20261008,
+    20261009,
+    20261010,
+    20261011,
+    20261012,
+    20261013,
+    20261014,
+    20261015,
+    20261016,
+    20261017,
+    20261018,
+    20261019,
+    20261020,
+    20261021,
+    20261022,
+    20261023,
+    20261024,
+    20261025,
+    20261026,
+    20261027,
+    20261028,
+    20261029,
+    20261030,
+    20261031,
+    31000001,
+    31000101,
+    31010001,
+    32000001,
+    32000002,
+    32000003,
+    32010001,
+    32010002,
+    32010003,
+    32010004,
+    32010005,
+    33010001,
+    33010002,
+    33010003,
+    34000001,
+    34000002,
+    34000003,
+    51010001,
+    54010001,
+    54010002,
+    55010001,
+    55010002,
+    55010003,
+    56010001,
+    56010002,
+    57010001,
+    57010002,
+    90000000,
+    90000001,
+    90002022,
+    90002025,
+    90002031,
+    90002081,
+    90002091,
+    90003001,
+    90003002,
+    90003011,
+    90003012,
+    90003051,
+    90003060,
+    90003065,
+    99999999,
+    100000000,
+    901111111,
+    902222222,
+    903333333,
+    1779033703,
+    2246822507,
+    3266489909,
+    3432918353,
+    4294967296
+  ],
+  "reservedPrefixSearchMatches": [],
+  "limitations": "Text/configuration audit covers identifiable repository seed sets; not a proof of independence of pseudo-random streams. No inaccessible external registry is claimed."
+}

@@ -1,0 +1,16 @@
+{
+  "runs": 1080,
+  "pairs": 540,
+  "cells": 18,
+  "seedsPerCell": 30,
+  "events": 5076000,
+  "decisions": 540000,
+  "activeChecks": 2160000,
+  "sequentialOrderDivergences": 0,
+  "positiveDurationOwnQueueIdleIntervals": 0,
+  "newEventsGenerated": 0,
+  "newSimulationRuns": 0,
+  "newPoliciesImplemented": 0,
+  "scope": "S1-S3 only",
+  "stateTracking": "Disjoint assignment membership sets, conservation at check-in, correct assignment removed on completion; terminal empty state verified"
+}

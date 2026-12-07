@@ -1,6 +1,6 @@
 # Final Multi-Seed Simulation Benchmark
 
-Generated: 2026-10-05T16:56:36.180Z
+Generated: 2026-10-09T13:48:47.474Z
 
 Design: 30 paired seeds × 2 profiles × 3 workflows × 5 algorithms; 100 patients per run.
 

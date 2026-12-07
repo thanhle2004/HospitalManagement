@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "outputDirectory": "research_rl/artifacts/generalization-v1",
+  "trainingTimestepsPerModel": 10240,
+  "modelInitializationSeeds": [410001, 410002, 410003, 410004, 410005],
+  "trainingScenarioSeeds": { "start": 31010001, "count": 1000 },
+  "inDistributionValidationSeeds": [32010001, 32010002, 32010003, 32010004, 32010005],
+  "outOfDistributionValidationSeeds": [33010001, 33010002, 33010003],
+  "frozenFinalEvaluationSeedsExcluded": { "start": 20261001, "count": 30 },
+  "hyperparameters": { "learningRate": 0.0003, "gamma": 0.99, "nSteps": 512, "batchSize": 64, "entropyCoefficient": 0.01 },
+  "rewardTransform": { "type": "return-normalization", "gamma": 0.99, "epsilon": 1e-8 },
+  "selectionRule": "Among checkpoints with zero invalid actions and complete validation episodes, minimize mean in-distribution average waiting time across the predefined six conditions and five paired seeds; tie-break by lowest worst-condition mean, then lowest initialization seed.",
+  "oodScenarios": [
+    { "id": "FEWER_ROOMS_IND", "workflow": "INDEPENDENT", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "FEWER_ROOMS", "roomsPerService": 1 } },
+    { "id": "FEWER_ROOMS_SEQ", "workflow": "SEQUENTIAL", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "FEWER_ROOMS", "roomsPerService": 1 } },
+    { "id": "FEWER_ROOMS_PAR", "workflow": "PARTIAL", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "FEWER_ROOMS", "roomsPerService": 1 } },
+    { "id": "MORE_ROOMS_IND", "workflow": "INDEPENDENT", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "MORE_ROOMS", "roomsPerService": 3 } },
+    { "id": "MORE_ROOMS_SEQ", "workflow": "SEQUENTIAL", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "MORE_ROOMS", "roomsPerService": 3 } },
+    { "id": "MORE_ROOMS_PAR", "workflow": "PARTIAL", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "MORE_ROOMS", "roomsPerService": 3 } },
+    { "id": "REALLOCATED_IND", "workflow": "INDEPENDENT", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "REALLOCATED", "serviceRoomCounts": { "SERVICE_A": 1, "SERVICE_B": 3, "SERVICE_C": 1, "SERVICE_D": 3, "SERVICE_E": 2 } } },
+    { "id": "REALLOCATED_SEQ", "workflow": "SEQUENTIAL", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "REALLOCATED", "serviceRoomCounts": { "SERVICE_A": 1, "SERVICE_B": 3, "SERVICE_C": 1, "SERVICE_D": 3, "SERVICE_E": 2 } } },
+    { "id": "REALLOCATED_PAR", "workflow": "PARTIAL", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "REALLOCATED", "serviceRoomCounts": { "SERVICE_A": 1, "SERVICE_B": 3, "SERVICE_C": 1, "SERVICE_D": 3, "SERVICE_E": 2 } } },
+    { "id": "DURATION_RATIO_IND", "workflow": "INDEPENDENT", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "DURATION_RATIO", "durationMultipliers": { "SERVICE_A": 0.5, "SERVICE_B": 1.5, "SERVICE_C": 0.75, "SERVICE_D": 1.25, "SERVICE_E": 2.0 } } },
+    { "id": "DURATION_RATIO_SEQ", "workflow": "SEQUENTIAL", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "DURATION_RATIO", "durationMultipliers": { "SERVICE_A": 0.5, "SERVICE_B": 1.5, "SERVICE_C": 0.75, "SERVICE_D": 1.25, "SERVICE_E": 2.0 } } },
+    { "id": "DURATION_RATIO_PAR", "workflow": "PARTIAL", "processingProfile": "HETEROGENEOUS", "patientCount": 100, "researchVariant": { "id": "DURATION_RATIO", "durationMultipliers": { "SERVICE_A": 0.5, "SERVICE_B": 1.5, "SERVICE_C": 0.75, "SERVICE_D": 1.25, "SERVICE_E": 2.0 } } },
+    { "id": "LOW_LOAD_IND", "workflow": "INDEPENDENT", "processingProfile": "HETEROGENEOUS", "patientCount": 50, "researchVariant": { "id": "LOW_LOAD", "arrivalIntervalMs": 20000 } },
+    { "id": "HIGH_LOAD_SEQ", "workflow": "SEQUENTIAL", "processingProfile": "HETEROGENEOUS", "patientCount": 150, "researchVariant": { "id": "HIGH_LOAD", "arrivalIntervalMs": 5000 } },
+    { "id": "HIGH_LOAD_PAR", "workflow": "PARTIAL", "processingProfile": "HETEROGENEOUS", "patientCount": 150, "researchVariant": { "id": "HIGH_LOAD", "arrivalIntervalMs": 5000 } }
+  ]
+}

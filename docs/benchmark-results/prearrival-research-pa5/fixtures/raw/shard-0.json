@@ -1,0 +1,4850 @@
+[
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "894d59712919c3fd301edd0ebb4ecc656045ced16cdb2378a4a8fcd68fd07f4b",
+    "windowMs": 20112529,
+    "metrics": {
+      "physicalWaitSeconds": 198.451834,
+      "p95PhysicalWaitSeconds": 528.348,
+      "readyToServiceSeconds": 2965.3927999999996,
+      "losSeconds": 5458.6004299999995,
+      "throughputPerHour": 17.899290536759448,
+      "utilizationPct": 74.43668570968872,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 14.763092498213426,
+      "maxPrearrivalCount": 26,
+      "meanPhysicalQueueLength": 4.93353754766494,
+      "maxPhysicalQueueLength": 15,
+      "sameStatePairDisagreementRate": 0.676,
+      "sameStateRoomDisagreementRate": 0.676,
+      "workloadImbalanceSeconds": 173.9468692108507
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 51,
+        "busyMs": 14925000,
+        "utilizationPct": 74.20747535031522
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 49,
+        "busyMs": 14512000,
+        "utilizationPct": 72.15402896373698
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 52,
+        "busyMs": 15237000,
+        "utilizationPct": 75.75874719683438
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 48,
+        "busyMs": 14782000,
+        "utilizationPct": 73.49647575399393
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 51,
+        "busyMs": 15535000,
+        "utilizationPct": 77.24041069126612
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 49,
+        "busyMs": 14472000,
+        "utilizationPct": 71.955147957773
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 51,
+        "busyMs": 15330000,
+        "utilizationPct": 76.22114553570066
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 49,
+        "busyMs": 14955000,
+        "utilizationPct": 74.35663610478821
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 51,
+        "busyMs": 15130000,
+        "utilizationPct": 75.22674050588068
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 49,
+        "busyMs": 14833000,
+        "utilizationPct": 73.75004903659803
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-INDEPENDENT-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-INDEPENDENT-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "894d59712919c3fd301edd0ebb4ecc656045ced16cdb2378a4a8fcd68fd07f4b",
+    "windowMs": 22171898,
+    "metrics": {
+      "physicalWaitSeconds": 671.7335039999999,
+      "p95PhysicalWaitSeconds": 2171.448,
+      "readyToServiceSeconds": 4446.720696,
+      "losSeconds": 7825.00878,
+      "throughputPerHour": 16.236769626127632,
+      "utilizationPct": 67.52286159714428,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 13.39186775981019,
+      "maxPrearrivalCount": 24,
+      "meanPhysicalQueueLength": 15.148308548054839,
+      "maxPhysicalQueueLength": 36,
+      "sameStatePairDisagreementRate": 0.626,
+      "sameStateRoomDisagreementRate": 0.626,
+      "workloadImbalanceSeconds": 686.2541850024912
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 52,
+        "busyMs": 15287000,
+        "utilizationPct": 68.94763813183698
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 48,
+        "busyMs": 14150000,
+        "utilizationPct": 63.81952505825167
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 52,
+        "busyMs": 15521000,
+        "utilizationPct": 70.00302815753527
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 48,
+        "busyMs": 14498000,
+        "utilizationPct": 65.389079455444
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 52,
+        "busyMs": 15655000,
+        "utilizationPct": 70.60739680473003
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 48,
+        "busyMs": 14352000,
+        "utilizationPct": 64.73058824282883
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 54,
+        "busyMs": 16484000,
+        "utilizationPct": 74.34636403252442
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 46,
+        "busyMs": 13801000,
+        "utilizationPct": 62.24546044727429
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 53,
+        "busyMs": 16159000,
+        "utilizationPct": 72.88054455238789
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 47,
+        "busyMs": 13804000,
+        "utilizationPct": 62.2589910886294
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-INDEPENDENT-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-INDEPENDENT-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "b8d624dfaaa1d88e7bc12e6cda31d355335e19bc9de5da315a3955bbee8789fd",
+    "windowMs": 48299120,
+    "metrics": {
+      "physicalWaitSeconds": 2614.200868,
+      "p95PhysicalWaitSeconds": 10515.953,
+      "readyToServiceSeconds": 6967.969586,
+      "losSeconds": 18503.4356,
+      "throughputPerHour": 7.453551948772565,
+      "utilizationPct": 50.9988587783794,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 6.14758873453595,
+      "maxPrearrivalCount": 22,
+      "meanPhysicalQueueLength": 27.062613853006017,
+      "maxPhysicalQueueLength": 57,
+      "sameStatePairDisagreementRate": 0.516,
+      "sameStateRoomDisagreementRate": 0.516,
+      "workloadImbalanceSeconds": 3028.2695347984563
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 51,
+        "busyMs": 15028000,
+        "utilizationPct": 31.114438523931696
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 49,
+        "busyMs": 14409000,
+        "utilizationPct": 29.832841674962197
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 50,
+        "busyMs": 30244000,
+        "utilizationPct": 62.61811809407708
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 50,
+        "busyMs": 29794000,
+        "utilizationPct": 61.68642410048051
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 51,
+        "busyMs": 21388000,
+        "utilizationPct": 44.28238030009656
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 49,
+        "busyMs": 20625000,
+        "utilizationPct": 42.70264137317616
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 50,
+        "busyMs": 46196000,
+        "utilizationPct": 95.64563495152707
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 50,
+        "busyMs": 44657000,
+        "utilizationPct": 92.45924149342679
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 52,
+        "busyMs": 12381000,
+        "utilizationPct": 25.63400741048698
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 48,
+        "busyMs": 11598000,
+        "utilizationPct": 24.01285986162895
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-INDEPENDENT-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-INDEPENDENT-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "b8d624dfaaa1d88e7bc12e6cda31d355335e19bc9de5da315a3955bbee8789fd",
+    "windowMs": 50383049,
+    "metrics": {
+      "physicalWaitSeconds": 3109.4163139999996,
+      "p95PhysicalWaitSeconds": 12758.001,
+      "readyToServiceSeconds": 8460.237406,
+      "losSeconds": 20979.51283,
+      "throughputPerHour": 7.14526030371842,
+      "utilizationPct": 48.88945883366447,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.893313959621618,
+      "maxPrearrivalCount": 23,
+      "meanPhysicalQueueLength": 30.857762439109234,
+      "maxPhysicalQueueLength": 63,
+      "sameStatePairDisagreementRate": 0.534,
+      "sameStateRoomDisagreementRate": 0.534,
+      "workloadImbalanceSeconds": 3504.989780494161
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 53,
+        "busyMs": 15267000,
+        "utilizationPct": 30.301858071352527
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 47,
+        "busyMs": 14170000,
+        "utilizationPct": 28.124538473247224
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 51,
+        "busyMs": 30433000,
+        "utilizationPct": 60.403251895295185
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 49,
+        "busyMs": 29605000,
+        "utilizationPct": 58.759842025439944
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 48,
+        "busyMs": 20154000,
+        "utilizationPct": 40.001548933650284
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 52,
+        "busyMs": 21859000,
+        "utilizationPct": 43.38562360527248
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 51,
+        "busyMs": 46521000,
+        "utilizationPct": 92.33462627480127
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 49,
+        "busyMs": 44332000,
+        "utilizationPct": 87.98991105123471
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 54,
+        "busyMs": 13105000,
+        "utilizationPct": 26.010732300063854
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 46,
+        "busyMs": 10874000,
+        "utilizationPct": 21.582655706287248
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-INDEPENDENT-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-INDEPENDENT-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "4e3399ce29318026ad66f3b56b39186f5713e30a3d1d1916c3740785ed2cdf04",
+    "windowMs": 21084283,
+    "metrics": {
+      "physicalWaitSeconds": 247.899786,
+      "p95PhysicalWaitSeconds": 609.527,
+      "readyToServiceSeconds": 841.746038,
+      "losSeconds": 5705.840190000001,
+      "throughputPerHour": 17.074329727029372,
+      "utilizationPct": 71.00597160453594,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 14.082675991400798,
+      "maxPrearrivalCount": 25,
+      "meanPhysicalQueueLength": 5.87878150753336,
+      "maxPhysicalQueueLength": 15,
+      "sameStatePairDisagreementRate": 0.412,
+      "sameStateRoomDisagreementRate": 0.412,
+      "workloadImbalanceSeconds": 310.7634332403201
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 51,
+        "busyMs": 14978000,
+        "utilizationPct": 71.03869740317941
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 49,
+        "busyMs": 14459000,
+        "utilizationPct": 68.57714820086602
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 51,
+        "busyMs": 15275000,
+        "utilizationPct": 72.44732960565933
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 49,
+        "busyMs": 14744000,
+        "utilizationPct": 69.92886597092252
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 51,
+        "busyMs": 15081000,
+        "utilizationPct": 71.5272129481472
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 49,
+        "busyMs": 14926000,
+        "utilizationPct": 70.79206819601121
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 53,
+        "busyMs": 15596000,
+        "utilizationPct": 73.96979067298612
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 47,
+        "busyMs": 14689000,
+        "utilizationPct": 69.66800815564845
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 54,
+        "busyMs": 16022000,
+        "utilizationPct": 75.99025302401795
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 46,
+        "busyMs": 13941000,
+        "utilizationPct": 66.12034186792124
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "4e3399ce29318026ad66f3b56b39186f5713e30a3d1d1916c3740785ed2cdf04",
+    "windowMs": 22795174,
+    "metrics": {
+      "physicalWaitSeconds": 437.168796,
+      "p95PhysicalWaitSeconds": 1072.763,
+      "readyToServiceSeconds": 1031.015048,
+      "losSeconds": 6652.18524,
+      "throughputPerHour": 15.792816497035732,
+      "utilizationPct": 65.67662084965879,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 13.025701229567275,
+      "maxPrearrivalCount": 24,
+      "meanPhysicalQueueLength": 9.589064685358402,
+      "maxPhysicalQueueLength": 23,
+      "sameStatePairDisagreementRate": 0.42,
+      "sameStateRoomDisagreementRate": 0.42,
+      "workloadImbalanceSeconds": 479.5644969417546
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 51,
+        "busyMs": 14719000,
+        "utilizationPct": 64.57068500551915
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 49,
+        "busyMs": 14718000,
+        "utilizationPct": 64.56629811204775
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 53,
+        "busyMs": 15656000,
+        "utilizationPct": 68.68120418821984
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 47,
+        "busyMs": 14363000,
+        "utilizationPct": 63.00895092970117
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 51,
+        "busyMs": 15161000,
+        "utilizationPct": 66.50969191987743
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 49,
+        "busyMs": 14846000,
+        "utilizationPct": 65.1278204763868
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 53,
+        "busyMs": 16126000,
+        "utilizationPct": 70.74304411977728
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 47,
+        "busyMs": 14159000,
+        "utilizationPct": 62.114024661535815
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 51,
+        "busyMs": 15117000,
+        "utilizationPct": 66.31666860713588
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 49,
+        "busyMs": 14846000,
+        "utilizationPct": 65.1278204763868
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "b95d6915dc2ac865f60bf6b1dce0de87839378242bd916bab39e3017abdac387",
+    "windowMs": 50118712,
+    "metrics": {
+      "physicalWaitSeconds": 2960.516396,
+      "p95PhysicalWaitSeconds": 13040.547,
+      "readyToServiceSeconds": 3554.3626480000003,
+      "losSeconds": 20235.013239999997,
+      "throughputPerHour": 7.182945962378283,
+      "utilizationPct": 49.14731248480607,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.924396580662329,
+      "maxPrearrivalCount": 18,
+      "meanPhysicalQueueLength": 29.535040685004034,
+      "maxPhysicalQueueLength": 65,
+      "sameStatePairDisagreementRate": 0.412,
+      "sameStateRoomDisagreementRate": 0.412,
+      "workloadImbalanceSeconds": 3825.1289738719433
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 51,
+        "busyMs": 14978000,
+        "utilizationPct": 29.885045729028313
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 49,
+        "busyMs": 14459000,
+        "utilizationPct": 28.849504352785445
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 51,
+        "busyMs": 30428000,
+        "utilizationPct": 60.71185548423511
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 49,
+        "busyMs": 29610000,
+        "utilizationPct": 59.07973054056138
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 53,
+        "busyMs": 22340000,
+        "utilizationPct": 44.5741702220919
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 47,
+        "busyMs": 19673000,
+        "utilizationPct": 39.25280442162999
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 50,
+        "busyMs": 45651000,
+        "utilizationPct": 91.08574059125861
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 50,
+        "busyMs": 45202000,
+        "utilizationPct": 90.18986760872865
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 56,
+        "busyMs": 13510000,
+        "utilizationPct": 26.955999986591834
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 44,
+        "busyMs": 10469000,
+        "utilizationPct": 20.888405911149512
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "b95d6915dc2ac865f60bf6b1dce0de87839378242bd916bab39e3017abdac387",
+    "windowMs": 50872829,
+    "metrics": {
+      "physicalWaitSeconds": 3111.490554,
+      "p95PhysicalWaitSeconds": 13236.477,
+      "readyToServiceSeconds": 3705.336806,
+      "losSeconds": 20989.88403,
+      "throughputPerHour": 7.0764690518783615,
+      "utilizationPct": 48.418773801629946,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.836575866461053,
+      "maxPrearrivalCount": 20,
+      "meanPhysicalQueueLength": 30.581064736934522,
+      "maxPhysicalQueueLength": 64,
+      "sameStatePairDisagreementRate": 0.354,
+      "sameStateRoomDisagreementRate": 0.354,
+      "workloadImbalanceSeconds": 3879.6102296170343
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 51,
+        "busyMs": 14719000,
+        "utilizationPct": 28.93292999294378
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 49,
+        "busyMs": 14718000,
+        "utilizationPct": 28.930964307096037
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 52,
+        "busyMs": 30802000,
+        "utilizationPct": 60.547055482210354
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 48,
+        "busyMs": 29236000,
+        "utilizationPct": 57.46879144464327
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 55,
+        "busyMs": 23402000,
+        "utilizationPct": 46.000980208904835
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 45,
+        "busyMs": 18611000,
+        "utilizationPct": 36.583379312363384
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 51,
+        "busyMs": 45773000,
+        "utilizationPct": 89.97533830878562
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 49,
+        "busyMs": 45080000,
+        "utilizationPct": 88.61311801629903
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 64,
+        "busyMs": 15357000,
+        "utilizationPct": 30.18703756380444
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 36,
+        "busyMs": 8622000,
+        "utilizationPct": 16.948143379248677
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "2cc2b65b9731021072621b0614eb5b7ca5777da56c60201abc2f64b26fa7c5e2",
+    "windowMs": 20785972,
+    "metrics": {
+      "physicalWaitSeconds": 241.901554,
+      "p95PhysicalWaitSeconds": 619.325,
+      "readyToServiceSeconds": 1354.533696,
+      "losSeconds": 5675.84903,
+      "throughputPerHour": 17.31937289244881,
+      "utilizationPct": 72.02501764170567,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 14.284784276626564,
+      "maxPrearrivalCount": 24,
+      "meanPhysicalQueueLength": 5.818865579151169,
+      "maxPhysicalQueueLength": 16,
+      "sameStatePairDisagreementRate": 0.532,
+      "sameStateRoomDisagreementRate": 0.532,
+      "workloadImbalanceSeconds": 282.85917808874086
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 50,
+        "busyMs": 14933000,
+        "utilizationPct": 71.84172094526058
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 50,
+        "busyMs": 14504000,
+        "utilizationPct": 69.77782900891043
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 52,
+        "busyMs": 15489000,
+        "utilizationPct": 74.51660186976102
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 48,
+        "busyMs": 14530000,
+        "utilizationPct": 69.90291336868924
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 52,
+        "busyMs": 15811000,
+        "utilizationPct": 76.06572355625227
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 48,
+        "busyMs": 14196000,
+        "utilizationPct": 68.29606043922315
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 54,
+        "busyMs": 16154000,
+        "utilizationPct": 77.71587491794946
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 46,
+        "busyMs": 14131000,
+        "utilizationPct": 67.98334953977616
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 52,
+        "busyMs": 15614000,
+        "utilizationPct": 75.11796898408215
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 48,
+        "busyMs": 14349000,
+        "utilizationPct": 69.03213378715222
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-PARTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-PARTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "2cc2b65b9731021072621b0614eb5b7ca5777da56c60201abc2f64b26fa7c5e2",
+    "windowMs": 22669376,
+    "metrics": {
+      "physicalWaitSeconds": 512.096824,
+      "p95PhysicalWaitSeconds": 1345.973,
+      "readyToServiceSeconds": 1824.222378,
+      "losSeconds": 7026.82538,
+      "throughputPerHour": 15.88045475976048,
+      "utilizationPct": 66.04107673718059,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 13.097984082137947,
+      "maxPrearrivalCount": 25,
+      "meanPhysicalQueueLength": 11.294903397429202,
+      "maxPhysicalQueueLength": 27,
+      "sameStatePairDisagreementRate": 0.512,
+      "sameStateRoomDisagreementRate": 0.512,
+      "workloadImbalanceSeconds": 554.8432330017678
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 52,
+        "busyMs": 15097000,
+        "utilizationPct": 66.59645153002887
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 48,
+        "busyMs": 14340000,
+        "utilizationPct": 63.25714479304592
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 49,
+        "busyMs": 14735000,
+        "utilizationPct": 64.99958357918631
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 51,
+        "busyMs": 15284000,
+        "utilizationPct": 67.42135293004978
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 56,
+        "busyMs": 17047000,
+        "utilizationPct": 75.19836452489915
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 44,
+        "busyMs": 12960000,
+        "utilizationPct": 57.16963713513773
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 53,
+        "busyMs": 15713000,
+        "utilizationPct": 69.31377378892122
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 47,
+        "busyMs": 14572000,
+        "utilizationPct": 64.28055187756381
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 54,
+        "busyMs": 16180000,
+        "utilizationPct": 71.37382167025682
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 46,
+        "busyMs": 13783000,
+        "utilizationPct": 60.80008554271631
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-PARTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-PARTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "68101c6468213b304953ec1e5f11a8e9a72abc0f94a8ec4e036e772f5b617584",
+    "windowMs": 48960649,
+    "metrics": {
+      "physicalWaitSeconds": 2727.909522,
+      "p95PhysicalWaitSeconds": 10813.909,
+      "readyToServiceSeconds": 4340.258986,
+      "losSeconds": 19071.978870000003,
+      "throughputPerHour": 7.352843709240864,
+      "utilizationPct": 50.30979062389471,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 6.064525942047868,
+      "maxPrearrivalCount": 21,
+      "meanPhysicalQueueLength": 27.858183844744378,
+      "maxPhysicalQueueLength": 60,
+      "sameStatePairDisagreementRate": 0.432,
+      "sameStateRoomDisagreementRate": 0.432,
+      "workloadImbalanceSeconds": 3085.722236645107
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 50,
+        "busyMs": 15015000,
+        "utilizationPct": 30.667485637292103
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 50,
+        "busyMs": 14422000,
+        "utilizationPct": 29.45630888185326
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 51,
+        "busyMs": 30734000,
+        "utilizationPct": 62.77286071105797
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 49,
+        "busyMs": 29304000,
+        "utilizationPct": 59.85214779322063
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 51,
+        "busyMs": 21239000,
+        "utilizationPct": 43.379735427935195
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 49,
+        "busyMs": 20774000,
+        "utilizationPct": 42.42999311549159
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 50,
+        "busyMs": 45488000,
+        "utilizationPct": 92.90726517943013
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 50,
+        "busyMs": 45365000,
+        "utilizationPct": 92.65604301936439
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 57,
+        "busyMs": 13674000,
+        "utilizationPct": 27.928551355599886
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 43,
+        "busyMs": 10305000,
+        "utilizationPct": 21.047515117701973
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-PARTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-PARTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "68101c6468213b304953ec1e5f11a8e9a72abc0f94a8ec4e036e772f5b617584",
+    "windowMs": 50958546,
+    "metrics": {
+      "physicalWaitSeconds": 3082.624704,
+      "p95PhysicalWaitSeconds": 12405.227,
+      "readyToServiceSeconds": 4997.107986,
+      "losSeconds": 20845.554780000002,
+      "throughputPerHour": 7.064565774698517,
+      "utilizationPct": 48.33732893399274,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.826758204600265,
+      "maxPrearrivalCount": 19,
+      "meanPhysicalQueueLength": 30.2463958057202,
+      "maxPhysicalQueueLength": 62,
+      "sameStatePairDisagreementRate": 0.406,
+      "sameStateRoomDisagreementRate": 0.406,
+      "workloadImbalanceSeconds": 3360.695117519272
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 53,
+        "busyMs": 15174000,
+        "utilizationPct": 29.77714474035425
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 47,
+        "busyMs": 14263000,
+        "utilizationPct": 27.98941712347915
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 51,
+        "busyMs": 29953000,
+        "utilizationPct": 58.77914962487352
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 49,
+        "busyMs": 30085000,
+        "utilizationPct": 59.03818370327913
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 50,
+        "busyMs": 21067000,
+        "utilizationPct": 41.34144643765934
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 50,
+        "busyMs": 20946000,
+        "utilizationPct": 41.103998532454206
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 51,
+        "busyMs": 46097000,
+        "utilizationPct": 90.45980236563264
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 49,
+        "busyMs": 44756000,
+        "utilizationPct": 87.82825161455744
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 65,
+        "busyMs": 15704000,
+        "utilizationPct": 30.81720581274042
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 35,
+        "busyMs": 8275000,
+        "utilizationPct": 16.238689384897285
+      }
+    ],
+    "arrivalIntervalSeconds": 150,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/150s-PARTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/150s-PARTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "dd727fb08aa2fc74d8bf9a12acb8ac6e0c5aef61610ca7191ff84d5479b1673d",
+    "windowMs": 28249400,
+    "metrics": {
+      "physicalWaitSeconds": 51.184419999999996,
+      "p95PhysicalWaitSeconds": 272.013,
+      "readyToServiceSeconds": 2503.436884,
+      "losSeconds": 4722.26336,
+      "throughputPerHour": 12.743633493100738,
+      "utilizationPct": 52.99616983015568,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 10.510776370471586,
+      "maxPrearrivalCount": 18,
+      "meanPhysicalQueueLength": 0.9059381792179657,
+      "maxPhysicalQueueLength": 5,
+      "sameStatePairDisagreementRate": 0.632,
+      "sameStateRoomDisagreementRate": 0.632,
+      "workloadImbalanceSeconds": 160.78413756511347
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 55,
+        "busyMs": 15977000,
+        "utilizationPct": 56.55695342201958
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 45,
+        "busyMs": 13460000,
+        "utilizationPct": 47.64702967142665
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 54,
+        "busyMs": 16025000,
+        "utilizationPct": 56.72686853526092
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 46,
+        "busyMs": 13994000,
+        "utilizationPct": 49.53733530623659
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 51,
+        "busyMs": 15238000,
+        "utilizationPct": 53.94096865774141
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 49,
+        "busyMs": 14769000,
+        "utilizationPct": 52.280756405445786
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 54,
+        "busyMs": 16056000,
+        "utilizationPct": 56.83660537922929
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 46,
+        "busyMs": 14229000,
+        "utilizationPct": 50.369211381480675
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 54,
+        "busyMs": 16068000,
+        "utilizationPct": 56.87908415753963
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 46,
+        "busyMs": 13895000,
+        "utilizationPct": 49.18688538517632
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-INDEPENDENT-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-INDEPENDENT-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "dd727fb08aa2fc74d8bf9a12acb8ac6e0c5aef61610ca7191ff84d5479b1673d",
+    "windowMs": 29442583,
+    "metrics": {
+      "physicalWaitSeconds": 249.669768,
+      "p95PhysicalWaitSeconds": 933.361,
+      "readyToServiceSeconds": 3177.059022,
+      "losSeconds": 5714.6901,
+      "throughputPerHour": 12.227188083328151,
+      "utilizationPct": 50.84845986508725,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 10.084819188588176,
+      "maxPrearrivalCount": 18,
+      "meanPhysicalQueueLength": 4.239943350079034,
+      "maxPhysicalQueueLength": 11,
+      "sameStatePairDisagreementRate": 0.586,
+      "sameStateRoomDisagreementRate": 0.586,
+      "workloadImbalanceSeconds": 422.00881362129644
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 55,
+        "busyMs": 16080000,
+        "utilizationPct": 54.61477343886574
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 45,
+        "busyMs": 13357000,
+        "utilizationPct": 45.3662642302817
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 52,
+        "busyMs": 15370000,
+        "utilizationPct": 52.20330023354269
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 48,
+        "busyMs": 14649000,
+        "utilizationPct": 49.7544661757428
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 54,
+        "busyMs": 16510000,
+        "utilizationPct": 56.07524312659661
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 46,
+        "busyMs": 13497000,
+        "utilizationPct": 45.84176598907779
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 54,
+        "busyMs": 16530000,
+        "utilizationPct": 56.14317194928176
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 46,
+        "busyMs": 13755000,
+        "utilizationPct": 46.71804780171631
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 57,
+        "busyMs": 17232000,
+        "utilizationPct": 58.527473625530746
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 43,
+        "busyMs": 12731000,
+        "utilizationPct": 43.2400920802363
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-INDEPENDENT-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-INDEPENDENT-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "9bc31c37e19dd82a8eaf97cc79874389bae603ac36c4f92987518a39e93ebc53",
+    "windowMs": 48585685,
+    "metrics": {
+      "physicalWaitSeconds": 1763.729284,
+      "p95PhysicalWaitSeconds": 9686.535,
+      "readyToServiceSeconds": 4870.616542000001,
+      "losSeconds": 14251.07768,
+      "throughputPerHour": 7.409589882287345,
+      "utilizationPct": 50.69806055013941,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 6.111329417296473,
+      "maxPrearrivalCount": 19,
+      "meanPhysicalQueueLength": 18.150709246972642,
+      "maxPhysicalQueueLength": 41,
+      "sameStatePairDisagreementRate": 0.518,
+      "sameStateRoomDisagreementRate": 0.518,
+      "workloadImbalanceSeconds": 2708.55511138076
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 56,
+        "busyMs": 16242000,
+        "utilizationPct": 33.4295996855864
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 44,
+        "busyMs": 13195000,
+        "utilizationPct": 27.158205137994862
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 52,
+        "busyMs": 30740000,
+        "utilizationPct": 63.26966471708694
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 48,
+        "busyMs": 29298000,
+        "utilizationPct": 60.3017123253485
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 54,
+        "busyMs": 22690000,
+        "utilizationPct": 46.700998452527735
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 46,
+        "busyMs": 19323000,
+        "utilizationPct": 39.77097369317732
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 52,
+        "busyMs": 46286000,
+        "utilizationPct": 95.26674369209779
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 48,
+        "busyMs": 44567000,
+        "utilizationPct": 91.72866452330558
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 53,
+        "busyMs": 12849000,
+        "utilizationPct": 26.44606122153058
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 47,
+        "busyMs": 11130000,
+        "utilizationPct": 22.907982052738372
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-INDEPENDENT-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-INDEPENDENT-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "9bc31c37e19dd82a8eaf97cc79874389bae603ac36c4f92987518a39e93ebc53",
+    "windowMs": 50473179,
+    "metrics": {
+      "physicalWaitSeconds": 2053.127482,
+      "p95PhysicalWaitSeconds": 10993.78,
+      "readyToServiceSeconds": 5598.367472,
+      "losSeconds": 15698.06867,
+      "throughputPerHour": 7.1325010061284235,
+      "utilizationPct": 48.80215688415426,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.882790263716101,
+      "maxPrearrivalCount": 19,
+      "meanPhysicalQueueLength": 20.33879698760405,
+      "maxPhysicalQueueLength": 44,
+      "sameStatePairDisagreementRate": 0.484,
+      "sameStateRoomDisagreementRate": 0.484,
+      "workloadImbalanceSeconds": 2999.278833178154
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 56,
+        "busyMs": 16299000,
+        "utilizationPct": 32.29239830524644
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 44,
+        "busyMs": 13138000,
+        "utilizationPct": 26.029666171809783
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 52,
+        "busyMs": 30718000,
+        "utilizationPct": 60.86004608507025
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 48,
+        "busyMs": 29320000,
+        "utilizationPct": 58.09025819435705
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 53,
+        "busyMs": 21877000,
+        "utilizationPct": 43.343812364186526
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 47,
+        "busyMs": 20136000,
+        "utilizationPct": 39.89445562761165
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 51,
+        "busyMs": 46745000,
+        "utilizationPct": 92.6135443142981
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 49,
+        "busyMs": 44108000,
+        "utilizationPct": 87.38898732730902
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 58,
+        "busyMs": 14046000,
+        "utilizationPct": 27.828641425577732
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 42,
+        "busyMs": 9933000,
+        "utilizationPct": 19.679759026076006
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-INDEPENDENT-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-INDEPENDENT-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "f0e939cf7fc212ab87e80669873c96c6e180238c6460065ea6e2617574a335aa",
+    "windowMs": 28371848,
+    "metrics": {
+      "physicalWaitSeconds": 55.35939,
+      "p95PhysicalWaitSeconds": 261.665,
+      "readyToServiceSeconds": 649.205642,
+      "losSeconds": 4743.13821,
+      "throughputPerHour": 12.688634170040668,
+      "utilizationPct": 52.76744750641551,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 10.465413673441363,
+      "maxPrearrivalCount": 17,
+      "meanPhysicalQueueLength": 0.9756042327591773,
+      "maxPhysicalQueueLength": 6,
+      "sameStatePairDisagreementRate": 0.392,
+      "sameStateRoomDisagreementRate": 0.392,
+      "workloadImbalanceSeconds": 207.8832336761737
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 55,
+        "busyMs": 15698000,
+        "utilizationPct": 55.329494222582895
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 45,
+        "busyMs": 13739000,
+        "utilizationPct": 48.4247624617191
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 56,
+        "busyMs": 16909000,
+        "utilizationPct": 59.59780977256046
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 44,
+        "busyMs": 13110000,
+        "utilizationPct": 46.207776102564765
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 54,
+        "busyMs": 16335000,
+        "utilizationPct": 57.57467754655954
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 46,
+        "busyMs": 13672000,
+        "utilizationPct": 48.188612881332226
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 56,
+        "busyMs": 16958000,
+        "utilizationPct": 59.770516182097126
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 44,
+        "busyMs": 13327000,
+        "utilizationPct": 46.972618773369994
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 56,
+        "busyMs": 16700000,
+        "utilizationPct": 58.861164066577544
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 44,
+        "busyMs": 13263000,
+        "utilizationPct": 46.7470430547915
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "f0e939cf7fc212ab87e80669873c96c6e180238c6460065ea6e2617574a335aa",
+    "windowMs": 29028773,
+    "metrics": {
+      "physicalWaitSeconds": 134.494194,
+      "p95PhysicalWaitSeconds": 520.092,
+      "readyToServiceSeconds": 728.340446,
+      "losSeconds": 5138.81223,
+      "throughputPerHour": 12.401488688481598,
+      "utilizationPct": 51.57331314003524,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 10.228579967882212,
+      "maxPrearrivalCount": 18,
+      "meanPhysicalQueueLength": 2.316566979940902,
+      "maxPhysicalQueueLength": 10,
+      "sameStatePairDisagreementRate": 0.378,
+      "sameStateRoomDisagreementRate": 0.378,
+      "workloadImbalanceSeconds": 322.1885765740024
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 57,
+        "busyMs": 17004000,
+        "utilizationPct": 58.576364905261414
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 43,
+        "busyMs": 12433000,
+        "utilizationPct": 42.829919128858805
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 55,
+        "busyMs": 16745000,
+        "utilizationPct": 57.684146691284546
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 45,
+        "busyMs": 13274000,
+        "utilizationPct": 45.72704468080687
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 55,
+        "busyMs": 16549000,
+        "utilizationPct": 57.008954529356096
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 45,
+        "busyMs": 13458000,
+        "utilizationPct": 46.36089854710704
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 54,
+        "busyMs": 16440000,
+        "utilizationPct": 56.63346501073263
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 46,
+        "busyMs": 13845000,
+        "utilizationPct": 47.69405858111881
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 59,
+        "busyMs": 17789000,
+        "utilizationPct": 61.28057841094421
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 41,
+        "busyMs": 12174000,
+        "utilizationPct": 41.93770091488194
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "4257c68c76e43fca292cd0875681084500e8d07d56ea48e6bf091a7dc25c4748",
+    "windowMs": 50422057,
+    "metrics": {
+      "physicalWaitSeconds": 2035.23956,
+      "p95PhysicalWaitSeconds": 11091.317,
+      "readyToServiceSeconds": 2629.085812,
+      "losSeconds": 15608.629060000001,
+      "throughputPerHour": 7.1397325182508915,
+      "utilizationPct": 48.85163649709888,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.888754717008075,
+      "maxPrearrivalCount": 15,
+      "meanPhysicalQueueLength": 20.18203620689255,
+      "maxPhysicalQueueLength": 46,
+      "sameStatePairDisagreementRate": 0.39,
+      "sameStateRoomDisagreementRate": 0.39,
+      "workloadImbalanceSeconds": 3040.2299720836136
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 55,
+        "busyMs": 15698000,
+        "utilizationPct": 31.133200297639586
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 45,
+        "busyMs": 13739000,
+        "utilizationPct": 27.24799585229139
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 50,
+        "busyMs": 30005000,
+        "utilizationPct": 59.50768728058834
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 50,
+        "busyMs": 30033000,
+        "utilizationPct": 59.56321853350806
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 54,
+        "busyMs": 22951000,
+        "utilizationPct": 45.51777806288228
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 46,
+        "busyMs": 19062000,
+        "utilizationPct": 37.804883684138474
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 50,
+        "busyMs": 46339000,
+        "utilizationPct": 91.90224032311892
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 50,
+        "busyMs": 44514000,
+        "utilizationPct": 88.28279258817227
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 60,
+        "busyMs": 14281000,
+        "utilizationPct": 28.322922248094716
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 40,
+        "busyMs": 9698000,
+        "utilizationPct": 19.233646100554765
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "4257c68c76e43fca292cd0875681084500e8d07d56ea48e6bf091a7dc25c4748",
+    "windowMs": 51747242,
+    "metrics": {
+      "physicalWaitSeconds": 2150.1429040000003,
+      "p95PhysicalWaitSeconds": 11251.819,
+      "readyToServiceSeconds": 2743.989156,
+      "losSeconds": 16183.145779999999,
+      "throughputPerHour": 6.9568925045319325,
+      "utilizationPct": 47.600604492119594,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.737950749143307,
+      "maxPrearrivalCount": 15,
+      "meanPhysicalQueueLength": 20.775434795152947,
+      "maxPhysicalQueueLength": 47,
+      "sameStatePairDisagreementRate": 0.378,
+      "sameStateRoomDisagreementRate": 0.378,
+      "workloadImbalanceSeconds": 3073.7281141965345
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 57,
+        "busyMs": 17004000,
+        "utilizationPct": 32.85972226307249
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 43,
+        "busyMs": 12433000,
+        "utilizationPct": 24.026401252457088
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 51,
+        "busyMs": 30179000,
+        "utilizationPct": 58.32001635951922
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 49,
+        "busyMs": 29859000,
+        "utilizationPct": 57.701625914671936
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 52,
+        "busyMs": 21855000,
+        "utilizationPct": 42.23413491292927
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 48,
+        "busyMs": 20158000,
+        "utilizationPct": 38.954733085098525
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 52,
+        "busyMs": 47411000,
+        "utilizationPct": 91.6203418145454
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 48,
+        "busyMs": 43442000,
+        "utilizationPct": 83.95036782829894
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 68,
+        "busyMs": 16316000,
+        "utilizationPct": 31.530182806650835
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 32,
+        "busyMs": 7663000,
+        "utilizationPct": 14.808518683952276
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "0095e0020559f50e00d5de91630e310fdd815c901f420346024ab978a6fea217",
+    "windowMs": 28722476,
+    "metrics": {
+      "physicalWaitSeconds": 58.948354,
+      "p95PhysicalWaitSeconds": 278.409,
+      "readyToServiceSeconds": 1154.65303,
+      "losSeconds": 4761.083030000001,
+      "throughputPerHour": 12.533738386620985,
+      "utilizationPct": 52.12329187776151,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 10.33765772839361,
+      "maxPrearrivalCount": 18,
+      "meanPhysicalQueueLength": 1.0261711768860038,
+      "maxPhysicalQueueLength": 6,
+      "sameStatePairDisagreementRate": 0.494,
+      "sameStateRoomDisagreementRate": 0.494,
+      "workloadImbalanceSeconds": 197.79165838726163
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 54,
+        "busyMs": 15861000,
+        "utilizationPct": 55.2215623750543
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 46,
+        "busyMs": 13576000,
+        "utilizationPct": 47.266120093546256
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 52,
+        "busyMs": 15928000,
+        "utilizationPct": 55.4548291728053
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 48,
+        "busyMs": 14091000,
+        "utilizationPct": 49.05914100163231
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 54,
+        "busyMs": 16408000,
+        "utilizationPct": 57.12599429102143
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 46,
+        "busyMs": 13599000,
+        "utilizationPct": 47.346196755460774
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 57,
+        "busyMs": 17311000,
+        "utilizationPct": 60.26987366966553
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 43,
+        "busyMs": 12974000,
+        "utilizationPct": 45.17020050778352
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 55,
+        "busyMs": 16521000,
+        "utilizationPct": 57.51941441260148
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 45,
+        "busyMs": 13442000,
+        "utilizationPct": 46.79958649804425
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-PARTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-PARTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "0095e0020559f50e00d5de91630e310fdd815c901f420346024ab978a6fea217",
+    "windowMs": 29443120,
+    "metrics": {
+      "physicalWaitSeconds": 252.917098,
+      "p95PhysicalWaitSeconds": 896.523,
+      "readyToServiceSeconds": 1500.391288,
+      "losSeconds": 5730.92675,
+      "throughputPerHour": 12.226965077070636,
+      "utilizationPct": 50.847532462592284,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 10.084635256046234,
+      "maxPrearrivalCount": 19,
+      "meanPhysicalQueueLength": 4.29501183977785,
+      "maxPhysicalQueueLength": 12,
+      "sameStatePairDisagreementRate": 0.486,
+      "sameStateRoomDisagreementRate": 0.486,
+      "workloadImbalanceSeconds": 432.49013154902696
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 56,
+        "busyMs": 16346000,
+        "utilizationPct": 55.51721420827684
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 44,
+        "busyMs": 13091000,
+        "utilizationPct": 44.46199995109214
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 54,
+        "busyMs": 16053000,
+        "utilizationPct": 54.52207510617081
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 46,
+        "busyMs": 13966000,
+        "utilizationPct": 47.433831740657915
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 56,
+        "busyMs": 16839000,
+        "utilizationPct": 57.1916291479979
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 44,
+        "busyMs": 13168000,
+        "utilizationPct": 44.72352114857393
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 56,
+        "busyMs": 17192000,
+        "utilizationPct": 58.39055100138844
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 44,
+        "busyMs": 13093000,
+        "utilizationPct": 44.46879270946829
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 59,
+        "busyMs": 17452000,
+        "utilizationPct": 59.27360959028799
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 41,
+        "busyMs": 12511000,
+        "utilizationPct": 42.492100022008536
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-PARTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-PARTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "37459983598047326ad8b84c7b24547664ec4b7fdf9c10f10cdf4ef62a54a014",
+    "windowMs": 50588257,
+    "metrics": {
+      "physicalWaitSeconds": 1991.146182,
+      "p95PhysicalWaitSeconds": 11555.502,
+      "readyToServiceSeconds": 3043.449626,
+      "losSeconds": 15388.16217,
+      "throughputPerHour": 7.116276016388547,
+      "utilizationPct": 48.691141898800744,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.869408111846985,
+      "maxPrearrivalCount": 16,
+      "meanPhysicalQueueLength": 19.67992475012531,
+      "maxPhysicalQueueLength": 44,
+      "sameStatePairDisagreementRate": 0.4,
+      "sameStateRoomDisagreementRate": 0.4,
+      "workloadImbalanceSeconds": 3068.496057968481
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 54,
+        "busyMs": 15785000,
+        "utilizationPct": 31.202893588525892
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 46,
+        "busyMs": 13652000,
+        "utilizationPct": 26.986500048815675
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 51,
+        "busyMs": 30211000,
+        "utilizationPct": 59.7193929808651
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 49,
+        "busyMs": 29827000,
+        "utilizationPct": 58.960323539116985
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 52,
+        "busyMs": 22044000,
+        "utilizationPct": 43.575330140352534
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 48,
+        "busyMs": 19969000,
+        "utilizationPct": 39.47358771423969
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 52,
+        "busyMs": 47022000,
+        "utilizationPct": 92.95042523406173
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 48,
+        "busyMs": 43831000,
+        "utilizationPct": 86.64263724286843
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 58,
+        "busyMs": 13830000,
+        "utilizationPct": 27.338360362959335
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 42,
+        "busyMs": 10149000,
+        "utilizationPct": 20.061968136202044
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-PARTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-PARTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "37459983598047326ad8b84c7b24547664ec4b7fdf9c10f10cdf4ef62a54a014",
+    "windowMs": 51167405,
+    "metrics": {
+      "physicalWaitSeconds": 2142.768094,
+      "p95PhysicalWaitSeconds": 11469.112,
+      "readyToServiceSeconds": 3332.015676,
+      "losSeconds": 16146.27173,
+      "throughputPerHour": 7.035729093550865,
+      "utilizationPct": 48.14002195342914,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.802974100406304,
+      "maxPrearrivalCount": 16,
+      "meanPhysicalQueueLength": 20.93879974956713,
+      "maxPhysicalQueueLength": 45,
+      "sameStatePairDisagreementRate": 0.382,
+      "sameStateRoomDisagreementRate": 0.382,
+      "workloadImbalanceSeconds": 3154.8955873159443
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 57,
+        "busyMs": 16808000,
+        "utilizationPct": 32.84903739011193
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 43,
+        "busyMs": 12629000,
+        "utilizationPct": 24.681728534014965
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 50,
+        "busyMs": 30348000,
+        "utilizationPct": 59.31119625863379
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 50,
+        "busyMs": 29690000,
+        "utilizationPct": 58.0252213298681
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 51,
+        "busyMs": 21647000,
+        "utilizationPct": 42.306229913359886
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 49,
+        "busyMs": 20366000,
+        "utilizationPct": 39.802682977571365
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 51,
+        "busyMs": 46958000,
+        "utilizationPct": 91.77326854860041
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 49,
+        "busyMs": 43895000,
+        "utilizationPct": 85.78703571150423
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 66,
+        "busyMs": 15597000,
+        "utilizationPct": 30.482296297809125
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 34,
+        "busyMs": 8382000,
+        "utilizationPct": 16.381522572817598
+      }
+    ],
+    "arrivalIntervalSeconds": 240,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/240s-PARTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/240s-PARTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "09bf8ab4e9a2879d069fc2ce9739b1e2fce1f095ae3fbbb379acc75ac3b51d80",
+    "windowMs": 48829400,
+    "metrics": {
+      "physicalWaitSeconds": 15.364592,
+      "p95PhysicalWaitSeconds": 154.539,
+      "readyToServiceSeconds": 2414.811724,
+      "losSeconds": 4543.16422,
+      "throughputPerHour": 7.3726074864733135,
+      "utilizationPct": 30.660012205761284,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 6.0808268379296075,
+      "maxPrearrivalCount": 11,
+      "meanPhysicalQueueLength": 0.15732931389695554,
+      "maxPhysicalQueueLength": 3,
+      "sameStatePairDisagreementRate": 0.588,
+      "sameStateRoomDisagreementRate": 0.588,
+      "workloadImbalanceSeconds": 155.79936460602613
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 58,
+        "busyMs": 17256000,
+        "utilizationPct": 35.339365218495416
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 42,
+        "busyMs": 12181000,
+        "utilizationPct": 24.94603660909206
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 55,
+        "busyMs": 16263000,
+        "utilizationPct": 33.305754320143194
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 45,
+        "busyMs": 13756000,
+        "utilizationPct": 28.171552384424135
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 57,
+        "busyMs": 17049000,
+        "utilizationPct": 34.9154402880232
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 43,
+        "busyMs": 12958000,
+        "utilizationPct": 26.537291058255885
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 56,
+        "busyMs": 16960000,
+        "utilizationPct": 34.733173047385385
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 44,
+        "busyMs": 13325000,
+        "utilizationPct": 27.288887432571364
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 57,
+        "busyMs": 16983000,
+        "utilizationPct": 34.780275817437854
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 43,
+        "busyMs": 12980000,
+        "utilizationPct": 26.582345881784335
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-INDEPENDENT-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-INDEPENDENT-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "09bf8ab4e9a2879d069fc2ce9739b1e2fce1f095ae3fbbb379acc75ac3b51d80",
+    "windowMs": 49294937,
+    "metrics": {
+      "physicalWaitSeconds": 51.862421999999995,
+      "p95PhysicalWaitSeconds": 284.54,
+      "readyToServiceSeconds": 2533.566478,
+      "losSeconds": 4725.65337,
+      "throughputPerHour": 7.302981237200892,
+      "utilizationPct": 30.370461777849517,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 6.023400050191767,
+      "maxPrearrivalCount": 10,
+      "meanPhysicalQueueLength": 0.526042076085826,
+      "maxPhysicalQueueLength": 3,
+      "sameStatePairDisagreementRate": 0.43,
+      "sameStateRoomDisagreementRate": 0.43,
+      "workloadImbalanceSeconds": 245.64143552010756
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 62,
+        "busyMs": 18304000,
+        "utilizationPct": 37.13160237936809
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 38,
+        "busyMs": 11133000,
+        "utilizationPct": 22.584469476043758
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 63,
+        "busyMs": 18770000,
+        "utilizationPct": 38.07693272840576
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 37,
+        "busyMs": 11249000,
+        "utilizationPct": 22.819787760353563
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 64,
+        "busyMs": 19367000,
+        "utilizationPct": 39.28801045024157
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 36,
+        "busyMs": 10640000,
+        "utilizationPct": 21.58436676772708
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 66,
+        "busyMs": 19662000,
+        "utilizationPct": 39.8864491905122
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 34,
+        "busyMs": 10623000,
+        "utilizationPct": 21.549880467440296
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 64,
+        "busyMs": 19257000,
+        "utilizationPct": 39.06486380132711
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 36,
+        "busyMs": 10706000,
+        "utilizationPct": 21.718254757075762
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-INDEPENDENT-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-INDEPENDENT-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "f298c0eb17632f0633c5231e0990806e219aecb4baaae39f91d4cb0c8762ed80",
+    "windowMs": 51030766,
+    "metrics": {
+      "physicalWaitSeconds": 178.28055600000002,
+      "p95PhysicalWaitSeconds": 1094.157,
+      "readyToServiceSeconds": 2706.555704,
+      "losSeconds": 6323.83404,
+      "throughputPerHour": 7.0545678267890395,
+      "utilizationPct": 48.268920752629896,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.818512032525634,
+      "maxPrearrivalCount": 11,
+      "meanPhysicalQueueLength": 1.7467948256939745,
+      "maxPhysicalQueueLength": 6,
+      "sameStatePairDisagreementRate": 0.552,
+      "sameStateRoomDisagreementRate": 0.552,
+      "workloadImbalanceSeconds": 735.5481028627462
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 58,
+        "busyMs": 16950000,
+        "utilizationPct": 33.21525685113173
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 42,
+        "busyMs": 12487000,
+        "utilizationPct": 24.469552348087426
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 56,
+        "busyMs": 32891000,
+        "utilizationPct": 64.45327510858841
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 44,
+        "busyMs": 27147000,
+        "utilizationPct": 53.19732022051168
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 54,
+        "busyMs": 22519000,
+        "utilizationPct": 44.12828135873955
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 46,
+        "busyMs": 19494000,
+        "utilizationPct": 38.20048478206265
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 51,
+        "busyMs": 46442000,
+        "utilizationPct": 91.00784416992683
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 49,
+        "busyMs": 44411000,
+        "utilizationPct": 87.02789215431335
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 61,
+        "busyMs": 14398000,
+        "utilizationPct": 28.214352102807943
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 39,
+        "busyMs": 9581000,
+        "utilizationPct": 18.774948430129385
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-INDEPENDENT-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-INDEPENDENT-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "f298c0eb17632f0633c5231e0990806e219aecb4baaae39f91d4cb0c8762ed80",
+    "windowMs": 52800820,
+    "metrics": {
+      "physicalWaitSeconds": 394.012978,
+      "p95PhysicalWaitSeconds": 1851.164,
+      "readyToServiceSeconds": 3374.197952,
+      "losSeconds": 7402.49615,
+      "throughputPerHour": 6.81807593139652,
+      "utilizationPct": 46.650790650599745,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.623456719043379,
+      "maxPrearrivalCount": 12,
+      "meanPhysicalQueueLength": 3.7311255582773146,
+      "maxPhysicalQueueLength": 10,
+      "sameStatePairDisagreementRate": 0.46,
+      "sameStateRoomDisagreementRate": 0.46,
+      "workloadImbalanceSeconds": 955.0875397530593
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 62,
+        "busyMs": 18345000,
+        "utilizationPct": 34.7437786004081
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 38,
+        "busyMs": 11092000,
+        "utilizationPct": 21.007249508625055
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 55,
+        "busyMs": 33138000,
+        "utilizationPct": 62.76038894850496
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 45,
+        "busyMs": 26900000,
+        "utilizationPct": 50.946178487379555
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 57,
+        "busyMs": 23714000,
+        "utilizationPct": 44.912181288093635
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 43,
+        "busyMs": 18299000,
+        "utilizationPct": 34.6566587412847
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 50,
+        "busyMs": 46068000,
+        "utilizationPct": 87.24864500210413
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 50,
+        "busyMs": 44785000,
+        "utilizationPct": 84.81875849655364
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 68,
+        "busyMs": 16395000,
+        "utilizationPct": 31.05065413756832
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 32,
+        "busyMs": 7584000,
+        "utilizationPct": 14.363413295475336
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-INDEPENDENT-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-INDEPENDENT-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "c4284eb3a49271d5240bcd4ee1e94975fcfc2cd3fb9a9f3ec4264c1d52ac1ce0",
+    "windowMs": 49103052,
+    "metrics": {
+      "physicalWaitSeconds": 15.913458,
+      "p95PhysicalWaitSeconds": 136.132,
+      "readyToServiceSeconds": 609.7597099999999,
+      "losSeconds": 4545.90855,
+      "throughputPerHour": 7.331519841169954,
+      "utilizationPct": 30.48914352614986,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 6.046938304364462,
+      "maxPrearrivalCount": 11,
+      "meanPhysicalQueueLength": 0.16204143481753436,
+      "maxPhysicalQueueLength": 3,
+      "sameStatePairDisagreementRate": 0.33,
+      "sameStateRoomDisagreementRate": 0.33,
+      "workloadImbalanceSeconds": 167.1750288755338
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 58,
+        "busyMs": 17099000,
+        "utilizationPct": 34.82268271226807
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 42,
+        "busyMs": 12338000,
+        "utilizationPct": 25.126747722320804
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 62,
+        "busyMs": 18582000,
+        "utilizationPct": 37.84286158017225
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 38,
+        "busyMs": 11437000,
+        "utilizationPct": 23.291831228739102
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 59,
+        "busyMs": 17842000,
+        "utilizationPct": 36.33582694615398
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 41,
+        "busyMs": 12165000,
+        "utilizationPct": 24.774427463286802
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 58,
+        "busyMs": 17666000,
+        "utilizationPct": 35.97739708725234
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 42,
+        "busyMs": 12619000,
+        "utilizationPct": 25.699013576589902
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 59,
+        "busyMs": 17745000,
+        "utilizationPct": 36.13828321710023
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 41,
+        "busyMs": 12218000,
+        "utilizationPct": 24.88236372761514
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "c4284eb3a49271d5240bcd4ee1e94975fcfc2cd3fb9a9f3ec4264c1d52ac1ce0",
+    "windowMs": 48947535,
+    "metrics": {
+      "physicalWaitSeconds": 35.405442,
+      "p95PhysicalWaitSeconds": 247.013,
+      "readyToServiceSeconds": 629.251694,
+      "losSeconds": 4643.368469999999,
+      "throughputPerHour": 7.354813679585703,
+      "utilizationPct": 30.58601418845709,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 6.0661507469170814,
+      "maxPrearrivalCount": 11,
+      "meanPhysicalQueueLength": 0.3616672627130253,
+      "maxPhysicalQueueLength": 3,
+      "sameStatePairDisagreementRate": 0.304,
+      "sameStateRoomDisagreementRate": 0.304,
+      "workloadImbalanceSeconds": 221.25593348545013
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 62,
+        "busyMs": 18191000,
+        "utilizationPct": 37.164282123706535
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 38,
+        "busyMs": 11246000,
+        "utilizationPct": 22.97562073350578
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 62,
+        "busyMs": 18497000,
+        "utilizationPct": 37.78944128647132
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 38,
+        "busyMs": 11522000,
+        "utilizationPct": 23.53948978227402
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 65,
+        "busyMs": 19217000,
+        "utilizationPct": 39.260404022388464
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 35,
+        "busyMs": 10790000,
+        "utilizationPct": 22.04401100075826
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 61,
+        "busyMs": 18681000,
+        "utilizationPct": 38.16535398565015
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 39,
+        "busyMs": 11604000,
+        "utilizationPct": 23.70701609386458
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 66,
+        "busyMs": 19926000,
+        "utilizationPct": 40.708893716506864
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 34,
+        "busyMs": 10037000,
+        "utilizationPct": 20.505629139444917
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "c5aa9514538db185f3578eb90157d8a6a4ef9d7a5a997c0ddd122beaa7320c6e",
+    "windowMs": 51400249,
+    "metrics": {
+      "physicalWaitSeconds": 183.95798000000002,
+      "p95PhysicalWaitSeconds": 1230.767,
+      "readyToServiceSeconds": 777.804232,
+      "losSeconds": 6352.22116,
+      "throughputPerHour": 7.003857121392544,
+      "utilizationPct": 47.92194683726143,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.776686529281211,
+      "maxPrearrivalCount": 11,
+      "meanPhysicalQueueLength": 1.7894658448055378,
+      "maxPhysicalQueueLength": 7,
+      "sameStatePairDisagreementRate": 0.368,
+      "sameStateRoomDisagreementRate": 0.368,
+      "workloadImbalanceSeconds": 756.0712209390596
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 58,
+        "busyMs": 17099000,
+        "utilizationPct": 33.26637581074753
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 42,
+        "busyMs": 12338000,
+        "utilizationPct": 24.00377476770589
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 57,
+        "busyMs": 34195000,
+        "utilizationPct": 66.5269150738939
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 43,
+        "busyMs": 25843000,
+        "utilizationPct": 50.277966552263194
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 59,
+        "busyMs": 24949000,
+        "utilizationPct": 48.538675367117385
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 41,
+        "busyMs": 17064000,
+        "utilizationPct": 33.19828275540066
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 51,
+        "busyMs": 46818000,
+        "utilizationPct": 91.08516186371004
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 49,
+        "busyMs": 44035000,
+        "utilizationPct": 85.6707912057002
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 59,
+        "busyMs": 14171000,
+        "utilizationPct": 27.569905352014928
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 41,
+        "busyMs": 9808000,
+        "utilizationPct": 19.081619624060576
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "c5aa9514538db185f3578eb90157d8a6a4ef9d7a5a997c0ddd122beaa7320c6e",
+    "windowMs": 52051616,
+    "metrics": {
+      "physicalWaitSeconds": 273.776004,
+      "p95PhysicalWaitSeconds": 1547.378,
+      "readyToServiceSeconds": 867.6222560000001,
+      "losSeconds": 6801.31128,
+      "throughputPerHour": 6.916211784856017,
+      "utilizationPct": 47.32225796793706,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.7043978423263555,
+      "maxPrearrivalCount": 12,
+      "meanPhysicalQueueLength": 2.6298511462160943,
+      "maxPhysicalQueueLength": 7,
+      "sameStatePairDisagreementRate": 0.3,
+      "sameStateRoomDisagreementRate": 0.3,
+      "workloadImbalanceSeconds": 868.3841007455565
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 62,
+        "busyMs": 18191000,
+        "utilizationPct": 34.9480023828655
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 38,
+        "busyMs": 11246000,
+        "utilizationPct": 21.6054771479141
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 57,
+        "busyMs": 34899000,
+        "utilizationPct": 67.04690974435837
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 43,
+        "busyMs": 25139000,
+        "utilizationPct": 48.296291127637616
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 56,
+        "busyMs": 23787000,
+        "utilizationPct": 45.69886936843613
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 44,
+        "busyMs": 18226000,
+        "utilizationPct": 35.01524333077382
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 51,
+        "busyMs": 46213000,
+        "utilizationPct": 88.78302644820863
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 49,
+        "busyMs": 44640000,
+        "utilizationPct": 85.76102613221461
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 69,
+        "busyMs": 16759000,
+        "utilizationPct": 32.196887028445
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 31,
+        "busyMs": 7220000,
+        "utilizationPct": 13.870846968516789
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "0689c94844ad1714b77f7a54d23fb0af37bd693ae32ae210bf132abb1d36cd5e",
+    "windowMs": 48829400,
+    "metrics": {
+      "physicalWaitSeconds": 14.106182,
+      "p95PhysicalWaitSeconds": 111.106,
+      "readyToServiceSeconds": 1123.513926,
+      "losSeconds": 4536.87217,
+      "throughputPerHour": 7.3726074864733135,
+      "utilizationPct": 30.660012205761284,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 6.0808268379296075,
+      "maxPrearrivalCount": 11,
+      "meanPhysicalQueueLength": 0.1444435319704932,
+      "maxPhysicalQueueLength": 2,
+      "sameStatePairDisagreementRate": 0.424,
+      "sameStateRoomDisagreementRate": 0.424,
+      "workloadImbalanceSeconds": 170.546798303192
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 58,
+        "busyMs": 17221000,
+        "utilizationPct": 35.2676870901547
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 42,
+        "busyMs": 12216000,
+        "utilizationPct": 25.01771473743278
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 57,
+        "busyMs": 17085000,
+        "utilizationPct": 34.98916636288793
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 43,
+        "busyMs": 12934000,
+        "utilizationPct": 26.4881403416794
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 58,
+        "busyMs": 17054000,
+        "utilizationPct": 34.9256800206433
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 42,
+        "busyMs": 12953000,
+        "utilizationPct": 26.527051325635785
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 60,
+        "busyMs": 17829000,
+        "utilizationPct": 36.51283857675908
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 40,
+        "busyMs": 12456000,
+        "utilizationPct": 25.509221903197666
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 59,
+        "busyMs": 17681000,
+        "utilizationPct": 36.209742491204075
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 41,
+        "busyMs": 12282000,
+        "utilizationPct": 25.15287920801812
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-PARTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-PARTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "0689c94844ad1714b77f7a54d23fb0af37bd693ae32ae210bf132abb1d36cd5e",
+    "windowMs": 49274250,
+    "metrics": {
+      "physicalWaitSeconds": 50.802538,
+      "p95PhysicalWaitSeconds": 284.54,
+      "readyToServiceSeconds": 1200.366232,
+      "losSeconds": 4720.353950000001,
+      "throughputPerHour": 7.30604727621425,
+      "utilizationPct": 30.383212326925317,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 6.025928877659224,
+      "maxPrearrivalCount": 10,
+      "meanPhysicalQueueLength": 0.5155079783050985,
+      "maxPhysicalQueueLength": 3,
+      "sameStatePairDisagreementRate": 0.384,
+      "sameStateRoomDisagreementRate": 0.384,
+      "workloadImbalanceSeconds": 242.8317615618975
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 62,
+        "busyMs": 18304000,
+        "utilizationPct": 37.14719148439601
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 38,
+        "busyMs": 11133000,
+        "utilizationPct": 22.593951201692565
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 63,
+        "busyMs": 18770000,
+        "utilizationPct": 38.09291871515041
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 37,
+        "busyMs": 11249000,
+        "utilizationPct": 22.829368280592803
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 64,
+        "busyMs": 19367000,
+        "utilizationPct": 39.30450488845594
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 36,
+        "busyMs": 10640000,
+        "utilizationPct": 21.593428616366563
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 66,
+        "busyMs": 19825000,
+        "utilizationPct": 40.23399645859653
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 34,
+        "busyMs": 10460000,
+        "utilizationPct": 21.22812625255585
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 63,
+        "busyMs": 18937000,
+        "utilizationPct": 38.43183813046368
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 37,
+        "busyMs": 11026000,
+        "utilizationPct": 22.376799240982866
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-PARTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-PARTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "a124912befcf32e2059ffe68f492236ccd8befb2fb2392065e9f4000424ec30e",
+    "windowMs": 51386379,
+    "metrics": {
+      "physicalWaitSeconds": 200.943898,
+      "p95PhysicalWaitSeconds": 1293.637,
+      "readyToServiceSeconds": 1238.8543240000001,
+      "losSeconds": 6437.15075,
+      "throughputPerHour": 7.005747573690686,
+      "utilizationPct": 47.934881731985826,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.778245748742093,
+      "maxPrearrivalCount": 11,
+      "meanPhysicalQueueLength": 1.9552253136964564,
+      "maxPhysicalQueueLength": 7,
+      "sameStatePairDisagreementRate": 0.406,
+      "sameStateRoomDisagreementRate": 0.406,
+      "workloadImbalanceSeconds": 764.2988433352047
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 57,
+        "busyMs": 16633000,
+        "utilizationPct": 32.36849983144366
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 43,
+        "busyMs": 12804000,
+        "utilizationPct": 24.91710887042654
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 57,
+        "busyMs": 34583000,
+        "utilizationPct": 67.2999356502625
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 43,
+        "busyMs": 25455000,
+        "utilizationPct": 49.536473468971224
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 59,
+        "busyMs": 24438000,
+        "utilizationPct": 47.5573497794036
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 41,
+        "busyMs": 17575000,
+        "utilizationPct": 34.20167044655939
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 51,
+        "busyMs": 46612000,
+        "utilizationPct": 90.70886275135285
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 49,
+        "busyMs": 44241000,
+        "utilizationPct": 86.09479955768045
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 61,
+        "busyMs": 14781000,
+        "utilizationPct": 28.76443191297834
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 39,
+        "busyMs": 9198000,
+        "utilizationPct": 17.899685050779702
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-PARTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-PARTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "a124912befcf32e2059ffe68f492236ccd8befb2fb2392065e9f4000424ec30e",
+    "windowMs": 52923046,
+    "metrics": {
+      "physicalWaitSeconds": 404.330544,
+      "p95PhysicalWaitSeconds": 1980.919,
+      "readyToServiceSeconds": 1642.600956,
+      "losSeconds": 7454.08398,
+      "throughputPerHour": 6.802329556012328,
+      "utilizationPct": 46.54305045102657,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 5.610469321814923,
+      "maxPrearrivalCount": 11,
+      "meanPhysicalQueueLength": 3.819985569235754,
+      "maxPhysicalQueueLength": 9,
+      "sameStatePairDisagreementRate": 0.366,
+      "sameStateRoomDisagreementRate": 0.366,
+      "workloadImbalanceSeconds": 985.2890895497591
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 62,
+        "busyMs": 18228000,
+        "utilizationPct": 34.44246198527575
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 38,
+        "busyMs": 11209000,
+        "utilizationPct": 21.179808887039496
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 53,
+        "busyMs": 31798000,
+        "utilizationPct": 60.08346533946667
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 47,
+        "busyMs": 28240000,
+        "utilizationPct": 53.36049629494115
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 60,
+        "busyMs": 25292000,
+        "utilizationPct": 47.79014420296217
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 40,
+        "busyMs": 16721000,
+        "utilizationPct": 31.594931251689477
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 49,
+        "busyMs": 45609000,
+        "utilizationPct": 86.17984686671285
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 51,
+        "busyMs": 45244000,
+        "utilizationPct": 85.49016623117271
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 66,
+        "busyMs": 15775000,
+        "utilizationPct": 29.807430207248466
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 34,
+        "busyMs": 8204000,
+        "utilizationPct": 15.501753243756983
+      }
+    ],
+    "arrivalIntervalSeconds": 450,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/450s-PARTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/450s-PARTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "45a3367748f1c785c911119025d38808935821ba7c812cf3c01d8d2fcd41dac1",
+    "windowMs": 63529400,
+    "metrics": {
+      "physicalWaitSeconds": 2.421944,
+      "p95PhysicalWaitSeconds": 0,
+      "readyToServiceSeconds": 2380.589782,
+      "losSeconds": 4478.4509800000005,
+      "throughputPerHour": 5.666667716049577,
+      "utilizationPct": 23.56562473437495,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.673790811813113,
+      "maxPrearrivalCount": 8,
+      "meanPhysicalQueueLength": 0.01906159982622219,
+      "maxPhysicalQueueLength": 2,
+      "sameStatePairDisagreementRate": 0.49,
+      "sameStateRoomDisagreementRate": 0.49,
+      "workloadImbalanceSeconds": 145.30751772922662
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 53,
+        "busyMs": 15596000,
+        "utilizationPct": 24.549263805419223
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 47,
+        "busyMs": 13841000,
+        "utilizationPct": 21.786763293845056
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 53,
+        "busyMs": 16047000,
+        "utilizationPct": 25.259171344290987
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 47,
+        "busyMs": 13972000,
+        "utilizationPct": 21.992967035734637
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 51,
+        "busyMs": 15615000,
+        "utilizationPct": 24.57917121836504
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 49,
+        "busyMs": 14392000,
+        "utilizationPct": 22.654078269273754
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 57,
+        "busyMs": 17242000,
+        "utilizationPct": 27.140190211146336
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 43,
+        "busyMs": 13043000,
+        "utilizationPct": 20.53065195012073
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 59,
+        "busyMs": 17729000,
+        "utilizationPct": 27.906764427178597
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 41,
+        "busyMs": 12234000,
+        "utilizationPct": 19.257225788375145
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-INDEPENDENT-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-INDEPENDENT-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "45a3367748f1c785c911119025d38808935821ba7c812cf3c01d8d2fcd41dac1",
+    "windowMs": 63796192,
+    "metrics": {
+      "physicalWaitSeconds": 28.964268,
+      "p95PhysicalWaitSeconds": 216.312,
+      "readyToServiceSeconds": 2449.272292,
+      "losSeconds": 4611.1626,
+      "throughputPerHour": 5.642970038086286,
+      "utilizationPct": 23.467074649220443,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.6542452878692195,
+      "maxPrearrivalCount": 8,
+      "meanPhysicalQueueLength": 0.2270062451376408,
+      "maxPhysicalQueueLength": 3,
+      "sameStatePairDisagreementRate": 0.324,
+      "sameStateRoomDisagreementRate": 0.324,
+      "workloadImbalanceSeconds": 208.5535280375085
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 67,
+        "busyMs": 19723000,
+        "utilizationPct": 30.915638350326613
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 33,
+        "busyMs": 9714000,
+        "utilizationPct": 15.226614152769494
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 69,
+        "busyMs": 20493000,
+        "utilizationPct": 32.12260694180618
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 31,
+        "busyMs": 9526000,
+        "utilizationPct": 14.93192571744721
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 71,
+        "busyMs": 21421000,
+        "utilizationPct": 33.57723921829064
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 29,
+        "busyMs": 8586000,
+        "utilizationPct": 13.458483540835791
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 66,
+        "busyMs": 19951000,
+        "utilizationPct": 31.273026452738744
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 34,
+        "busyMs": 10334000,
+        "utilizationPct": 16.198458992662133
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 72,
+        "busyMs": 21814000,
+        "utilizationPct": 34.1932634474484
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 28,
+        "busyMs": 8149000,
+        "utilizationPct": 12.773489677879207
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-INDEPENDENT-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-INDEPENDENT-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "41bf787662b2d7bf0e89356ca1c5f74847d33e400c73ef1d8db12ec9ee05908f",
+    "windowMs": 64498795,
+    "metrics": {
+      "physicalWaitSeconds": 43.867985999999995,
+      "p95PhysicalWaitSeconds": 355.237,
+      "readyToServiceSeconds": 2586.78579,
+      "losSeconds": 5651.77119,
+      "throughputPerHour": 5.5814996233650565,
+      "utilizationPct": 38.18986075631335,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.603545322048265,
+      "maxPrearrivalCount": 9,
+      "meanPhysicalQueueLength": 0.3400682601899772,
+      "maxPhysicalQueueLength": 4,
+      "sameStatePairDisagreementRate": 0.492,
+      "sameStateRoomDisagreementRate": 0.492,
+      "workloadImbalanceSeconds": 457.92107930842025
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 53,
+        "busyMs": 15661000,
+        "utilizationPct": 24.281073778200042
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 47,
+        "busyMs": 13776000,
+        "utilizationPct": 21.358538558743618
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 56,
+        "busyMs": 32869000,
+        "utilizationPct": 50.96064197788501
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 44,
+        "busyMs": 27169000,
+        "utilizationPct": 42.123267574223675
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 57,
+        "busyMs": 23972000,
+        "utilizationPct": 37.1665858253631
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 43,
+        "busyMs": 18041000,
+        "utilizationPct": 27.971065195869166
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 54,
+        "busyMs": 49305000,
+        "utilizationPct": 76.4432885916706
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 46,
+        "busyMs": 41548000,
+        "utilizationPct": 64.41670731988094
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 62,
+        "busyMs": 14910000,
+        "utilizationPct": 23.11671094010361
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 38,
+        "busyMs": 9069000,
+        "utilizationPct": 14.060727801193806
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-INDEPENDENT-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-INDEPENDENT-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "INDEPENDENT",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "41bf787662b2d7bf0e89356ca1c5f74847d33e400c73ef1d8db12ec9ee05908f",
+    "windowMs": 65952974,
+    "metrics": {
+      "physicalWaitSeconds": 169.124106,
+      "p95PhysicalWaitSeconds": 966.417,
+      "readyToServiceSeconds": 3037.5346839999997,
+      "losSeconds": 6278.05179,
+      "throughputPerHour": 5.4584346719527765,
+      "utilizationPct": 37.347823010983554,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.50204301628612,
+      "maxPrearrivalCount": 10,
+      "meanPhysicalQueueLength": 1.2821567834075231,
+      "maxPhysicalQueueLength": 6,
+      "sameStatePairDisagreementRate": 0.396,
+      "sameStateRoomDisagreementRate": 0.396,
+      "workloadImbalanceSeconds": 633.701127551536
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 67,
+        "busyMs": 19723000,
+        "utilizationPct": 29.904640843034613
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 33,
+        "busyMs": 9714000,
+        "utilizationPct": 14.728676223152576
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 56,
+        "busyMs": 33732000,
+        "utilizationPct": 51.14553287619752
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 44,
+        "busyMs": 26306000,
+        "utilizationPct": 39.88599513344159
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 69,
+        "busyMs": 28919000,
+        "utilizationPct": 43.84790896616732
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 31,
+        "busyMs": 13094000,
+        "utilizationPct": 19.853539887374904
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 51,
+        "busyMs": 46962000,
+        "utilizationPct": 71.20528029562398
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 49,
+        "busyMs": 43891000,
+        "utilizationPct": 66.54893227407759
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 77,
+        "busyMs": 18384000,
+        "utilizationPct": 27.874406391438843
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 23,
+        "busyMs": 5595000,
+        "utilizationPct": 8.483317219326606
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-INDEPENDENT-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-INDEPENDENT-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "30396d58b6e44b5f71428e873ee3bce84ebb4ff19674f9c1a87948642b5adf5d",
+    "windowMs": 63796192,
+    "metrics": {
+      "physicalWaitSeconds": 4.64366,
+      "p95PhysicalWaitSeconds": 0,
+      "readyToServiceSeconds": 598.489912,
+      "losSeconds": 4489.55956,
+      "throughputPerHour": 5.642970038086286,
+      "utilizationPct": 23.467074649220443,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.6542452878692195,
+      "maxPrearrivalCount": 9,
+      "meanPhysicalQueueLength": 0.03639449200980523,
+      "maxPhysicalQueueLength": 2,
+      "sameStatePairDisagreementRate": 0.328,
+      "sameStateRoomDisagreementRate": 0.328,
+      "workloadImbalanceSeconds": 153.02601820590021
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 54,
+        "busyMs": 15719000,
+        "utilizationPct": 24.639401674632868
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 46,
+        "busyMs": 13718000,
+        "utilizationPct": 21.50285082846324
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 60,
+        "busyMs": 17937000,
+        "utilizationPct": 28.116098214764918
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 40,
+        "busyMs": 12082000,
+        "utilizationPct": 18.938434444488472
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 59,
+        "busyMs": 17899000,
+        "utilizationPct": 28.056533531029565
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 41,
+        "busyMs": 12108000,
+        "utilizationPct": 18.979189228096875
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 61,
+        "busyMs": 18713000,
+        "utilizationPct": 29.332471756307964
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 39,
+        "busyMs": 11572000,
+        "utilizationPct": 18.139013689092916
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 61,
+        "busyMs": 17985000,
+        "utilizationPct": 28.19133781527274
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 39,
+        "busyMs": 11978000,
+        "utilizationPct": 18.775415310054868
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "30396d58b6e44b5f71428e873ee3bce84ebb4ff19674f9c1a87948642b5adf5d",
+    "windowMs": 63796192,
+    "metrics": {
+      "physicalWaitSeconds": 23.170887999999998,
+      "p95PhysicalWaitSeconds": 193.856,
+      "readyToServiceSeconds": 617.01714,
+      "losSeconds": 4582.1957,
+      "throughputPerHour": 5.642970038086286,
+      "utilizationPct": 23.467074649220443,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.6542452878692195,
+      "maxPrearrivalCount": 8,
+      "meanPhysicalQueueLength": 0.18160087047201814,
+      "maxPhysicalQueueLength": 2,
+      "sameStatePairDisagreementRate": 0.298,
+      "sameStateRoomDisagreementRate": 0.298,
+      "workloadImbalanceSeconds": 203.98742324875082
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 67,
+        "busyMs": 19723000,
+        "utilizationPct": 30.915638350326613
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 33,
+        "busyMs": 9714000,
+        "utilizationPct": 15.226614152769494
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 70,
+        "busyMs": 20868000,
+        "utilizationPct": 32.710416320773504
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 30,
+        "busyMs": 9151000,
+        "utilizationPct": 14.344116338479889
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 70,
+        "busyMs": 21050000,
+        "utilizationPct": 32.995699806032306
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 30,
+        "busyMs": 8957000,
+        "utilizationPct": 14.040022953094129
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 67,
+        "busyMs": 20168000,
+        "utilizationPct": 31.613172146701167
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 33,
+        "busyMs": 10117000,
+        "utilizationPct": 15.858313298699708
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 74,
+        "busyMs": 22416000,
+        "utilizationPct": 35.136893437150604
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 26,
+        "busyMs": 7547000,
+        "utilizationPct": 11.829859688176999
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-SEQUENTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "4ecff4919cd1e8e5dfe30915e38ee762408df8333f72f359bb71f3328e586372",
+    "windowMs": 64992272,
+    "metrics": {
+      "physicalWaitSeconds": 44.622248,
+      "p95PhysicalWaitSeconds": 404.931,
+      "readyToServiceSeconds": 638.4685,
+      "losSeconds": 5655.5425,
+      "throughputPerHour": 5.539120097232483,
+      "utilizationPct": 37.899890620841816,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.568591262665813,
+      "maxPrearrivalCount": 9,
+      "meanPhysicalQueueLength": 0.34328887594512775,
+      "maxPhysicalQueueLength": 3,
+      "sameStatePairDisagreementRate": 0.28,
+      "sameStateRoomDisagreementRate": 0.28,
+      "workloadImbalanceSeconds": 463.6451766856432
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 54,
+        "busyMs": 15719000,
+        "utilizationPct": 24.185952446777055
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 46,
+        "busyMs": 13718000,
+        "utilizationPct": 21.107124859398667
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 60,
+        "busyMs": 36366000,
+        "utilizationPct": 55.9543448488768
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 40,
+        "busyMs": 23672000,
+        "utilizationPct": 36.42279192824648
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 56,
+        "busyMs": 23423000,
+        "utilizationPct": 36.039669454854575
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 44,
+        "busyMs": 18590000,
+        "utilizationPct": 28.60340072431996
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 57,
+        "busyMs": 52206000,
+        "utilizationPct": 80.32647327669973
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 43,
+        "busyMs": 38647000,
+        "utilizationPct": 59.46399288826216
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 57,
+        "busyMs": 13774000,
+        "utilizationPct": 21.193288949800063
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 43,
+        "busyMs": 10205000,
+        "utilizationPct": 15.701866831182636
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "SEQUENTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "4ecff4919cd1e8e5dfe30915e38ee762408df8333f72f359bb71f3328e586372",
+    "windowMs": 65395525,
+    "metrics": {
+      "physicalWaitSeconds": 84.53715,
+      "p95PhysicalWaitSeconds": 574.51,
+      "readyToServiceSeconds": 678.383402,
+      "losSeconds": 5855.11701,
+      "throughputPerHour": 5.5049638335344815,
+      "utilizationPct": 37.666185874339256,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.54041963880556,
+      "maxPrearrivalCount": 9,
+      "meanPhysicalQueueLength": 0.6463527129723325,
+      "maxPhysicalQueueLength": 4,
+      "sameStatePairDisagreementRate": 0.23,
+      "sameStateRoomDisagreementRate": 0.23,
+      "workloadImbalanceSeconds": 530.7035666018705
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 67,
+        "busyMs": 19723000,
+        "utilizationPct": 30.159556024666827
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 33,
+        "busyMs": 9714000,
+        "utilizationPct": 14.854227410820542
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 57,
+        "busyMs": 34166000,
+        "utilizationPct": 52.24516509348308
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 43,
+        "busyMs": 25872000,
+        "utilizationPct": 39.5623400836678
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 61,
+        "busyMs": 25471000,
+        "utilizationPct": 38.94914827887688
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 39,
+        "busyMs": 16542000,
+        "utilizationPct": 25.295308815090937
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 56,
+        "busyMs": 50935000,
+        "utilizationPct": 77.88759246141078
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 44,
+        "busyMs": 39918000,
+        "utilizationPct": 61.040873974174836
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 70,
+        "busyMs": 16882000,
+        "utilizationPct": 25.815222066035865
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 30,
+        "busyMs": 7097000,
+        "utilizationPct": 10.852424535165058
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-SEQUENTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "f404c73e6f6ca1a93f1eaa649f44220eb0adf8b61a7f2d87cc3503cd2ddfd59f",
+    "windowMs": 63796192,
+    "metrics": {
+      "physicalWaitSeconds": 3.5518919999999996,
+      "p95PhysicalWaitSeconds": 0,
+      "readyToServiceSeconds": 1070.890642,
+      "losSeconds": 4484.1007199999995,
+      "throughputPerHour": 5.642970038086286,
+      "utilizationPct": 23.467074649220443,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.6542452878692195,
+      "maxPrearrivalCount": 8,
+      "meanPhysicalQueueLength": 0.02783780574238663,
+      "maxPhysicalQueueLength": 2,
+      "sameStatePairDisagreementRate": 0.424,
+      "sameStateRoomDisagreementRate": 0.424,
+      "workloadImbalanceSeconds": 149.65785273227837
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 53,
+        "busyMs": 15568000,
+        "utilizationPct": 24.402710431368693
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 47,
+        "busyMs": 13869000,
+        "utilizationPct": 21.739542071727417
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 55,
+        "busyMs": 16621000,
+        "utilizationPct": 26.05327916750893
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 45,
+        "busyMs": 13398000,
+        "utilizationPct": 21.00125349174446
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 55,
+        "busyMs": 16651000,
+        "utilizationPct": 26.100303917826317
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 45,
+        "busyMs": 13356000,
+        "utilizationPct": 20.93541884130012
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 61,
+        "busyMs": 18646000,
+        "utilizationPct": 29.227449813932466
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 39,
+        "busyMs": 11639000,
+        "utilizationPct": 18.24403563146841
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 62,
+        "busyMs": 18371000,
+        "utilizationPct": 28.796389602689764
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 38,
+        "busyMs": 11592000,
+        "utilizationPct": 18.17036352263784
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-PARTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-PARTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HOMOGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "f404c73e6f6ca1a93f1eaa649f44220eb0adf8b61a7f2d87cc3503cd2ddfd59f",
+    "windowMs": 63796192,
+    "metrics": {
+      "physicalWaitSeconds": 28.014770000000002,
+      "p95PhysicalWaitSeconds": 212.542,
+      "readyToServiceSeconds": 1164.598592,
+      "losSeconds": 4606.41511,
+      "throughputPerHour": 5.642970038086286,
+      "utilizationPct": 23.467074649220443,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.6542452878692195,
+      "maxPrearrivalCount": 8,
+      "meanPhysicalQueueLength": 0.2195645940748313,
+      "maxPhysicalQueueLength": 3,
+      "sameStatePairDisagreementRate": 0.316,
+      "sameStateRoomDisagreementRate": 0.316,
+      "workloadImbalanceSeconds": 207.97085967574975
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 67,
+        "busyMs": 19723000,
+        "utilizationPct": 30.915638350326613
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 33,
+        "busyMs": 9714000,
+        "utilizationPct": 15.226614152769494
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 69,
+        "busyMs": 20493000,
+        "utilizationPct": 32.12260694180618
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 31,
+        "busyMs": 9526000,
+        "utilizationPct": 14.93192571744721
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 71,
+        "busyMs": 21421000,
+        "utilizationPct": 33.57723921829064
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 29,
+        "busyMs": 8586000,
+        "utilizationPct": 13.458483540835791
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 66,
+        "busyMs": 19947000,
+        "utilizationPct": 31.266756486029763
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 34,
+        "busyMs": 10338000,
+        "utilizationPct": 16.204728959371117
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 72,
+        "busyMs": 21744000,
+        "utilizationPct": 34.083539030041166
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 28,
+        "busyMs": 8219000,
+        "utilizationPct": 12.88321409528644
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-PARTIAL-HOMOGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-PARTIAL-HOMOGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITH_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "d0b88345c7a218a34e8d3722a4239e67a7cea7a519ef1a6a931301e340520bc3",
+    "windowMs": 64904362,
+    "metrics": {
+      "physicalWaitSeconds": 42.732707999999995,
+      "p95PhysicalWaitSeconds": 316.412,
+      "readyToServiceSeconds": 1101.3182960000001,
+      "losSeconds": 5646.0948,
+      "throughputPerHour": 5.546622582932099,
+      "utilizationPct": 37.951224295217635,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.574779211295537,
+      "maxPrearrivalCount": 9,
+      "meanPhysicalQueueLength": 0.3291975044758933,
+      "maxPhysicalQueueLength": 3,
+      "sameStatePairDisagreementRate": 0.372,
+      "sameStateRoomDisagreementRate": 0.372,
+      "workloadImbalanceSeconds": 470.4446765376832
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 54,
+        "busyMs": 15719000,
+        "utilizationPct": 24.21871121697491
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 46,
+        "busyMs": 13718000,
+        "utilizationPct": 21.135713497961817
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 58,
+        "busyMs": 34612000,
+        "utilizationPct": 53.32769467790162
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 42,
+        "busyMs": 25426000,
+        "utilizationPct": 39.17456272045321
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 57,
+        "busyMs": 23839000,
+        "utilizationPct": 36.72942659847731
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 43,
+        "busyMs": 18174000,
+        "utilizationPct": 28.001199672835547
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 57,
+        "busyMs": 51889000,
+        "utilizationPct": 79.94686089048993
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 43,
+        "busyMs": 38964000,
+        "utilizationPct": 60.032945089268416
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 60,
+        "busyMs": 14499000,
+        "utilizationPct": 22.339022452759032
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 40,
+        "busyMs": 9480000,
+        "utilizationPct": 14.606106135054528
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-PARTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-PARTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITH_PREARRIVAL.json.gz"
+  },
+  {
+    "version": "prearrival-research-v1",
+    "seed": 1730099001,
+    "workflow": "PARTIAL",
+    "processingProfile": "HETEROGENEOUS",
+    "delay": "S3",
+    "policy": "SYSTEM_WITHOUT_PREARRIVAL",
+    "patientCount": 100,
+    "fingerprint": "d0b88345c7a218a34e8d3722a4239e67a7cea7a519ef1a6a931301e340520bc3",
+    "windowMs": 65295177,
+    "metrics": {
+      "physicalWaitSeconds": 140.205704,
+      "p95PhysicalWaitSeconds": 832.751,
+      "readyToServiceSeconds": 1359.476064,
+      "losSeconds": 6133.45978,
+      "throughputPerHour": 5.513424061933395,
+      "utilizationPct": 37.72407263709538,
+      "assignmentDelaySeconds": 593.8462519999999,
+      "completedVisits": 100,
+      "incompleteVisits": 0,
+      "routingDecisions": 500,
+      "prearrivalAssignments": 500,
+      "positiveDelayAssignments": 500,
+      "meanPrearrivalCount": 4.547397520646893,
+      "maxPrearrivalCount": 9,
+      "meanPhysicalQueueLength": 1.0736298639637656,
+      "maxPhysicalQueueLength": 6,
+      "sameStatePairDisagreementRate": 0.314,
+      "sameStateRoomDisagreementRate": 0.314,
+      "workloadImbalanceSeconds": 595.6265709808589
+    },
+    "rooms": [
+      {
+        "id": "ROOM_A_1",
+        "assignments": 67,
+        "busyMs": 19723000,
+        "utilizationPct": 30.20590632597565
+      },
+      {
+        "id": "ROOM_A_2",
+        "assignments": 33,
+        "busyMs": 9714000,
+        "utilizationPct": 14.877055927116945
+      },
+      {
+        "id": "ROOM_B_1",
+        "assignments": 55,
+        "busyMs": 33114000,
+        "utilizationPct": 50.714312329684006
+      },
+      {
+        "id": "ROOM_B_2",
+        "assignments": 45,
+        "busyMs": 26924000,
+        "utilizationPct": 41.234285956526314
+      },
+      {
+        "id": "ROOM_C_1",
+        "assignments": 66,
+        "busyMs": 27632000,
+        "utilizationPct": 42.318592688706545
+      },
+      {
+        "id": "ROOM_C_2",
+        "assignments": 34,
+        "busyMs": 14381000,
+        "utilizationPct": 22.024597620740042
+      },
+      {
+        "id": "ROOM_D_1",
+        "assignments": 55,
+        "busyMs": 49109000,
+        "utilizationPct": 75.21076173819085
+      },
+      {
+        "id": "ROOM_D_2",
+        "assignments": 45,
+        "busyMs": 41744000,
+        "utilizationPct": 63.931215011485456
+      },
+      {
+        "id": "ROOM_E_1",
+        "assignments": 76,
+        "busyMs": 18200000,
+        "utilizationPct": 27.873421646441056
+      },
+      {
+        "id": "ROOM_E_2",
+        "assignments": 24,
+        "busyMs": 5779000,
+        "utilizationPct": 8.85057712608697
+      }
+    ],
+    "arrivalIntervalSeconds": 600,
+    "stage": "fixtures",
+    "configurationHash": "7812056d9782507daa02a7ceba0c10bdd5ad3748e12d182bae37e58336072403",
+    "researchVersion": "pa5-v1",
+    "researchSourceManifest": "validation/execution-lock.json",
+    "sourceInput": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/inputs/600s-PARTIAL-HETEROGENEOUS-S3-1730099001.json.gz",
+    "sourceTrace": "docs/benchmark-results/prearrival-research-pa5/fixtures/raw/traces/600s-PARTIAL-HETEROGENEOUS-S3-1730099001-SYSTEM_WITHOUT_PREARRIVAL.json.gz"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "priority": [
+    "ROUND_ROBIN",
+    "SHORTEST_QUEUE"
+  ],
+  "nominee": null,
+  "candidates": {
+    "SHORTEST_QUEUE": {
+      "eligibleForNomination": true,
+      "developmentScreenPass": false,
+      "reasons": [
+        "meanPhysicalWaitSeconds pooled change exceeds -2%",
+        "p95PhysicalWaitSeconds pooled change exceeds 2%",
+        "meanLosSeconds pooled change exceeds 2%",
+        "111/365 point safety limits fail"
+      ],
+      "pointSafetyFailures": 111,
+      "simultaneousBoundFailures": 137,
+      "pooledChangesPct": {
+        "meanPhysicalWaitSeconds": 4.008860539655919,
+        "p95PhysicalWaitSeconds": 9.907071808975,
+        "meanLosSeconds": 2.6884190533502417,
+        "p95LosSeconds": 3.7371989348407326,
+        "meanReadyToServiceSeconds": 7.347186545424696
+      }
+    },
+    "ROUND_ROBIN": {
+      "eligibleForNomination": true,
+      "developmentScreenPass": false,
+      "reasons": [
+        "meanPhysicalWaitSeconds pooled change exceeds -2%",
+        "p95PhysicalWaitSeconds pooled change exceeds 2%",
+        "meanLosSeconds pooled change exceeds 2%",
+        "151/365 point safety limits fail"
+      ],
+      "pointSafetyFailures": 151,
+      "simultaneousBoundFailures": 174,
+      "pooledChangesPct": {
+        "meanPhysicalWaitSeconds": 3.192349046602149,
+        "p95PhysicalWaitSeconds": 23.833440234507652,
+        "meanLosSeconds": 2.1408507272658355,
+        "p95LosSeconds": 3.15953437826625,
+        "meanReadyToServiceSeconds": 20.715379766570486
+      }
+    },
+    "LEAST_UTILISED": {
+      "eligibleForNomination": false,
+      "developmentScreenPass": false,
+      "reasons": [
+        "meanPhysicalWaitSeconds pooled change exceeds -2%",
+        "p95PhysicalWaitSeconds pooled change exceeds 2%",
+        "meanLosSeconds pooled change exceeds 2%",
+        "257/365 point safety limits fail"
+      ],
+      "pointSafetyFailures": 257,
+      "simultaneousBoundFailures": 274,
+      "pooledChangesPct": {
+        "meanPhysicalWaitSeconds": 20.3790170140806,
+        "p95PhysicalWaitSeconds": 66.14346073971818,
+        "meanLosSeconds": 13.666561130586377,
+        "p95LosSeconds": 29.488755707923808,
+        "meanReadyToServiceSeconds": 30.963009241212752
+      }
+    },
+    "RANDOM": {
+      "eligibleForNomination": false,
+      "developmentScreenPass": false,
+      "reasons": [
+        "meanPhysicalWaitSeconds pooled change exceeds -2%",
+        "p95PhysicalWaitSeconds pooled change exceeds 2%",
+        "meanLosSeconds pooled change exceeds 2%",
+        "275/365 point safety limits fail"
+      ],
+      "pointSafetyFailures": 275,
+      "simultaneousBoundFailures": 316,
+      "pooledChangesPct": {
+        "meanPhysicalWaitSeconds": 13.951195883166207,
+        "p95PhysicalWaitSeconds": 40.412968872407056,
+        "meanLosSeconds": 9.355940536795204,
+        "p95LosSeconds": 16.65894880774558,
+        "meanReadyToServiceSeconds": 30.896361527397303
+      }
+    }
+  },
+  "verdict": "NO-GO",
+  "holdoutExecuted": false,
+  "qualification": "Development uses point screening as registered. Simultaneous bounds reported diagnostically; mandatory confirmation gate remains unchanged."
+}

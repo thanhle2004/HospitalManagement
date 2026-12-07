@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "runs": 3240,
+  "events": 15228000,
+  "visits": 324000,
+  "serviceSteps": 1620000,
+  "rngParityCheckedAcrossIntervals": true,
+  "source": "Raw events and independent FIFO/membership/selector reconstruction; does not call analysis metric implementation"
+}

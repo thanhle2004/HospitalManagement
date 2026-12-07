@@ -1,0 +1,1201 @@
+{
+  "case-a": {
+    "cell": [
+      "SEQUENTIAL",
+      "HOMOGENEOUS",
+      "S3"
+    ],
+    "policySummaries": {
+      "SYSTEM_WITH_PREARRIVAL": {
+        "decisions": 500,
+        "sameStateStepDisagreementRate": 0.0,
+        "sameStateRoomOnlyDisagreementRate": 0.44053333333333333,
+        "sameStateRoomDisagreementRate": 0.44053333333333333,
+        "selectedPrearrivalMean": 5.085333333333334,
+        "selectedCheckedInMean": 1.3225333333333333,
+        "selectedInProgressMean": 0.8308666666666666,
+        "selectedPhysicallyEmptyCommittedRate": 0.14786666666666667,
+        "selectedMorePreThanSiblingRate": 0.1564,
+        "avoidedIdleCommittedAlternativeRate": 0.038066666666666665,
+        "idleWithPrearrivalRoomSeconds": 13091.2167,
+        "idleWithPrearrivalCapacityPct": 6.376838748764808,
+        "idleRoomSeconds": 54991.83633333333,
+        "prearrivalGapTimeMean": 0.5331262534627732,
+        "maxPrearrivalSingleRoom": 33.733333333333334,
+        "maxPhysicalQueueSingleRoom": 45.43333333333333,
+        "assignmentGap": 2.493333333333333,
+        "makespanSeconds": 20527.7603,
+        "completionP50Seconds": 12730.3626,
+        "completionP95Seconds": 19697.828633333334,
+        "completionP99Seconds": 20331.030466666667,
+        "tailAfter95Seconds": 829.9316666666671,
+        "losP50Seconds": 12222.543666666666,
+        "losP95Seconds": 18853.258166666667,
+        "losMaxSeconds": 19620.422033333332,
+        "waitMaxSeconds": 13538.1971,
+        "totalServiceSeconds": 150285.76666666666,
+        "totalTravelSeconds": 299632.67956666666,
+        "readyMeanAfterArrivalSeconds": 7498.725671933334,
+        "startMeanAfterArrivalSeconds": 9640.339997733334,
+        "readyToAssignmentSeconds": 0.0,
+        "roomSummaries": [
+          {
+            "room": "ROOM_A_1",
+            "assignments": 50.333333333333336,
+            "busySeconds": 15117.933333333332,
+            "idleSeconds": 5409.8269666666665,
+            "meanPhysicalWaitSeconds": 6734.315041098039,
+            "lastCompletionSeconds": 15530.465400000001
+          },
+          {
+            "room": "ROOM_A_2",
+            "assignments": 49.666666666666664,
+            "busySeconds": 14924.866666666667,
+            "idleSeconds": 5602.893633333333,
+            "meanPhysicalWaitSeconds": 6637.079250204081,
+            "lastCompletionSeconds": 15349.724966666667
+          },
+          {
+            "room": "ROOM_B_1",
+            "assignments": 50.96666666666667,
+            "busySeconds": 15320.033333333333,
+            "idleSeconds": 5207.726966666667,
+            "meanPhysicalWaitSeconds": 377.2325505869167,
+            "lastCompletionSeconds": 16837.681833333332
+          },
+          {
+            "room": "ROOM_B_2",
+            "assignments": 49.03333333333333,
+            "busySeconds": 14793.266666666666,
+            "idleSeconds": 5734.4936333333335,
+            "meanPhysicalWaitSeconds": 274.103059130675,
+            "lastCompletionSeconds": 16735.163
+          },
+          {
+            "room": "ROOM_C_1",
+            "assignments": 51.233333333333334,
+            "busySeconds": 15416.1,
+            "idleSeconds": 5111.6603000000005,
+            "meanPhysicalWaitSeconds": 309.69172138295534,
+            "lastCompletionSeconds": 18077.658466666668
+          },
+          {
+            "room": "ROOM_C_2",
+            "assignments": 48.766666666666666,
+            "busySeconds": 14687.566666666668,
+            "idleSeconds": 5840.193633333333,
+            "meanPhysicalWaitSeconds": 214.04541835120858,
+            "lastCompletionSeconds": 17944.261433333333
+          },
+          {
+            "room": "ROOM_D_1",
+            "assignments": 51.56666666666667,
+            "busySeconds": 15496.6,
+            "idleSeconds": 5031.1603000000005,
+            "meanPhysicalWaitSeconds": 276.345641341795,
+            "lastCompletionSeconds": 19288.678333333333
+          },
+          {
+            "room": "ROOM_D_2",
+            "assignments": 48.43333333333333,
+            "busySeconds": 14579.0,
+            "idleSeconds": 5948.7603,
+            "meanPhysicalWaitSeconds": 187.93509621613114,
+            "lastCompletionSeconds": 19123.653666666665
+          },
+          {
+            "room": "ROOM_E_1",
+            "assignments": 52.13333333333333,
+            "busySeconds": 15597.533333333333,
+            "idleSeconds": 4930.226966666667,
+            "meanPhysicalWaitSeconds": 234.52936258351752,
+            "lastCompletionSeconds": 20487.171433333333
+          },
+          {
+            "room": "ROOM_E_2",
+            "assignments": 47.86666666666667,
+            "busySeconds": 14352.866666666667,
+            "idleSeconds": 6174.893633333333,
+            "meanPhysicalWaitSeconds": 167.3204255104925,
+            "lastCompletionSeconds": 20332.2758
+          }
+        ],
+        "serviceSummaries": {
+          "SERVICE_A": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 0.0,
+            "startAfterArrivalSeconds": 7285.941912,
+            "endAfterArrivalSeconds": 7586.369912,
+            "physicalWaitSeconds": 6686.296241,
+            "readyToServiceSeconds": 7285.941912
+          },
+          "SERVICE_B": {
+            "readyAfterArrivalSeconds": 7586.369912,
+            "assignedAfterArrivalSeconds": 7586.369912,
+            "startAfterArrivalSeconds": 8515.176322666666,
+            "endAfterArrivalSeconds": 8816.309322666666,
+            "physicalWaitSeconds": 326.6434346666667,
+            "readyToServiceSeconds": 928.8064106666667
+          },
+          "SERVICE_C": {
+            "readyAfterArrivalSeconds": 8816.309322666666,
+            "assignedAfterArrivalSeconds": 8816.309322666666,
+            "startAfterArrivalSeconds": 9680.231771666666,
+            "endAfterArrivalSeconds": 9981.268438333333,
+            "physicalWaitSeconds": 263.0278426666667,
+            "readyToServiceSeconds": 863.922449
+          },
+          "SERVICE_D": {
+            "readyAfterArrivalSeconds": 9981.268438333333,
+            "assignedAfterArrivalSeconds": 9981.268438333333,
+            "startAfterArrivalSeconds": 10808.924686666667,
+            "endAfterArrivalSeconds": 11109.680686666667,
+            "physicalWaitSeconds": 233.40365166666666,
+            "readyToServiceSeconds": 827.6562483333333
+          },
+          "SERVICE_E": {
+            "readyAfterArrivalSeconds": 11109.680686666667,
+            "assignedAfterArrivalSeconds": 11109.680686666667,
+            "startAfterArrivalSeconds": 11911.425295666666,
+            "endAfterArrivalSeconds": 12210.929295666667,
+            "physicalWaitSeconds": 202.37366333333333,
+            "readyToServiceSeconds": 801.744609
+          }
+        },
+        "firstStepProportions": {
+          "SERVICE_A": 1.0,
+          "SERVICE_B": 0.0,
+          "SERVICE_C": 0.0,
+          "SERVICE_D": 0.0,
+          "SERVICE_E": 0.0
+        },
+        "stepOrderCounts": {
+          "SERVICE_A>SERVICE_B>SERVICE_C>SERVICE_D>SERVICE_E": 3000
+        }
+      },
+      "SYSTEM_WITHOUT_PREARRIVAL": {
+        "decisions": 500,
+        "sameStateStepDisagreementRate": 0.0,
+        "sameStateRoomOnlyDisagreementRate": 0.44133333333333336,
+        "sameStateRoomDisagreementRate": 0.44133333333333336,
+        "selectedPrearrivalMean": 6.569266666666667,
+        "selectedCheckedInMean": 0.5002,
+        "selectedInProgressMean": 0.5762666666666667,
+        "selectedPhysicallyEmptyCommittedRate": 0.3682666666666667,
+        "selectedMorePreThanSiblingRate": 0.6339333333333333,
+        "avoidedIdleCommittedAlternativeRate": 0.0,
+        "idleWithPrearrivalRoomSeconds": 30050.032033333333,
+        "idleWithPrearrivalCapacityPct": 12.774161743125582,
+        "idleRoomSeconds": 83540.28566666666,
+        "prearrivalGapTimeMean": 1.7791220523332578,
+        "maxPrearrivalSingleRoom": 53.53333333333333,
+        "maxPhysicalQueueSingleRoom": 57.46666666666667,
+        "assignmentGap": 9.466666666666667,
+        "makespanSeconds": 23382.605233333332,
+        "completionP50Seconds": 13866.555966666667,
+        "completionP95Seconds": 21953.749066666667,
+        "completionP99Seconds": 23023.7712,
+        "tailAfter95Seconds": 1428.8561666666667,
+        "losP50Seconds": 13422.077433333334,
+        "losP95Seconds": 21129.579933333334,
+        "losMaxSeconds": 22453.605233333332,
+        "waitMaxSeconds": 17100.188033333336,
+        "totalServiceSeconds": 150285.76666666666,
+        "totalTravelSeconds": 299632.67956666666,
+        "readyMeanAfterArrivalSeconds": 8166.825725933333,
+        "startMeanAfterArrivalSeconds": 10542.757349933334,
+        "readyToAssignmentSeconds": 0.0,
+        "roomSummaries": [
+          {
+            "room": "ROOM_A_1",
+            "assignments": 38.6,
+            "busySeconds": 11607.166666666666,
+            "idleSeconds": 11775.438566666668,
+            "meanPhysicalWaitSeconds": 5245.239116978036,
+            "lastCompletionSeconds": 11988.370233333333
+          },
+          {
+            "room": "ROOM_A_2",
+            "assignments": 61.4,
+            "busySeconds": 18435.633333333335,
+            "idleSeconds": 4946.9719,
+            "meanPhysicalWaitSeconds": 8554.818626659508,
+            "lastCompletionSeconds": 19212.7213
+          },
+          {
+            "room": "ROOM_B_1",
+            "assignments": 52.766666666666666,
+            "busySeconds": 15898.1,
+            "idleSeconds": 7484.505233333333,
+            "meanPhysicalWaitSeconds": 487.5067159065423,
+            "lastCompletionSeconds": 20046.815300000002
+          },
+          {
+            "room": "ROOM_B_2",
+            "assignments": 47.233333333333334,
+            "busySeconds": 14215.2,
+            "idleSeconds": 9167.405233333333,
+            "meanPhysicalWaitSeconds": 441.68356600494786,
+            "lastCompletionSeconds": 19858.866866666667
+          },
+          {
+            "room": "ROOM_C_1",
+            "assignments": 52.86666666666667,
+            "busySeconds": 15923.8,
+            "idleSeconds": 7458.8052333333335,
+            "meanPhysicalWaitSeconds": 415.31996420452924,
+            "lastCompletionSeconds": 20932.236100000002
+          },
+          {
+            "room": "ROOM_C_2",
+            "assignments": 47.13333333333333,
+            "busySeconds": 14179.866666666667,
+            "idleSeconds": 9202.738566666667,
+            "meanPhysicalWaitSeconds": 357.9488356648451,
+            "lastCompletionSeconds": 21102.988666666668
+          },
+          {
+            "room": "ROOM_D_1",
+            "assignments": 53.333333333333336,
+            "busySeconds": 15999.6,
+            "idleSeconds": 7383.005233333333,
+            "meanPhysicalWaitSeconds": 392.1048533505332,
+            "lastCompletionSeconds": 22214.336733333334
+          },
+          {
+            "room": "ROOM_D_2",
+            "assignments": 46.666666666666664,
+            "busySeconds": 14076.0,
+            "idleSeconds": 9306.605233333334,
+            "meanPhysicalWaitSeconds": 341.45186964727503,
+            "lastCompletionSeconds": 21801.4951
+          },
+          {
+            "room": "ROOM_E_1",
+            "assignments": 53.3,
+            "busySeconds": 15979.6,
+            "idleSeconds": 7403.005233333333,
+            "meanPhysicalWaitSeconds": 369.9138447058152,
+            "lastCompletionSeconds": 23061.110066666668
+          },
+          {
+            "room": "ROOM_E_2",
+            "assignments": 46.7,
+            "busySeconds": 13970.8,
+            "idleSeconds": 9411.805233333333,
+            "meanPhysicalWaitSeconds": 306.63361743530584,
+            "lastCompletionSeconds": 23086.225366666666
+          }
+        ],
+        "serviceSummaries": {
+          "SERVICE_A": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 0.0,
+            "startAfterArrivalSeconds": 7920.375744333333,
+            "endAfterArrivalSeconds": 8220.803744333332,
+            "physicalWaitSeconds": 7320.730073333333,
+            "readyToServiceSeconds": 7920.375744333333
+          },
+          "SERVICE_B": {
+            "readyAfterArrivalSeconds": 8220.803744333332,
+            "assignedAfterArrivalSeconds": 8220.803744333332,
+            "startAfterArrivalSeconds": 9288.984628333334,
+            "endAfterArrivalSeconds": 9590.117628333333,
+            "physicalWaitSeconds": 466.01790800000003,
+            "readyToServiceSeconds": 1068.1808839999999
+          },
+          "SERVICE_C": {
+            "readyAfterArrivalSeconds": 9590.117628333333,
+            "assignedAfterArrivalSeconds": 9590.117628333333,
+            "startAfterArrivalSeconds": 10578.907543333333,
+            "endAfterArrivalSeconds": 10879.94421,
+            "physicalWaitSeconds": 387.89530866666666,
+            "readyToServiceSeconds": 988.789915
+          },
+          "SERVICE_D": {
+            "readyAfterArrivalSeconds": 10879.94421,
+            "assignedAfterArrivalSeconds": 10879.94421,
+            "startAfterArrivalSeconds": 11842.507047,
+            "endAfterArrivalSeconds": 12143.263047,
+            "physicalWaitSeconds": 368.31024033333335,
+            "readyToServiceSeconds": 962.562837
+          },
+          "SERVICE_E": {
+            "readyAfterArrivalSeconds": 12143.263047,
+            "assignedAfterArrivalSeconds": 12143.263047,
+            "startAfterArrivalSeconds": 13083.011786666666,
+            "endAfterArrivalSeconds": 13382.515786666667,
+            "physicalWaitSeconds": 340.377794,
+            "readyToServiceSeconds": 939.7487396666667
+          }
+        },
+        "firstStepProportions": {
+          "SERVICE_A": 1.0,
+          "SERVICE_B": 0.0,
+          "SERVICE_C": 0.0,
+          "SERVICE_D": 0.0,
+          "SERVICE_E": 0.0
+        },
+        "stepOrderCounts": {
+          "SERVICE_A>SERVICE_B>SERVICE_C>SERVICE_D>SERVICE_E": 3000
+        }
+      }
+    },
+    "trajectoryComparison": {
+      "matchedPatientStepRoomDisagreementRate": 0.49846666666666667,
+      "matchedPatientOrdinalStepDisagreementRate": 0.0,
+      "patientsWithDifferentOrder": 0,
+      "bCompletionsAfterAMakespan": 10.933333333333334,
+      "aCompletionsAfterBMakespan": 0
+    },
+    "readyToServiceDecomposition": {
+      "deltaMeanStartSeconds": 902.4173522000001,
+      "deltaMeanReadySeconds": 668.1000539999995,
+      "deltaReadyToServiceSeconds": 234.31729819999998
+    },
+    "makespanDecomposition": {
+      "makespanSeconds": 2854.84493333333,
+      "completionP95Seconds": 2255.9204333333328,
+      "tailAfter95Seconds": 598.9244999999996
+    }
+  },
+  "case-b": {
+    "cell": [
+      "PARTIAL",
+      "HOMOGENEOUS",
+      "S3"
+    ],
+    "policySummaries": {
+      "SYSTEM_WITH_PREARRIVAL": {
+        "decisions": 500,
+        "sameStateStepDisagreementRate": 0.09806666666666666,
+        "sameStateRoomOnlyDisagreementRate": 0.3928666666666667,
+        "sameStateRoomDisagreementRate": 0.49093333333333333,
+        "selectedPrearrivalMean": 3.4398,
+        "selectedCheckedInMean": 6.245733333333333,
+        "selectedInProgressMean": 0.8565333333333334,
+        "selectedPhysicallyEmptyCommittedRate": 0.1234,
+        "selectedMorePreThanSiblingRate": 0.1632,
+        "avoidedIdleCommittedAlternativeRate": 0.03526666666666667,
+        "idleWithPrearrivalRoomSeconds": 7177.1475,
+        "idleWithPrearrivalCapacityPct": 2.863758207620345,
+        "idleRoomSeconds": 100408.40433333334,
+        "prearrivalGapTimeMean": 0.40173155184351617,
+        "maxPrearrivalSingleRoom": 18.066666666666666,
+        "maxPhysicalQueueSingleRoom": 24.3,
+        "assignmentGap": 1.3733333333333333,
+        "makespanSeconds": 25069.4171,
+        "completionP50Seconds": 17480.342966666667,
+        "completionP95Seconds": 24228.119333333332,
+        "completionP99Seconds": 24857.007866666667,
+        "tailAfter95Seconds": 841.2977666666666,
+        "losP50Seconds": 16995.647133333332,
+        "losP95Seconds": 23362.388466666667,
+        "losMaxSeconds": 24213.585333333333,
+        "waitMaxSeconds": 7179.348933333334,
+        "totalServiceSeconds": 150285.76666666666,
+        "totalTravelSeconds": 299632.67956666666,
+        "readyMeanAfterArrivalSeconds": 5593.782233066667,
+        "startMeanAfterArrivalSeconds": 9708.011425,
+        "readyToAssignmentSeconds": 1004.4922195333334,
+        "roomSummaries": [
+          {
+            "room": "ROOM_A_1",
+            "assignments": 50.266666666666666,
+            "busySeconds": 15117.0,
+            "idleSeconds": 9952.4171,
+            "meanPhysicalWaitSeconds": 4309.872721748966,
+            "lastCompletionSeconds": 15547.990966666666
+          },
+          {
+            "room": "ROOM_A_2",
+            "assignments": 49.733333333333334,
+            "busySeconds": 14925.8,
+            "idleSeconds": 10143.6171,
+            "meanPhysicalWaitSeconds": 4203.6606544777915,
+            "lastCompletionSeconds": 15403.339066666667
+          },
+          {
+            "room": "ROOM_B_1",
+            "assignments": 50.4,
+            "busySeconds": 15145.166666666666,
+            "idleSeconds": 9924.250433333333,
+            "meanPhysicalWaitSeconds": 4243.096884,
+            "lastCompletionSeconds": 15603.356066666667
+          },
+          {
+            "room": "ROOM_B_2",
+            "assignments": 49.6,
+            "busySeconds": 14968.133333333333,
+            "idleSeconds": 10101.283766666667,
+            "meanPhysicalWaitSeconds": 4175.426498489796,
+            "lastCompletionSeconds": 15465.362266666667
+          },
+          {
+            "room": "ROOM_C_1",
+            "assignments": 50.9,
+            "busySeconds": 15309.6,
+            "idleSeconds": 9759.8171,
+            "meanPhysicalWaitSeconds": 361.4054346294905,
+            "lastCompletionSeconds": 16874.5462
+          },
+          {
+            "room": "ROOM_C_2",
+            "assignments": 49.1,
+            "busySeconds": 14794.066666666668,
+            "idleSeconds": 10275.350433333333,
+            "meanPhysicalWaitSeconds": 258.007106675749,
+            "lastCompletionSeconds": 16770.5577
+          },
+          {
+            "room": "ROOM_D_1",
+            "assignments": 51.1,
+            "busySeconds": 15321.633333333333,
+            "idleSeconds": 9747.783766666667,
+            "meanPhysicalWaitSeconds": 354.94502997615183,
+            "lastCompletionSeconds": 16896.944966666666
+          },
+          {
+            "room": "ROOM_D_2",
+            "assignments": 48.9,
+            "busySeconds": 14753.966666666667,
+            "idleSeconds": 10315.450433333333,
+            "meanPhysicalWaitSeconds": 243.8826126054904,
+            "lastCompletionSeconds": 16767.289633333334
+          },
+          {
+            "room": "ROOM_E_1",
+            "assignments": 50.5,
+            "busySeconds": 15107.4,
+            "idleSeconds": 9962.017100000001,
+            "meanPhysicalWaitSeconds": 3529.1100812877153,
+            "lastCompletionSeconds": 25005.573966666667
+          },
+          {
+            "room": "ROOM_E_2",
+            "assignments": 49.5,
+            "busySeconds": 14843.0,
+            "idleSeconds": 10226.4171,
+            "meanPhysicalWaitSeconds": 3421.044107347472,
+            "lastCompletionSeconds": 24799.9788
+          }
+        ],
+        "serviceSummaries": {
+          "SERVICE_A": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 2464.4004123333334,
+            "startAfterArrivalSeconds": 7320.6444446666665,
+            "endAfterArrivalSeconds": 7621.072444666666,
+            "physicalWaitSeconds": 4256.598361333334,
+            "readyToServiceSeconds": 7320.6444446666665
+          },
+          "SERVICE_B": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 2558.0606853333334,
+            "startAfterArrivalSeconds": 7369.546622333333,
+            "endAfterArrivalSeconds": 7670.679622333333,
+            "physicalWaitSeconds": 4209.322961,
+            "readyToServiceSeconds": 7369.546622333333
+          },
+          "SERVICE_C": {
+            "readyAfterArrivalSeconds": 7621.072444666666,
+            "assignedAfterArrivalSeconds": 7621.072444666666,
+            "startAfterArrivalSeconds": 8532.499771666666,
+            "endAfterArrivalSeconds": 8833.536438333333,
+            "physicalWaitSeconds": 310.53272066666665,
+            "readyToServiceSeconds": 911.427327
+          },
+          "SERVICE_D": {
+            "readyAfterArrivalSeconds": 7670.679622333333,
+            "assignedAfterArrivalSeconds": 7670.679622333333,
+            "startAfterArrivalSeconds": 8565.327757666666,
+            "endAfterArrivalSeconds": 8866.083757666667,
+            "physicalWaitSeconds": 300.39553866666665,
+            "readyToServiceSeconds": 894.6481353333334
+          },
+          "SERVICE_E": {
+            "readyAfterArrivalSeconds": 12677.159098333334,
+            "assignedAfterArrivalSeconds": 12677.159098333334,
+            "startAfterArrivalSeconds": 16752.038528666668,
+            "endAfterArrivalSeconds": 17051.542528666665,
+            "physicalWaitSeconds": 3475.508484666667,
+            "readyToServiceSeconds": 4074.8794303333334
+          }
+        },
+        "firstStepProportions": {
+          "SERVICE_A": 0.506,
+          "SERVICE_B": 0.494,
+          "SERVICE_C": 0.0,
+          "SERVICE_D": 0.0,
+          "SERVICE_E": 0.0
+        },
+        "stepOrderCounts": {
+          "SERVICE_A>SERVICE_C>SERVICE_B>SERVICE_D>SERVICE_E": 1518,
+          "SERVICE_B>SERVICE_D>SERVICE_A>SERVICE_C>SERVICE_E": 1482
+        }
+      },
+      "SYSTEM_WITHOUT_PREARRIVAL": {
+        "decisions": 500,
+        "sameStateStepDisagreementRate": 0.1324,
+        "sameStateRoomOnlyDisagreementRate": 0.4198,
+        "sameStateRoomDisagreementRate": 0.5522,
+        "selectedPrearrivalMean": 5.7448,
+        "selectedCheckedInMean": 2.4720666666666666,
+        "selectedInProgressMean": 0.6434,
+        "selectedPhysicallyEmptyCommittedRate": 0.3228,
+        "selectedMorePreThanSiblingRate": 0.6756666666666667,
+        "avoidedIdleCommittedAlternativeRate": 0.0,
+        "idleWithPrearrivalRoomSeconds": 13414.068633333334,
+        "idleWithPrearrivalCapacityPct": 5.724599389778493,
+        "idleRoomSeconds": 84816.32666666666,
+        "prearrivalGapTimeMean": 1.8591811660208062,
+        "maxPrearrivalSingleRoom": 41.96666666666667,
+        "maxPhysicalQueueSingleRoom": 38.833333333333336,
+        "assignmentGap": 3.6,
+        "makespanSeconds": 23510.209333333332,
+        "completionP50Seconds": 15730.2141,
+        "completionP95Seconds": 22471.615533333334,
+        "completionP99Seconds": 23232.209666666666,
+        "tailAfter95Seconds": 1038.5938,
+        "losP50Seconds": 15192.969733333333,
+        "losP95Seconds": 21862.4388,
+        "losMaxSeconds": 22951.151266666668,
+        "waitMaxSeconds": 11479.245466666667,
+        "totalServiceSeconds": 150285.76666666666,
+        "totalTravelSeconds": 299632.67956666666,
+        "readyMeanAfterArrivalSeconds": 5840.733614866666,
+        "startMeanAfterArrivalSeconds": 10108.1522104,
+        "readyToAssignmentSeconds": 1588.7537719333334,
+        "roomSummaries": [
+          {
+            "room": "ROOM_A_1",
+            "assignments": 50.3,
+            "busySeconds": 15124.9,
+            "idleSeconds": 8385.309333333333,
+            "meanPhysicalWaitSeconds": 5614.294570122463,
+            "lastCompletionSeconds": 15506.103566666667
+          },
+          {
+            "room": "ROOM_A_2",
+            "assignments": 49.7,
+            "busySeconds": 14917.9,
+            "idleSeconds": 8592.309333333333,
+            "meanPhysicalWaitSeconds": 5632.253184185838,
+            "lastCompletionSeconds": 15694.987966666666
+          },
+          {
+            "room": "ROOM_B_1",
+            "assignments": 52,
+            "busySeconds": 15614.033333333333,
+            "idleSeconds": 7896.176,
+            "meanPhysicalWaitSeconds": 2411.768949685354,
+            "lastCompletionSeconds": 16841.660533333332
+          },
+          {
+            "room": "ROOM_B_2",
+            "assignments": 48,
+            "busySeconds": 14499.266666666666,
+            "idleSeconds": 9010.942666666666,
+            "meanPhysicalWaitSeconds": 1341.443794869075,
+            "lastCompletionSeconds": 16729.788333333334
+          },
+          {
+            "room": "ROOM_C_1",
+            "assignments": 51.5,
+            "busySeconds": 15521.8,
+            "idleSeconds": 7988.409333333333,
+            "meanPhysicalWaitSeconds": 961.679388219598,
+            "lastCompletionSeconds": 18375.938566666668
+          },
+          {
+            "room": "ROOM_C_2",
+            "assignments": 48.5,
+            "busySeconds": 14581.866666666667,
+            "idleSeconds": 8928.342666666667,
+            "meanPhysicalWaitSeconds": 914.6690337181684,
+            "lastCompletionSeconds": 18155.192433333334
+          },
+          {
+            "room": "ROOM_D_1",
+            "assignments": 51.53333333333333,
+            "busySeconds": 15489.833333333334,
+            "idleSeconds": 8020.376,
+            "meanPhysicalWaitSeconds": 668.2412772401298,
+            "lastCompletionSeconds": 18687.2164
+          },
+          {
+            "room": "ROOM_D_2",
+            "assignments": 48.46666666666667,
+            "busySeconds": 14585.766666666666,
+            "idleSeconds": 8924.442666666666,
+            "meanPhysicalWaitSeconds": 607.1441715140372,
+            "lastCompletionSeconds": 18675.549733333333
+          },
+          {
+            "room": "ROOM_E_1",
+            "assignments": 52.733333333333334,
+            "busySeconds": 15802.666666666666,
+            "idleSeconds": 7707.542666666666,
+            "meanPhysicalWaitSeconds": 1248.8865718215782,
+            "lastCompletionSeconds": 23114.994333333332
+          },
+          {
+            "room": "ROOM_E_2",
+            "assignments": 47.266666666666666,
+            "busySeconds": 14147.733333333334,
+            "idleSeconds": 9362.476,
+            "meanPhysicalWaitSeconds": 1344.1791435804025,
+            "lastCompletionSeconds": 23196.785499999998
+          }
+        ],
+        "serviceSummaries": {
+          "SERVICE_A": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 1219.0065936666667,
+            "startAfterArrivalSeconds": 7446.621347,
+            "endAfterArrivalSeconds": 7747.049347,
+            "physicalWaitSeconds": 5627.969082333333,
+            "readyToServiceSeconds": 7446.621347
+          },
+          "SERVICE_B": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 5954.635525666667,
+            "startAfterArrivalSeconds": 8453.210404333333,
+            "endAfterArrivalSeconds": 8754.343404333333,
+            "physicalWaitSeconds": 1896.4119026666667,
+            "readyToServiceSeconds": 8453.210404333333
+          },
+          "SERVICE_C": {
+            "readyAfterArrivalSeconds": 7747.049347,
+            "assignedAfterArrivalSeconds": 8308.861568,
+            "startAfterArrivalSeconds": 9848.727057333334,
+            "endAfterArrivalSeconds": 10149.763724,
+            "physicalWaitSeconds": 938.970883,
+            "readyToServiceSeconds": 2101.6777103333334
+          },
+          "SERVICE_D": {
+            "readyAfterArrivalSeconds": 8754.343404333333,
+            "assignedAfterArrivalSeconds": 8962.657923666668,
+            "startAfterArrivalSeconds": 10195.524458666667,
+            "endAfterArrivalSeconds": 10496.280458666666,
+            "physicalWaitSeconds": 638.6139383333333,
+            "readyToServiceSeconds": 1441.1810543333333
+          },
+          "SERVICE_E": {
+            "readyAfterArrivalSeconds": 12702.275323,
+            "assignedAfterArrivalSeconds": 12702.275323,
+            "startAfterArrivalSeconds": 14596.677784666666,
+            "endAfterArrivalSeconds": 14896.181784666667,
+            "physicalWaitSeconds": 1295.031516,
+            "readyToServiceSeconds": 1894.4024616666668
+          }
+        },
+        "firstStepProportions": {
+          "SERVICE_A": 0.7826666666666666,
+          "SERVICE_B": 0.21733333333333332,
+          "SERVICE_C": 0.0,
+          "SERVICE_D": 0.0,
+          "SERVICE_E": 0.0
+        },
+        "stepOrderCounts": {
+          "SERVICE_A>SERVICE_C>SERVICE_B>SERVICE_D>SERVICE_E": 1706,
+          "SERVICE_A>SERVICE_B>SERVICE_D>SERVICE_C>SERVICE_E": 255,
+          "SERVICE_A>SERVICE_B>SERVICE_C>SERVICE_D>SERVICE_E": 387,
+          "SERVICE_B>SERVICE_D>SERVICE_A>SERVICE_C>SERVICE_E": 652
+        }
+      }
+    },
+    "trajectoryComparison": {
+      "matchedPatientStepRoomDisagreementRate": 0.4994,
+      "matchedPatientOrdinalStepDisagreementRate": 0.43953333333333333,
+      "patientsWithDifferentOrder": 60.3,
+      "bCompletionsAfterAMakespan": 0,
+      "aCompletionsAfterBMakespan": 10.233333333333333
+    },
+    "readyToServiceDecomposition": {
+      "deltaMeanStartSeconds": 400.140785399999,
+      "deltaMeanReadySeconds": 246.95138179999958,
+      "deltaReadyToServiceSeconds": 153.18940359999985
+    },
+    "makespanDecomposition": {
+      "makespanSeconds": -1559.2077666666664,
+      "completionP95Seconds": -1756.5037999999986,
+      "tailAfter95Seconds": 197.29603333333353
+    }
+  },
+  "case-c": {
+    "cell": [
+      "INDEPENDENT",
+      "HETEROGENEOUS",
+      "S3"
+    ],
+    "policySummaries": {
+      "SYSTEM_WITH_PREARRIVAL": {
+        "decisions": 500,
+        "sameStateStepDisagreementRate": 0.36766666666666664,
+        "sameStateRoomOnlyDisagreementRate": 0.25866666666666666,
+        "sameStateRoomDisagreementRate": 0.6263333333333333,
+        "selectedPrearrivalMean": 2.114533333333333,
+        "selectedCheckedInMean": 7.8872,
+        "selectedInProgressMean": 0.887,
+        "selectedPhysicallyEmptyCommittedRate": 0.09293333333333333,
+        "selectedMorePreThanSiblingRate": 0.14293333333333333,
+        "avoidedIdleCommittedAlternativeRate": 0.0596,
+        "idleWithPrearrivalRoomSeconds": 5353.9184,
+        "idleWithPrearrivalCapacityPct": 1.1576390207342035,
+        "idleRoomSeconds": 216010.58733333333,
+        "prearrivalGapTimeMean": 0.27501410001543714,
+        "maxPrearrivalSingleRoom": 12.9,
+        "maxPhysicalQueueSingleRoom": 26.4,
+        "assignmentGap": 1.0133333333333334,
+        "makespanSeconds": 46260.80206666666,
+        "completionP50Seconds": 27975.7745,
+        "completionP95Seconds": 43700.6096,
+        "completionP99Seconds": 45593.58066666667,
+        "tailAfter95Seconds": 2560.192466666666,
+        "losP50Seconds": 27450.449366666668,
+        "losP95Seconds": 42859.91266666666,
+        "losMaxSeconds": 45362.96,
+        "waitMaxSeconds": 23421.48246666667,
+        "totalServiceSeconds": 246597.43333333332,
+        "totalTravelSeconds": 299632.67956666666,
+        "readyMeanAfterArrivalSeconds": 0.0,
+        "startMeanAfterArrivalSeconds": 12164.2673064,
+        "readyToAssignmentSeconds": 6844.183900066667,
+        "roomSummaries": [
+          {
+            "room": "ROOM_A_1",
+            "assignments": 50.46666666666667,
+            "busySeconds": 15115.866666666667,
+            "idleSeconds": 31144.9354,
+            "meanPhysicalWaitSeconds": 2539.795232765106,
+            "lastCompletionSeconds": 15612.430866666667
+          },
+          {
+            "room": "ROOM_A_2",
+            "assignments": 49.53333333333333,
+            "busySeconds": 14926.933333333332,
+            "idleSeconds": 31333.868733333333,
+            "meanPhysicalWaitSeconds": 2495.364290719221,
+            "lastCompletionSeconds": 15490.433633333334
+          },
+          {
+            "room": "ROOM_B_1",
+            "assignments": 50.266666666666666,
+            "busySeconds": 30273.333333333332,
+            "idleSeconds": 15987.468733333333,
+            "meanPhysicalWaitSeconds": 5269.84419471602,
+            "lastCompletionSeconds": 30811.695433333334
+          },
+          {
+            "room": "ROOM_B_2",
+            "assignments": 49.733333333333334,
+            "busySeconds": 29951.8,
+            "idleSeconds": 16309.002066666666,
+            "meanPhysicalWaitSeconds": 5114.552434484994,
+            "lastCompletionSeconds": 30577.697333333334
+          },
+          {
+            "room": "ROOM_C_1",
+            "assignments": 50.233333333333334,
+            "busySeconds": 21159.166666666668,
+            "idleSeconds": 25101.6354,
+            "meanPhysicalWaitSeconds": 3522.8378498971256,
+            "lastCompletionSeconds": 21710.435833333333
+          },
+          {
+            "room": "ROOM_C_2",
+            "assignments": 49.766666666666666,
+            "busySeconds": 20985.366666666665,
+            "idleSeconds": 25275.4354,
+            "meanPhysicalWaitSeconds": 3381.6559957859863,
+            "lastCompletionSeconds": 21580.1132
+          },
+          {
+            "room": "ROOM_D_1",
+            "assignments": 50.266666666666666,
+            "busySeconds": 45405.46666666667,
+            "idleSeconds": 855.3354,
+            "meanPhysicalWaitSeconds": 10334.58264200827,
+            "lastCompletionSeconds": 46041.22866666667
+          },
+          {
+            "room": "ROOM_D_2",
+            "assignments": 49.733333333333334,
+            "busySeconds": 44819.46666666667,
+            "idleSeconds": 1441.3354,
+            "meanPhysicalWaitSeconds": 10098.260488165934,
+            "lastCompletionSeconds": 45469.554833333335
+          },
+          {
+            "room": "ROOM_E_1",
+            "assignments": 50.36666666666667,
+            "busySeconds": 12099.7,
+            "idleSeconds": 34161.102066666666,
+            "meanPhysicalWaitSeconds": 2260.1481405533495,
+            "lastCompletionSeconds": 12697.6756
+          },
+          {
+            "room": "ROOM_E_2",
+            "assignments": 49.63333333333333,
+            "busySeconds": 11860.333333333334,
+            "idleSeconds": 34400.468733333335,
+            "meanPhysicalWaitSeconds": 2191.5746304213685,
+            "lastCompletionSeconds": 12434.006933333334
+          }
+        ],
+        "serviceSummaries": {
+          "SERVICE_A": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 4297.269037,
+            "startAfterArrivalSeconds": 7414.368174666666,
+            "endAfterArrivalSeconds": 7714.796174666667,
+            "physicalWaitSeconds": 2517.453466666667,
+            "readyToServiceSeconds": 7414.368174666666
+          },
+          "SERVICE_B": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 9036.456052666666,
+            "startAfterArrivalSeconds": 14830.721753,
+            "endAfterArrivalSeconds": 15432.973086333333,
+            "physicalWaitSeconds": 5192.102724333334,
+            "readyToServiceSeconds": 14830.721753
+          },
+          "SERVICE_C": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 6372.796715666666,
+            "startAfterArrivalSeconds": 10425.640679333334,
+            "endAfterArrivalSeconds": 10847.086012666667,
+            "physicalWaitSeconds": 3451.9493573333334,
+            "readyToServiceSeconds": 10425.640679333334
+          },
+          "SERVICE_D": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 11441.874235666666,
+            "startAfterArrivalSeconds": 22253.101647333333,
+            "endAfterArrivalSeconds": 23155.350980666666,
+            "physicalWaitSeconds": 10216.974815,
+            "readyToServiceSeconds": 22253.101647333333
+          },
+          "SERVICE_E": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 3072.5234593333334,
+            "startAfterArrivalSeconds": 5897.504277666667,
+            "endAfterArrivalSeconds": 6137.104611,
+            "physicalWaitSeconds": 2225.609872666667,
+            "readyToServiceSeconds": 5897.504277666667
+          }
+        },
+        "firstStepProportions": {
+          "SERVICE_A": 0.26466666666666666,
+          "SERVICE_B": 0.13033333333333333,
+          "SERVICE_C": 0.178,
+          "SERVICE_D": 0.09166666666666666,
+          "SERVICE_E": 0.3353333333333333
+        },
+        "stepOrderCounts": {
+          "SERVICE_A>SERVICE_E>SERVICE_C>SERVICE_D>SERVICE_B": 77,
+          "SERVICE_A>SERVICE_E>SERVICE_B>SERVICE_C>SERVICE_D": 166,
+          "SERVICE_B>SERVICE_E>SERVICE_C>SERVICE_A>SERVICE_D": 54,
+          "SERVICE_C>SERVICE_A>SERVICE_D>SERVICE_E>SERVICE_B": 13,
+          "SERVICE_C>SERVICE_A>SERVICE_E>SERVICE_B>SERVICE_D": 92,
+          "SERVICE_D>SERVICE_E>SERVICE_C>SERVICE_A>SERVICE_B": 41,
+          "SERVICE_D>SERVICE_E>SERVICE_A>SERVICE_C>SERVICE_B": 70,
+          "SERVICE_E>SERVICE_C>SERVICE_A>SERVICE_B>SERVICE_D": 201,
+          "SERVICE_E>SERVICE_A>SERVICE_C>SERVICE_D>SERVICE_B": 68,
+          "SERVICE_E>SERVICE_C>SERVICE_A>SERVICE_D>SERVICE_B": 81,
+          "SERVICE_A>SERVICE_E>SERVICE_B>SERVICE_D>SERVICE_C": 6,
+          "SERVICE_C>SERVICE_B>SERVICE_E>SERVICE_A>SERVICE_D": 55,
+          "SERVICE_E>SERVICE_A>SERVICE_B>SERVICE_C>SERVICE_D": 159,
+          "SERVICE_E>SERVICE_D>SERVICE_B>SERVICE_A>SERVICE_C": 6,
+          "SERVICE_A>SERVICE_E>SERVICE_C>SERVICE_B>SERVICE_D": 148,
+          "SERVICE_B>SERVICE_D>SERVICE_E>SERVICE_C>SERVICE_A": 2,
+          "SERVICE_C>SERVICE_E>SERVICE_A>SERVICE_B>SERVICE_D": 142,
+          "SERVICE_D>SERVICE_A>SERVICE_E>SERVICE_C>SERVICE_B": 81,
+          "SERVICE_D>SERVICE_B>SERVICE_E>SERVICE_A>SERVICE_C": 31,
+          "SERVICE_E>SERVICE_B>SERVICE_D>SERVICE_A>SERVICE_C": 13,
+          "SERVICE_E>SERVICE_B>SERVICE_A>SERVICE_C>SERVICE_D": 77,
+          "SERVICE_A>SERVICE_D>SERVICE_E>SERVICE_C>SERVICE_B": 52,
+          "SERVICE_B>SERVICE_A>SERVICE_E>SERVICE_C>SERVICE_D": 100,
+          "SERVICE_B>SERVICE_C>SERVICE_E>SERVICE_A>SERVICE_D": 47,
+          "SERVICE_E>SERVICE_A>SERVICE_D>SERVICE_C>SERVICE_B": 54,
+          "SERVICE_E>SERVICE_B>SERVICE_C>SERVICE_A>SERVICE_D": 47,
+          "SERVICE_C>SERVICE_A>SERVICE_E>SERVICE_D>SERVICE_B": 49,
+          "SERVICE_B>SERVICE_E>SERVICE_D>SERVICE_A>SERVICE_C": 21,
+          "SERVICE_C>SERVICE_D>SERVICE_E>SERVICE_A>SERVICE_B": 48,
+          "SERVICE_E>SERVICE_B>SERVICE_A>SERVICE_D>SERVICE_C": 8,
+          "SERVICE_E>SERVICE_D>SERVICE_A>SERVICE_C>SERVICE_B": 69,
+          "SERVICE_A>SERVICE_B>SERVICE_E>SERVICE_C>SERVICE_D": 109,
+          "SERVICE_D>SERVICE_A>SERVICE_C>SERVICE_E>SERVICE_B": 2,
+          "SERVICE_B>SERVICE_E>SERVICE_A>SERVICE_C>SERVICE_D": 90,
+          "SERVICE_A>SERVICE_E>SERVICE_D>SERVICE_C>SERVICE_B": 57,
+          "SERVICE_C>SERVICE_B>SERVICE_E>SERVICE_D>SERVICE_A": 1,
+          "SERVICE_A>SERVICE_B>SERVICE_C>SERVICE_E>SERVICE_D": 3,
+          "SERVICE_C>SERVICE_D>SERVICE_A>SERVICE_E>SERVICE_B": 5,
+          "SERVICE_E>SERVICE_C>SERVICE_D>SERVICE_A>SERVICE_B": 30,
+          "SERVICE_A>SERVICE_C>SERVICE_E>SERVICE_B>SERVICE_D": 76,
+          "SERVICE_E>SERVICE_A>SERVICE_B>SERVICE_D>SERVICE_C": 13,
+          "SERVICE_C>SERVICE_E>SERVICE_A>SERVICE_D>SERVICE_B": 72,
+          "SERVICE_D>SERVICE_E>SERVICE_A>SERVICE_B>SERVICE_C": 4,
+          "SERVICE_A>SERVICE_B>SERVICE_D>SERVICE_E>SERVICE_C": 5,
+          "SERVICE_A>SERVICE_C>SERVICE_E>SERVICE_D>SERVICE_B": 52,
+          "SERVICE_A>SERVICE_C>SERVICE_D>SERVICE_E>SERVICE_B": 12,
+          "SERVICE_E>SERVICE_A>SERVICE_C>SERVICE_B>SERVICE_D": 123,
+          "SERVICE_E>SERVICE_C>SERVICE_B>SERVICE_A>SERVICE_D": 20,
+          "SERVICE_A>SERVICE_B>SERVICE_E>SERVICE_D>SERVICE_C": 13,
+          "SERVICE_E>SERVICE_C>SERVICE_B>SERVICE_D>SERVICE_A": 2,
+          "SERVICE_B>SERVICE_C>SERVICE_D>SERVICE_E>SERVICE_A": 5,
+          "SERVICE_E>SERVICE_D>SERVICE_C>SERVICE_A>SERVICE_B": 24,
+          "SERVICE_D>SERVICE_B>SERVICE_C>SERVICE_E>SERVICE_A": 1,
+          "SERVICE_A>SERVICE_D>SERVICE_B>SERVICE_E>SERVICE_C": 1,
+          "SERVICE_A>SERVICE_C>SERVICE_B>SERVICE_E>SERVICE_D": 10,
+          "SERVICE_C>SERVICE_B>SERVICE_D>SERVICE_E>SERVICE_A": 3,
+          "SERVICE_D>SERVICE_C>SERVICE_E>SERVICE_A>SERVICE_B": 26,
+          "SERVICE_B>SERVICE_E>SERVICE_A>SERVICE_D>SERVICE_C": 8,
+          "SERVICE_C>SERVICE_E>SERVICE_B>SERVICE_A>SERVICE_D": 16,
+          "SERVICE_D>SERVICE_B>SERVICE_A>SERVICE_E>SERVICE_C": 2,
+          "SERVICE_B>SERVICE_C>SERVICE_A>SERVICE_E>SERVICE_D": 10,
+          "SERVICE_C>SERVICE_E>SERVICE_D>SERVICE_A>SERVICE_B": 16,
+          "SERVICE_B>SERVICE_A>SERVICE_D>SERVICE_E>SERVICE_C": 8,
+          "SERVICE_E>SERVICE_A>SERVICE_D>SERVICE_B>SERVICE_C": 2,
+          "SERVICE_A>SERVICE_D>SERVICE_E>SERVICE_B>SERVICE_C": 4,
+          "SERVICE_B>SERVICE_A>SERVICE_E>SERVICE_D>SERVICE_C": 9,
+          "SERVICE_D>SERVICE_A>SERVICE_E>SERVICE_B>SERVICE_C": 8,
+          "SERVICE_C>SERVICE_B>SERVICE_A>SERVICE_E>SERVICE_D": 14,
+          "SERVICE_D>SERVICE_E>SERVICE_B>SERVICE_A>SERVICE_C": 3,
+          "SERVICE_B>SERVICE_D>SERVICE_E>SERVICE_A>SERVICE_C": 28,
+          "SERVICE_A>SERVICE_E>SERVICE_D>SERVICE_B>SERVICE_C": 3,
+          "SERVICE_B>SERVICE_D>SERVICE_A>SERVICE_E>SERVICE_C": 7,
+          "SERVICE_D>SERVICE_C>SERVICE_A>SERVICE_E>SERVICE_B": 4,
+          "SERVICE_E>SERVICE_D>SERVICE_A>SERVICE_B>SERVICE_C": 8,
+          "SERVICE_C>SERVICE_A>SERVICE_B>SERVICE_E>SERVICE_D": 6,
+          "SERVICE_D>SERVICE_C>SERVICE_B>SERVICE_E>SERVICE_A": 1,
+          "SERVICE_B>SERVICE_A>SERVICE_C>SERVICE_E>SERVICE_D": 2,
+          "SERVICE_E>SERVICE_D>SERVICE_B>SERVICE_C>SERVICE_A": 1,
+          "SERVICE_C>SERVICE_D>SERVICE_B>SERVICE_E>SERVICE_A": 2,
+          "SERVICE_D>SERVICE_A>SERVICE_B>SERVICE_E>SERVICE_C": 1
+        }
+      },
+      "SYSTEM_WITHOUT_PREARRIVAL": {
+        "decisions": 500,
+        "sameStateStepDisagreementRate": 0.199,
+        "sameStateRoomOnlyDisagreementRate": 0.38,
+        "sameStateRoomDisagreementRate": 0.579,
+        "selectedPrearrivalMean": 5.654933333333333,
+        "selectedCheckedInMean": 4.287733333333334,
+        "selectedInProgressMean": 0.6454666666666666,
+        "selectedPhysicallyEmptyCommittedRate": 0.3176,
+        "selectedMorePreThanSiblingRate": 0.6602666666666667,
+        "avoidedIdleCommittedAlternativeRate": 0.0,
+        "idleWithPrearrivalRoomSeconds": 11404.768333333333,
+        "idleWithPrearrivalCapacityPct": 2.3294070860983,
+        "idleRoomSeconds": 243989.011,
+        "prearrivalGapTimeMean": 0.9423704814024102,
+        "maxPrearrivalSingleRoom": 41.96666666666667,
+        "maxPhysicalQueueSingleRoom": 38.86666666666667,
+        "assignmentGap": 2.56,
+        "makespanSeconds": 49058.644433333335,
+        "completionP50Seconds": 28213.307266666667,
+        "completionP95Seconds": 46534.291333333334,
+        "completionP99Seconds": 48396.3015,
+        "tailAfter95Seconds": 2524.3531,
+        "losP50Seconds": 27725.613699999998,
+        "losP95Seconds": 46020.09213333333,
+        "losMaxSeconds": 48543.483733333334,
+        "waitMaxSeconds": 17449.536833333335,
+        "totalServiceSeconds": 246597.43333333332,
+        "totalTravelSeconds": 299632.67956666666,
+        "readyMeanAfterArrivalSeconds": 0.0,
+        "startMeanAfterArrivalSeconds": 14338.582064933333,
+        "readyToAssignmentSeconds": 9220.4063346,
+        "roomSummaries": [
+          {
+            "room": "ROOM_A_1",
+            "assignments": 51.1,
+            "busySeconds": 15358.9,
+            "idleSeconds": 33699.74443333333,
+            "meanPhysicalWaitSeconds": 4309.265009962825,
+            "lastCompletionSeconds": 17868.243033333332
+          },
+          {
+            "room": "ROOM_A_2",
+            "assignments": 48.9,
+            "busySeconds": 14683.9,
+            "idleSeconds": 34374.74443333333,
+            "meanPhysicalWaitSeconds": 4673.489393199543,
+            "lastCompletionSeconds": 17582.8951
+          },
+          {
+            "room": "ROOM_B_1",
+            "assignments": 51.06666666666667,
+            "busySeconds": 30739.7,
+            "idleSeconds": 18318.944433333334,
+            "meanPhysicalWaitSeconds": 6620.488653840211,
+            "lastCompletionSeconds": 31873.994
+          },
+          {
+            "room": "ROOM_B_2",
+            "assignments": 48.93333333333333,
+            "busySeconds": 29485.433333333334,
+            "idleSeconds": 19573.2111,
+            "meanPhysicalWaitSeconds": 4339.396820372554,
+            "lastCompletionSeconds": 31734.207133333333
+          },
+          {
+            "room": "ROOM_C_1",
+            "assignments": 50.766666666666666,
+            "busySeconds": 21369.366666666665,
+            "idleSeconds": 27689.277766666666,
+            "meanPhysicalWaitSeconds": 2756.240234368913,
+            "lastCompletionSeconds": 24375.091333333334
+          },
+          {
+            "room": "ROOM_C_2",
+            "assignments": 49.233333333333334,
+            "busySeconds": 20775.166666666668,
+            "idleSeconds": 28283.477766666667,
+            "meanPhysicalWaitSeconds": 2731.769729255417,
+            "lastCompletionSeconds": 24149.07476666667
+          },
+          {
+            "room": "ROOM_D_1",
+            "assignments": 50.43333333333333,
+            "busySeconds": 45421.8,
+            "idleSeconds": 3636.844433333333,
+            "meanPhysicalWaitSeconds": 8671.363707906814,
+            "lastCompletionSeconds": 48678.08316666666
+          },
+          {
+            "room": "ROOM_D_2",
+            "assignments": 49.56666666666667,
+            "busySeconds": 44803.13333333333,
+            "idleSeconds": 4255.5111,
+            "meanPhysicalWaitSeconds": 8620.29427239249,
+            "lastCompletionSeconds": 48522.2831
+          },
+          {
+            "room": "ROOM_E_1",
+            "assignments": 52.03333333333333,
+            "busySeconds": 12489.933333333332,
+            "idleSeconds": 36568.7111,
+            "meanPhysicalWaitSeconds": 1191.2031036073759,
+            "lastCompletionSeconds": 18829.4658
+          },
+          {
+            "room": "ROOM_E_2",
+            "assignments": 47.96666666666667,
+            "busySeconds": 11470.1,
+            "idleSeconds": 37588.544433333336,
+            "meanPhysicalWaitSeconds": 1215.0201372130823,
+            "lastCompletionSeconds": 18428.290233333333
+          }
+        ],
+        "serviceSummaries": {
+          "SERVICE_A": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 2473.194141,
+            "startAfterArrivalSeconds": 7570.619166666666,
+            "endAfterArrivalSeconds": 7871.047166666666,
+            "physicalWaitSeconds": 4497.779354666667,
+            "readyToServiceSeconds": 7570.619166666666
+          },
+          "SERVICE_B": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 9789.518984,
+            "startAfterArrivalSeconds": 15897.34271,
+            "endAfterArrivalSeconds": 16499.594043333334,
+            "physicalWaitSeconds": 5505.66075,
+            "readyToServiceSeconds": 15897.34271
+          },
+          "SERVICE_C": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 9490.557136333333,
+            "startAfterArrivalSeconds": 12834.417250666667,
+            "endAfterArrivalSeconds": 13255.862584,
+            "physicalWaitSeconds": 2742.9655079999998,
+            "readyToServiceSeconds": 12834.417250666667
+          },
+          "SERVICE_D": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 15828.322636,
+            "startAfterArrivalSeconds": 25068.862262,
+            "endAfterArrivalSeconds": 25971.111595333332,
+            "physicalWaitSeconds": 8646.287029333333,
+            "readyToServiceSeconds": 25068.862262
+          },
+          "SERVICE_E": {
+            "readyAfterArrivalSeconds": 0.0,
+            "assignedAfterArrivalSeconds": 8520.438775666667,
+            "startAfterArrivalSeconds": 10321.668935333333,
+            "endAfterArrivalSeconds": 10561.269268666667,
+            "physicalWaitSeconds": 1201.859214,
+            "readyToServiceSeconds": 10321.668935333333
+          }
+        },
+        "firstStepProportions": {
+          "SERVICE_A": 0.7826666666666666,
+          "SERVICE_B": 0.21733333333333332,
+          "SERVICE_C": 0.0,
+          "SERVICE_D": 0.0,
+          "SERVICE_E": 0.0
+        },
+        "stepOrderCounts": {
+          "SERVICE_A>SERVICE_E>SERVICE_C>SERVICE_D>SERVICE_B": 193,
+          "SERVICE_A>SERVICE_E>SERVICE_C>SERVICE_B>SERVICE_D": 953,
+          "SERVICE_A>SERVICE_D>SERVICE_E>SERVICE_C>SERVICE_B": 102,
+          "SERVICE_A>SERVICE_C>SERVICE_E>SERVICE_D>SERVICE_B": 118,
+          "SERVICE_A>SERVICE_B>SERVICE_E>SERVICE_C>SERVICE_D": 159,
+          "SERVICE_A>SERVICE_B>SERVICE_D>SERVICE_E>SERVICE_C": 34,
+          "SERVICE_A>SERVICE_C>SERVICE_E>SERVICE_B>SERVICE_D": 305,
+          "SERVICE_A>SERVICE_B>SERVICE_C>SERVICE_D>SERVICE_E": 20,
+          "SERVICE_A>SERVICE_B>SERVICE_C>SERVICE_E>SERVICE_D": 78,
+          "SERVICE_A>SERVICE_C>SERVICE_B>SERVICE_E>SERVICE_D": 46,
+          "SERVICE_A>SERVICE_C>SERVICE_D>SERVICE_E>SERVICE_B": 85,
+          "SERVICE_A>SERVICE_C>SERVICE_D>SERVICE_B>SERVICE_E": 5,
+          "SERVICE_A>SERVICE_D>SERVICE_C>SERVICE_E>SERVICE_B": 38,
+          "SERVICE_A>SERVICE_E>SERVICE_D>SERVICE_C>SERVICE_B": 29,
+          "SERVICE_B>SERVICE_E>SERVICE_C>SERVICE_D>SERVICE_A": 23,
+          "SERVICE_B>SERVICE_C>SERVICE_E>SERVICE_D>SERVICE_A": 35,
+          "SERVICE_B>SERVICE_E>SERVICE_C>SERVICE_A>SERVICE_D": 89,
+          "SERVICE_B>SERVICE_E>SERVICE_A>SERVICE_C>SERVICE_D": 114,
+          "SERVICE_B>SERVICE_A>SERVICE_E>SERVICE_C>SERVICE_D": 247,
+          "SERVICE_B>SERVICE_C>SERVICE_E>SERVICE_A>SERVICE_D": 47,
+          "SERVICE_B>SERVICE_D>SERVICE_E>SERVICE_A>SERVICE_C": 8,
+          "SERVICE_A>SERVICE_D>SERVICE_C>SERVICE_B>SERVICE_E": 3,
+          "SERVICE_A>SERVICE_E>SERVICE_B>SERVICE_C>SERVICE_D": 142,
+          "SERVICE_B>SERVICE_C>SERVICE_D>SERVICE_E>SERVICE_A": 31,
+          "SERVICE_B>SERVICE_D>SERVICE_C>SERVICE_E>SERVICE_A": 13,
+          "SERVICE_A>SERVICE_B>SERVICE_D>SERVICE_C>SERVICE_E": 12,
+          "SERVICE_B>SERVICE_C>SERVICE_A>SERVICE_E>SERVICE_D": 17,
+          "SERVICE_A>SERVICE_D>SERVICE_E>SERVICE_B>SERVICE_C": 13,
+          "SERVICE_A>SERVICE_D>SERVICE_B>SERVICE_E>SERVICE_C": 9,
+          "SERVICE_B>SERVICE_D>SERVICE_A>SERVICE_E>SERVICE_C": 4,
+          "SERVICE_B>SERVICE_D>SERVICE_E>SERVICE_C>SERVICE_A": 13,
+          "SERVICE_A>SERVICE_B>SERVICE_E>SERVICE_D>SERVICE_C": 2,
+          "SERVICE_B>SERVICE_C>SERVICE_D>SERVICE_A>SERVICE_E": 5,
+          "SERVICE_A>SERVICE_D>SERVICE_B>SERVICE_C>SERVICE_E": 1,
+          "SERVICE_B>SERVICE_D>SERVICE_C>SERVICE_A>SERVICE_E": 5,
+          "SERVICE_A>SERVICE_E>SERVICE_B>SERVICE_D>SERVICE_C": 1,
+          "SERVICE_B>SERVICE_E>SERVICE_D>SERVICE_C>SERVICE_A": 1
+        }
+      }
+    },
+    "trajectoryComparison": {
+      "matchedPatientStepRoomDisagreementRate": 0.4932,
+      "matchedPatientOrdinalStepDisagreementRate": 0.7041333333333333,
+      "patientsWithDifferentOrder": 96.76666666666667,
+      "bCompletionsAfterAMakespan": 6.166666666666667,
+      "aCompletionsAfterBMakespan": 0
+    },
+    "readyToServiceDecomposition": {
+      "deltaMeanStartSeconds": 2174.3147585333336,
+      "deltaMeanReadySeconds": 0.0,
+      "deltaReadyToServiceSeconds": 2174.314758533333
+    },
+    "makespanDecomposition": {
+      "makespanSeconds": 2797.8423666666713,
+      "completionP95Seconds": 2833.681733333331,
+      "tailAfter95Seconds": -35.83936666666614
+    }
+  }
+}

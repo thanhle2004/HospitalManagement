@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "experiment": "candidate-value-learning-v2",
+  "dataset": {
+    "directory": "research_rl/artifacts/counterfactual-learning-v2",
+    "trainFile": "train.jsonl",
+    "validationFile": "validation.jsonl",
+    "immutable": true
+  },
+  "modelFamilies": ["M0_RIDGE", "M1_CANDIDATE_VALUE", "M2_PAIRWISE_RANKING"],
+  "featureVariants": ["F0", "F1", "F2"],
+  "trainingSeeds": [5200001, 5200002, 5200003],
+  "training": {
+    "maximumEpochs": 80,
+    "earlyStoppingPatience": 12,
+    "batchSize": 128,
+    "learningRate": 0.001,
+    "weightDecay": 0.0001,
+    "gradientClipNorm": 1.0,
+    "ridgePenalty": 1.0,
+    "huberDeltaSeconds": 5.0,
+    "pairwiseNearTieSeconds": 1.0,
+    "hiddenWidth": 32,
+    "maximumParameters": 10000
+  },
+  "selection": {
+    "primary": "validation improvement precision at a nonzero selection rate",
+    "secondary": ["pairwise ranking accuracy", "Spearman correlation", "scenario stability", "false-positive severity"],
+    "minimumImprovementPrecision": 0.55,
+    "minimumAlternativeSelections": 20,
+    "thresholdCandidatesSeconds": [0.0, 1.0, 2.5, 5.0, 10.0],
+    "maximumValidationDegradationRate": 0.25
+  },
+  "closedLoop": {
+    "patientCount": 20,
+    "developmentSeeds": [5003001,5003002,5003003,5003004,5003005,5003006,5003007,5003008,5003009,5003010,5003011,5003012,5003013,5003014,5003015,5003016,5003017,5003018,5003019,5003020,5003021,5003022,5003023,5003024],
+    "confirmationSeeds": [5004001,5004002,5004003,5004004,5004005,5004006,5004007,5004008,5004009,5004010,5004011,5004012,5004013,5004014,5004015,5004016,5004017,5004018,5004019,5004020,5004021,5004022,5004023,5004024],
+    "workflows": ["INDEPENDENT", "SEQUENTIAL", "PARTIAL"],
+    "processingProfiles": ["HOMOGENEOUS", "HETEROGENEOUS"],
+    "roomAllocations": ["BALANCED", "UNEVEN"],
+    "unevenServiceRoomCounts": {"SERVICE_A":1,"SERVICE_B":3,"SERVICE_C":1,"SERVICE_D":2,"SERVICE_E":1},
+    "thresholdGridSeconds": [0.0, 1.0, 2.5, 5.0, 10.0]
+  },
+  "statistics": {"scenarioClusterBootstrapResamples": 2000, "confidenceLevel": 0.95, "bootstrapSeed": 5200999},
+  "practicalGates": {
+    "minimumMeanWaitImprovementPct": 1.0,
+    "maximumMeanP95WorseningPct": 2.0,
+    "maximumInvalidActions": 0,
+    "confirmationCiMustExcludeDegradationWorseThanPct": 1.0
+  },
+  "reservedHoldout": {
+    "seeds": [5002001,5002002,5002003,5002004,5002005,5002006,5002007,5002008,5002009,5002010,5002011,5002012,5002013,5002014,5002015,5002016,5002017,5002018,5002019,5002020,5002021,5002022,5002023,5002024,5002025,5002026,5002027,5002028,5002029,5002030,5002031,5002032,5002033,5002034,5002035,5002036,5002037,5002038,5002039,5002040],
+    "executeOnlyIf": ["supervised gate passes", "development policy is viable", "confirmation supports policy", "model and protocol are frozen", "engineering checks pass"],
+    "singleExecution": true
+  },
+  "prohibitedFrozenSeeds": {"start": 20261001, "count": 30},
+  "stopConditions": ["dataset hash mismatch", "split overlap", "supervised gate failure", "invalid policy action", "confirmation failure"]
+}

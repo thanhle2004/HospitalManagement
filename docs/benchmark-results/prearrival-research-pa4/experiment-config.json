@@ -1,0 +1,118 @@
+{
+  "version": "prearrival-research-pa4-v1",
+  "arrivalIntervalsSeconds": [
+    10,
+    30,
+    60
+  ],
+  "newIntervals": [
+    30,
+    60
+  ],
+  "historicalInterval": 10,
+  "patientCount": 100,
+  "seeds": [
+    20261001,
+    20261002,
+    20261003,
+    20261004,
+    20261005,
+    20261006,
+    20261007,
+    20261008,
+    20261009,
+    20261010,
+    20261011,
+    20261012,
+    20261013,
+    20261014,
+    20261015,
+    20261016,
+    20261017,
+    20261018,
+    20261019,
+    20261020,
+    20261021,
+    20261022,
+    20261023,
+    20261024,
+    20261025,
+    20261026,
+    20261027,
+    20261028,
+    20261029,
+    20261030
+  ],
+  "workflows": [
+    "INDEPENDENT",
+    "SEQUENTIAL",
+    "PARTIAL"
+  ],
+  "profiles": [
+    "HOMOGENEOUS",
+    "HETEROGENEOUS"
+  ],
+  "delays": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "policies": [
+    "SYSTEM_WITH_PREARRIVAL",
+    "SYSTEM_WITHOUT_PREARRIVAL"
+  ],
+  "expectedNewRuns": 2160,
+  "expectedHistoricalRuns": 1080,
+  "expectedTotalRuns": 3240,
+  "expectedPairs": 1620,
+  "expectedCells": 54,
+  "primaryMetrics": [
+    "physicalWaitSeconds",
+    "p95PhysicalWaitSeconds",
+    "losSeconds",
+    "p95LosSeconds",
+    "readyToServiceSeconds"
+  ],
+  "secondaryMetrics": [
+    "throughputPerHour",
+    "utilizationPct",
+    "makespanSeconds",
+    "p95CompletionSeconds",
+    "commitmentImbalance",
+    "physicalQueueImbalance",
+    "stepDisagreementRate",
+    "roomDisagreementRate",
+    "roomOnlyDisagreementRate",
+    "totalIdleRoomSeconds",
+    "idleWithCommitmentsRoomSeconds",
+    "maxPhysicalQueueLength",
+    "meanPhysicalQueueLength",
+    "meanPrearrivalCount",
+    "assignmentCountGap",
+    "slowServiceFirstStartSeconds",
+    "terminalFirstStartSeconds",
+    "terminalPhysicalWaitSeconds"
+  ],
+  "percentile": "nearest rank ceil(q*n)-1",
+  "delta": "B-A",
+  "replication": "paired seed, n=30 per cell",
+  "primaryHolm": "Five separate families, 54 cells each, one per primary metric; alpha .05",
+  "interactionHolm": "Exploratory: separate family per primary metric, 18 base cells x 3 within-seed contrasts =54; adjusted and raw p-values reported",
+  "secondaryTests": "Exploratory, unadjusted; no confirmatory secondary significance claims",
+  "practicalThresholds": {
+    "relativePercent": [
+      1,
+      5,
+      10
+    ],
+    "absoluteSeconds": [
+      30,
+      60,
+      300
+    ],
+    "interpretation": "Illustrative sensitivity only, no clinical validation. Mean-small and CI-contained-within-margin reported separately. Margins refer to A cell mean; not a formal equivalence claim."
+  },
+  "workload": "High/Medium/Low are arrival-spacing labels. Arrival rate=3600/interval; offered work per total room capacity=sum expected seconds/(10*interval); bottleneck offered load=max expected seconds/(2*interval). Full-window utilization is observed separately.",
+  "historicalReuse": "Read-only references; no High benchmark rerun; default inputs checked against all 540 archived input fixtures; engine and selector source hashes unchanged",
+  "seedStatus": "Previously explored discovery seeds, not untouched validation"
+}

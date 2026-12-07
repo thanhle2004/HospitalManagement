@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "runs": 1440,
+  "pairs": 720,
+  "cells": 72,
+  "seedsPerCell": 10,
+  "primaryHolmValues": 360,
+  "interactionHolmValues": 360,
+  "statisticalRows": 1944,
+  "independentTCritical": 2.262157162798104,
+  "exactSampleParity": true,
+  "seedDisjointness": true,
+  "distinctSeedSampleVectors": 10,
+  "rngCaveat": "Distinct deterministic keyed sample vectors support seed isolation, not a mathematical guarantee of independent random streams"
+}

@@ -1,0 +1,132 @@
+{
+  "uniqueExperimentalRuns": 9720,
+  "uniquePairs": 4860,
+  "comparableS1S3Runs": 9000,
+  "comparableS1S3Pairs": 4500,
+  "pa1Runs": 1800,
+  "pa4NewRuns": 2160,
+  "pa5Runs": 5760,
+  "pa5Pairs": 2880,
+  "holdoutRuns": 4320,
+  "holdoutPairs": 2160,
+  "exploratoryRuns": 1440,
+  "excludedPa5Fixtures": 48,
+  "identityPairsChecked": 4860,
+  "maxIdentityResidualSeconds": 1.1823431123048067e-11,
+  "holdoutPrimaryCounts": {
+    "losSeconds": {
+      "A": 65,
+      "B": 0,
+      "inconclusive": 7
+    },
+    "p95LosSeconds": {
+      "A": 52,
+      "B": 0,
+      "inconclusive": 20
+    },
+    "physicalWaitSeconds": {
+      "A": 65,
+      "B": 0,
+      "inconclusive": 7
+    },
+    "p95PhysicalWaitSeconds": {
+      "A": 43,
+      "B": 0,
+      "inconclusive": 29
+    },
+    "readyToServiceSeconds": {
+      "A": 66,
+      "B": 0,
+      "inconclusive": 6
+    }
+  },
+  "holdoutMeanCountsByInterval": {
+    "150": [
+      18,
+      0,
+      0
+    ],
+    "240": [
+      18,
+      0,
+      0
+    ],
+    "450": [
+      14,
+      0,
+      4
+    ],
+    "600": [
+      15,
+      0,
+      3
+    ]
+  },
+  "smallMeanLos600": 16,
+  "important600Cases": [
+    {
+      "cohort": "PA-5 holdout",
+      "arrivalIntervalSeconds": 600,
+      "workflow": "INDEPENDENT",
+      "processingProfile": "HETEROGENEOUS",
+      "delay": "S3",
+      "metric": "losSeconds",
+      "n": 30,
+      "meanA": 5680.334297333334,
+      "meanB": 6276.860574333334,
+      "meanDelta": 596.526277,
+      "sdDelta": 80.01652422746783,
+      "ci95Low": 566.6476158114107,
+      "ci95High": 626.4049381885894,
+      "pUnadjusted": 3.526771210698562e-27,
+      "aWins": 30,
+      "bWins": 0,
+      "ties": 0,
+      "percentageDifference": 10.501605112925182,
+      "familySize": 72,
+      "source": "docs/benchmark-results/prearrival-research-pa5/confirmatory/results/aggregated-metrics.json",
+      "inference": "confirmatory",
+      "pHolm": 2.221865862740094e-25,
+      "classification": "A"
+    },
+    {
+      "cohort": "PA-5 holdout",
+      "arrivalIntervalSeconds": 600,
+      "workflow": "PARTIAL",
+      "processingProfile": "HETEROGENEOUS",
+      "delay": "S3",
+      "metric": "losSeconds",
+      "n": 30,
+      "meanA": 5676.435456666667,
+      "meanB": 6095.420348333334,
+      "meanDelta": 418.98489166666667,
+      "sdDelta": 79.09930921151921,
+      "ci95Low": 389.4487241937592,
+      "ci95High": 448.52105913957416,
+      "pUnadjusted": 5.627750293888868e-23,
+      "aWins": 30,
+      "bWins": 0,
+      "ties": 0,
+      "percentageDifference": 7.381126674744298,
+      "familySize": 72,
+      "source": "docs/benchmark-results/prearrival-research-pa5/confirmatory/results/aggregated-metrics.json",
+      "inference": "confirmatory",
+      "pHolm": 2.8701526498833228e-21,
+      "classification": "A"
+    }
+  ],
+  "exploratorySupported": 247,
+  "holdoutReplicated": 247,
+  "holdoutMeanTailOppositeSigns": 0,
+  "underCapacityLosCounts": {
+    "A": 30,
+    "B": 0,
+    "inconclusive": 6
+  },
+  "boundaryLosCounts": {
+    "A": 17,
+    "B": 0,
+    "inconclusive": 1
+  },
+  "boundaryWholeCIAbove5Percent": 14
+}

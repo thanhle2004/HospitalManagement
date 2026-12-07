@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "runs": 4,
+  "events": 18800,
+  "checks": [
+    "arrival spacing",
+    "500 completed steps",
+    "100 completed visits",
+    "DAG",
+    "QR",
+    "FIFO",
+    "unique active assignment",
+    "durations/delays",
+    "original selectors and ties",
+    "metrics"
+  ],
+  "benchmarkRunsRetained": true
+}

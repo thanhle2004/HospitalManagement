@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "timestepsPerAblation": 4096,
+  "trainingSeed": 31000101,
+  "validationSeeds": [32000001, 32000002, 32000003],
+  "ablations": {
+    "A0": { "type": "scale", "factor": 1.0 },
+    "A1": { "type": "scale", "factor": 0.001 },
+    "A2": { "type": "scale", "factor": 0.0001 },
+    "A3": { "type": "return-normalization", "gamma": 0.99, "epsilon": 1e-8 }
+  },
+  "notes": "Research-only transforms of the training signal. Simulator reward accounting and benchmark metrics remain unchanged."
+}

@@ -1,0 +1,452 @@
+[
+  {
+    "seed": 20261001,
+    "patientsLowerLosB": 56,
+    "bCompletingAfterLastA": 5,
+    "arrivalQuartile1DeltaLosSeconds": 2194.5869599999996,
+    "arrivalQuartile2DeltaLosSeconds": -726.6017600000005,
+    "arrivalQuartile3DeltaLosSeconds": -2342.131680000001,
+    "arrivalQuartile4DeltaLosSeconds": -3802.1960000000013,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261002,
+    "patientsLowerLosB": 46,
+    "bCompletingAfterLastA": 7,
+    "arrivalQuartile1DeltaLosSeconds": -912.1788799999994,
+    "arrivalQuartile2DeltaLosSeconds": 2130.47116,
+    "arrivalQuartile3DeltaLosSeconds": 1495.3364800000002,
+    "arrivalQuartile4DeltaLosSeconds": -7841.4254,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261003,
+    "patientsLowerLosB": 57,
+    "bCompletingAfterLastA": 8,
+    "arrivalQuartile1DeltaLosSeconds": -2227.66496,
+    "arrivalQuartile2DeltaLosSeconds": 3454.6316000000006,
+    "arrivalQuartile3DeltaLosSeconds": -1509.3821199999995,
+    "arrivalQuartile4DeltaLosSeconds": -5907.570199999999,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261004,
+    "patientsLowerLosB": 54,
+    "bCompletingAfterLastA": 6,
+    "arrivalQuartile1DeltaLosSeconds": 4118.96192,
+    "arrivalQuartile2DeltaLosSeconds": 2846.7407200000002,
+    "arrivalQuartile3DeltaLosSeconds": -4320.98496,
+    "arrivalQuartile4DeltaLosSeconds": -5955.3132,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261005,
+    "patientsLowerLosB": 47,
+    "bCompletingAfterLastA": 5,
+    "arrivalQuartile1DeltaLosSeconds": -1135.3620399999998,
+    "arrivalQuartile2DeltaLosSeconds": 1557.3778800000005,
+    "arrivalQuartile3DeltaLosSeconds": -368.88163999999955,
+    "arrivalQuartile4DeltaLosSeconds": -6122.4800399999995,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261006,
+    "patientsLowerLosB": 49,
+    "bCompletingAfterLastA": 7,
+    "arrivalQuartile1DeltaLosSeconds": -224.68104000000028,
+    "arrivalQuartile2DeltaLosSeconds": -1283.3660800000002,
+    "arrivalQuartile3DeltaLosSeconds": 2172.0675599999986,
+    "arrivalQuartile4DeltaLosSeconds": -5379.501240000001,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261007,
+    "patientsLowerLosB": 59,
+    "bCompletingAfterLastA": 5,
+    "arrivalQuartile1DeltaLosSeconds": 100.32436000000052,
+    "arrivalQuartile2DeltaLosSeconds": -1493.2081200000007,
+    "arrivalQuartile3DeltaLosSeconds": -1657.245440000001,
+    "arrivalQuartile4DeltaLosSeconds": -2788.5274400000008,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261008,
+    "patientsLowerLosB": 55,
+    "bCompletingAfterLastA": 8,
+    "arrivalQuartile1DeltaLosSeconds": -1606.7045599999992,
+    "arrivalQuartile2DeltaLosSeconds": 1488.6179200000008,
+    "arrivalQuartile3DeltaLosSeconds": 904.2501200000002,
+    "arrivalQuartile4DeltaLosSeconds": -3939.30488,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261009,
+    "patientsLowerLosB": 53,
+    "bCompletingAfterLastA": 6,
+    "arrivalQuartile1DeltaLosSeconds": 1139.3114399999988,
+    "arrivalQuartile2DeltaLosSeconds": 846.4509199999984,
+    "arrivalQuartile3DeltaLosSeconds": -2087.3678800000016,
+    "arrivalQuartile4DeltaLosSeconds": -2443.9263600000018,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261010,
+    "patientsLowerLosB": 54,
+    "bCompletingAfterLastA": 5,
+    "arrivalQuartile1DeltaLosSeconds": 1889.1072000000001,
+    "arrivalQuartile2DeltaLosSeconds": 846.4408000000016,
+    "arrivalQuartile3DeltaLosSeconds": -135.84523999999888,
+    "arrivalQuartile4DeltaLosSeconds": -5358.77604,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261011,
+    "patientsLowerLosB": 57,
+    "bCompletingAfterLastA": 5,
+    "arrivalQuartile1DeltaLosSeconds": 585.4369599999995,
+    "arrivalQuartile2DeltaLosSeconds": 3218.5148799999993,
+    "arrivalQuartile3DeltaLosSeconds": -2309.6834,
+    "arrivalQuartile4DeltaLosSeconds": -7355.3539200000005,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261012,
+    "patientsLowerLosB": 51,
+    "bCompletingAfterLastA": 7,
+    "arrivalQuartile1DeltaLosSeconds": 182.19471999999965,
+    "arrivalQuartile2DeltaLosSeconds": 2272.32424,
+    "arrivalQuartile3DeltaLosSeconds": 3467.912680000001,
+    "arrivalQuartile4DeltaLosSeconds": -7797.116399999999,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261013,
+    "patientsLowerLosB": 50,
+    "bCompletingAfterLastA": 7,
+    "arrivalQuartile1DeltaLosSeconds": 1330.22452,
+    "arrivalQuartile2DeltaLosSeconds": 328.82539999999955,
+    "arrivalQuartile3DeltaLosSeconds": 3104.284679999999,
+    "arrivalQuartile4DeltaLosSeconds": -6763.593240000001,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261014,
+    "patientsLowerLosB": 53,
+    "bCompletingAfterLastA": 7,
+    "arrivalQuartile1DeltaLosSeconds": 454.92112000000037,
+    "arrivalQuartile2DeltaLosSeconds": 1444.6498000000004,
+    "arrivalQuartile3DeltaLosSeconds": -3238.37256,
+    "arrivalQuartile4DeltaLosSeconds": -2051.67044,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261015,
+    "patientsLowerLosB": 53,
+    "bCompletingAfterLastA": 6,
+    "arrivalQuartile1DeltaLosSeconds": -341.7197199999983,
+    "arrivalQuartile2DeltaLosSeconds": -4357.846319999999,
+    "arrivalQuartile3DeltaLosSeconds": 4371.332600000001,
+    "arrivalQuartile4DeltaLosSeconds": -5325.345479999999,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261016,
+    "patientsLowerLosB": 57,
+    "bCompletingAfterLastA": 7,
+    "arrivalQuartile1DeltaLosSeconds": 38.72660000000127,
+    "arrivalQuartile2DeltaLosSeconds": 10138.815840000003,
+    "arrivalQuartile3DeltaLosSeconds": -7145.251199999999,
+    "arrivalQuartile4DeltaLosSeconds": -7489.928319999999,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261017,
+    "patientsLowerLosB": 52,
+    "bCompletingAfterLastA": 7,
+    "arrivalQuartile1DeltaLosSeconds": 4331.85652,
+    "arrivalQuartile2DeltaLosSeconds": 5005.059160000001,
+    "arrivalQuartile3DeltaLosSeconds": -2953.0276799999997,
+    "arrivalQuartile4DeltaLosSeconds": -8267.07308,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261018,
+    "patientsLowerLosB": 56,
+    "bCompletingAfterLastA": 5,
+    "arrivalQuartile1DeltaLosSeconds": 1083.5626799999998,
+    "arrivalQuartile2DeltaLosSeconds": 3275.4958,
+    "arrivalQuartile3DeltaLosSeconds": -1929.2652799999996,
+    "arrivalQuartile4DeltaLosSeconds": -6444.102,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261019,
+    "patientsLowerLosB": 58,
+    "bCompletingAfterLastA": 6,
+    "arrivalQuartile1DeltaLosSeconds": 6464.37572,
+    "arrivalQuartile2DeltaLosSeconds": 411.5612800000001,
+    "arrivalQuartile3DeltaLosSeconds": -1234.7426399999997,
+    "arrivalQuartile4DeltaLosSeconds": -7743.51312,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261020,
+    "patientsLowerLosB": 56,
+    "bCompletingAfterLastA": 6,
+    "arrivalQuartile1DeltaLosSeconds": 1893.7278799999995,
+    "arrivalQuartile2DeltaLosSeconds": 239.58087999999975,
+    "arrivalQuartile3DeltaLosSeconds": 164.53000000000014,
+    "arrivalQuartile4DeltaLosSeconds": -5055.99248,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261021,
+    "patientsLowerLosB": 53,
+    "bCompletingAfterLastA": 8,
+    "arrivalQuartile1DeltaLosSeconds": 555.921560000001,
+    "arrivalQuartile2DeltaLosSeconds": 5172.090520000001,
+    "arrivalQuartile3DeltaLosSeconds": -2654.756999999999,
+    "arrivalQuartile4DeltaLosSeconds": -8040.672239999999,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261022,
+    "patientsLowerLosB": 57,
+    "bCompletingAfterLastA": 7,
+    "arrivalQuartile1DeltaLosSeconds": -1075.2804399999993,
+    "arrivalQuartile2DeltaLosSeconds": 1108.4159999999995,
+    "arrivalQuartile3DeltaLosSeconds": 968.9187999999986,
+    "arrivalQuartile4DeltaLosSeconds": -4487.88432,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261023,
+    "patientsLowerLosB": 53,
+    "bCompletingAfterLastA": 4,
+    "arrivalQuartile1DeltaLosSeconds": 1073.2730800000004,
+    "arrivalQuartile2DeltaLosSeconds": -827.2604399999996,
+    "arrivalQuartile3DeltaLosSeconds": 1355.6850400000003,
+    "arrivalQuartile4DeltaLosSeconds": -6530.1338799999985,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261024,
+    "patientsLowerLosB": 55,
+    "bCompletingAfterLastA": 7,
+    "arrivalQuartile1DeltaLosSeconds": 1706.0118,
+    "arrivalQuartile2DeltaLosSeconds": -274.6149199999994,
+    "arrivalQuartile3DeltaLosSeconds": 1633.9940400000012,
+    "arrivalQuartile4DeltaLosSeconds": -4407.602599999998,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261025,
+    "patientsLowerLosB": 51,
+    "bCompletingAfterLastA": 5,
+    "arrivalQuartile1DeltaLosSeconds": 1168.4943599999992,
+    "arrivalQuartile2DeltaLosSeconds": 2674.1237999999994,
+    "arrivalQuartile3DeltaLosSeconds": -1532.6178400000003,
+    "arrivalQuartile4DeltaLosSeconds": -6087.53,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261026,
+    "patientsLowerLosB": 54,
+    "bCompletingAfterLastA": 5,
+    "arrivalQuartile1DeltaLosSeconds": -1343.5267199999998,
+    "arrivalQuartile2DeltaLosSeconds": 8937.5148,
+    "arrivalQuartile3DeltaLosSeconds": -4201.844639999999,
+    "arrivalQuartile4DeltaLosSeconds": -8465.02176,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261027,
+    "patientsLowerLosB": 59,
+    "bCompletingAfterLastA": 6,
+    "arrivalQuartile1DeltaLosSeconds": 4395.09436,
+    "arrivalQuartile2DeltaLosSeconds": 2132.5688,
+    "arrivalQuartile3DeltaLosSeconds": -4777.497719999999,
+    "arrivalQuartile4DeltaLosSeconds": -8467.257119999998,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261028,
+    "patientsLowerLosB": 57,
+    "bCompletingAfterLastA": 7,
+    "arrivalQuartile1DeltaLosSeconds": 3045.718119999999,
+    "arrivalQuartile2DeltaLosSeconds": 2449.8112799999985,
+    "arrivalQuartile3DeltaLosSeconds": -212.99732000000165,
+    "arrivalQuartile4DeltaLosSeconds": -11176.484360000002,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261029,
+    "patientsLowerLosB": 53,
+    "bCompletingAfterLastA": 6,
+    "arrivalQuartile1DeltaLosSeconds": 1937.21188,
+    "arrivalQuartile2DeltaLosSeconds": 443.5511200000003,
+    "arrivalQuartile3DeltaLosSeconds": 4315.925040000001,
+    "arrivalQuartile4DeltaLosSeconds": -11450.506399999998,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  },
+  {
+    "seed": 20261030,
+    "patientsLowerLosB": 52,
+    "bCompletingAfterLastA": 5,
+    "arrivalQuartile1DeltaLosSeconds": 1664.7993600000004,
+    "arrivalQuartile2DeltaLosSeconds": 3212.882240000001,
+    "arrivalQuartile3DeltaLosSeconds": 929.8446000000014,
+    "arrivalQuartile4DeltaLosSeconds": -7631.332999999999,
+    "lastServiceA": [
+      "SERVICE_D"
+    ],
+    "lastServiceB": [
+      "SERVICE_D"
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "status": "COMPLETE",
+  "atUtc": "2026-10-31T10:49:00.833367+00:00",
+  "priorFinalAudit": "2026-10-31T04:12:29.594126+00:00",
+  "previousManifestEntriesVerified": 95,
+  "requiredDeliverables": [
+    "README.md",
+    "executive-summary.md",
+    "final-research-report.md",
+    "thesis-ready-chapter.md",
+    "methodology.md",
+    "evidence-inventory.md",
+    "statistical-audit.md",
+    "limitations.md",
+    "production-implications.md",
+    "primary-effect-estimates.md",
+    "source-manifest.json"
+  ],
+  "figures": 14,
+  "figureFiles": 42,
+  "chapterSections": 12,
+  "explicitQuestions": 10,
+  "protectedFiles": 32504,
+  "protectedAuditStillValid": true,
+  "protectedRecheckMethod": "Compared recorded before/after hashes; all current protected files exist, have recorded sizes and no modification time after completed full hash audit. Did not repeat full protected hashing.",
+  "pa5LockHashesRechecked": 17,
+  "repositoryStatusUnchangedOutsidePa6": true,
+  "newSimulationRuns": 0,
+  "newPolicies": 0,
+  "commitOrPushExecuted": false,
+  "expensiveAnalysesRepeated": false,
+  "remainingIncompleteDeliverables": []
+}

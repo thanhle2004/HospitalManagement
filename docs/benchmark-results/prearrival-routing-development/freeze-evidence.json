@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "date": "2026-11-02",
+  "sourceLockSha256": "93323750b460e6523a378bd35248b19d58a4b8e0d5db154b0b4ef96370d7ac28",
+  "correctionScope": "Only two occurrences of the same inaccurate critical-value reference in existing analysis; formulas/methods/protocol unchanged. New files add independent qualification and gating.",
+  "evidence": [
+    {
+      "name": "reference-correction.json",
+      "sha256": "042a238db52c270699bef45274d0ea4e440c64fb4ef942a85d8649c1a271bafa"
+    },
+    {
+      "name": "numerical-reference-provenance.json",
+      "sha256": "1863bcf5d8b6827c5720d6e621c7dd1e75adc69b17dba79a3402ec19a68658d5"
+    },
+    {
+      "name": "statistics-self-check.json",
+      "sha256": "d07eca1319801a18404dac24e1e3ed415da1512fd77395d2b2c8609ffeaf26c7"
+    },
+    {
+      "name": "independent-statistical-requalification.json",
+      "sha256": "563f39a2722ecf340eb216ee198f3731b9e5d7e8b1053a984c3d76bdac404130"
+    },
+    {
+      "name": "resumption-preflight.json",
+      "sha256": "48a1cc4ffac0f06a70ca754e763ae12b96acbe2c1788a77484403c3f3b3344dd"
+    },
+    {
+      "name": "preflight-stop-manifest.json",
+      "sha256": "339ee9051bb13f324d4807c63f022302c23b0e6edae1fd85bf31b75f3e902eee"
+    }
+  ],
+  "developmentRunsAtFreeze": 0,
+  "holdoutInputs": 0,
+  "holdoutOutcomes": 0
+}

@@ -1,0 +1,9 @@
+{
+  "testsRun": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "success": true,
+  "independentPValueMethod": "Simpson integration of transformed Student-t tails, 8192 intervals",
+  "holmCheck": "Independent prefix maximum over sorted raw p-values"
+}

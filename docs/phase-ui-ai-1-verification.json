@@ -1,0 +1,1817 @@
+{
+  "verifiedAt": "2026-10-22T02:54:45.493Z",
+  "purpose": "Descriptive UI-AI-1 execution verification; deterministic repeats, not independent confirmation",
+  "policies": [
+    {
+      "policyId": "INITIAL_PPO",
+      "available": true,
+      "availability": "Ready for Inference",
+      "checkpointId": "artifacts/smoke-v1/model-final.zip",
+      "checkpointHash": "5ac1b64fb47b402a2ebf60635cd8bdf3c6e3c3050c7866779109ff16727f1862"
+    },
+    {
+      "policyId": "CANDIDATE_PPO",
+      "available": true,
+      "availability": "Ready for Inference",
+      "checkpointId": "artifacts/candidate-v2/model-final.zip",
+      "checkpointHash": "c868b497661864641730b2d3bcf627e694a42197df6e7ba25195aca1eecf9deb"
+    },
+    {
+      "policyId": "CANDIDATE_VALUE",
+      "available": true,
+      "availability": "Ready for Inference",
+      "checkpointId": "artifacts/counterfactual-learning-v1/candidate-value-model.pt",
+      "checkpointHash": "f787424f8ebfba494fab458846b3e398c0edc43df153a5b9070d6e77aff7fa6f"
+    },
+    {
+      "policyId": "RESIDUAL_WORKLOAD_ETA",
+      "available": true,
+      "availability": "Ready for Inference",
+      "checkpointId": null,
+      "checkpointHash": null
+    },
+    {
+      "policyId": "PROJECTED_WORKLOAD",
+      "available": true,
+      "availability": "Ready for Inference",
+      "checkpointId": null,
+      "checkpointHash": null
+    },
+    {
+      "policyId": "CONDITIONAL_RR_SYSTEM",
+      "available": true,
+      "availability": "Ready for Inference",
+      "checkpointId": null,
+      "checkpointHash": null
+    },
+    {
+      "policyId": "LOOKAHEAD_2",
+      "available": true,
+      "availability": "Ready for Inference",
+      "checkpointId": null,
+      "checkpointHash": null
+    },
+    {
+      "policyId": "LOOKAHEAD_3",
+      "available": true,
+      "availability": "Ready for Inference",
+      "checkpointId": null,
+      "checkpointHash": null
+    }
+  ],
+  "demonstrations": [
+    {
+      "policyId": "INITIAL_PPO",
+      "seed": 90000021,
+      "repeatDeterministic": true,
+      "scenarioHash": "c036599dd0f99a21457aacd918a9801766e878201187ecc5294ea72e07248cc4",
+      "results": [
+        {
+          "policyId": "SYSTEM",
+          "scenarioHash": "c036599dd0f99a21457aacd918a9801766e878201187ecc5294ea72e07248cc4",
+          "metrics": {
+            "averageWaitingTimeMs": 87800,
+            "p95WaitingTimeMs": 817000,
+            "maxWaitingTimeMs": 939000,
+            "averageLengthOfStayMs": 3009000,
+            "throughputPerSimHour": 3.9495337356006583,
+            "averageRoomUtilizationPct": 28.19528250137136,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 12.791100000002189,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 621000,
+              "utilizationPct": 17.032364234777837
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 562000,
+              "utilizationPct": 15.414152495885903
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1320000,
+              "utilizationPct": 36.20405924300603
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1305000,
+              "utilizationPct": 35.79264947888097
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 904000,
+              "utilizationPct": 24.794295117937466
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 869000,
+              "utilizationPct": 23.83433900164564
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 2044000,
+              "utilizationPct": 56.06143719144268
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1673000,
+              "utilizationPct": 45.88590235874931
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 3,
+              "busyTimeMs": 735000,
+              "utilizationPct": 20.159078442128358
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 1,
+              "busyTimeMs": 247000,
+              "utilizationPct": 6.774547449259462
+            }
+          ]
+        },
+        {
+          "policyId": "INITIAL_PPO",
+          "scenarioHash": "c036599dd0f99a21457aacd918a9801766e878201187ecc5294ea72e07248cc4",
+          "metrics": {
+            "averageWaitingTimeMs": 283100,
+            "p95WaitingTimeMs": 1206000,
+            "maxWaitingTimeMs": 1515000,
+            "averageLengthOfStayMs": 3985500,
+            "throughputPerSimHour": 2.704225352112676,
+            "averageRoomUtilizationPct": 19.305164319248824,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 190.25899999999092,
+          "inferenceLatencyMs": 6.587320001563057,
+          "totalInferenceMs": 131.74640003126115,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 4,
+              "busyTimeMs": 1183000,
+              "utilizationPct": 22.215962441314556
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 0,
+              "busyTimeMs": 0,
+              "utilizationPct": 0
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 4,
+              "busyTimeMs": 2625000,
+              "utilizationPct": 49.29577464788733
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 0,
+              "busyTimeMs": 0,
+              "utilizationPct": 0
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 0,
+              "busyTimeMs": 0,
+              "utilizationPct": 0
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 4,
+              "busyTimeMs": 1773000,
+              "utilizationPct": 33.29577464788732
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 4,
+              "busyTimeMs": 3717000,
+              "utilizationPct": 69.80281690140845
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 0,
+              "busyTimeMs": 0,
+              "utilizationPct": 0
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 0,
+              "busyTimeMs": 0,
+              "utilizationPct": 0
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 4,
+              "busyTimeMs": 982000,
+              "utilizationPct": 18.44131455399061
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "policyId": "CANDIDATE_PPO",
+      "seed": 90000022,
+      "repeatDeterministic": true,
+      "scenarioHash": "3242bbb06f57ce7fe8312f3c315962d8e74a053a1d34378a77532793860e6cb3",
+      "results": [
+        {
+          "policyId": "SYSTEM",
+          "scenarioHash": "3242bbb06f57ce7fe8312f3c315962d8e74a053a1d34378a77532793860e6cb3",
+          "metrics": {
+            "averageWaitingTimeMs": 76850,
+            "p95WaitingTimeMs": 697000,
+            "maxWaitingTimeMs": 840000,
+            "averageLengthOfStayMs": 2849250,
+            "throughputPerSimHour": 4.235294117647059,
+            "averageRoomUtilizationPct": 29,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 5.811300000001211,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 523000,
+              "utilizationPct": 15.38235294117647
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 664000,
+              "utilizationPct": 19.52941176470588
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1320000,
+              "utilizationPct": 38.82352941176471
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1329000,
+              "utilizationPct": 39.088235294117645
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 959000,
+              "utilizationPct": 28.205882352941174
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 710000,
+              "utilizationPct": 20.88235294117647
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1630000,
+              "utilizationPct": 47.94117647058824
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1795000,
+              "utilizationPct": 52.794117647058826
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 450000,
+              "utilizationPct": 13.23529411764706
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 480000,
+              "utilizationPct": 14.117647058823529
+            }
+          ]
+        },
+        {
+          "policyId": "CANDIDATE_PPO",
+          "scenarioHash": "3242bbb06f57ce7fe8312f3c315962d8e74a053a1d34378a77532793860e6cb3",
+          "metrics": {
+            "averageWaitingTimeMs": 34750,
+            "p95WaitingTimeMs": 345000,
+            "maxWaitingTimeMs": 350000,
+            "averageLengthOfStayMs": 2638750,
+            "throughputPerSimHour": 4.95697074010327,
+            "averageRoomUtilizationPct": 33.941480206540454,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 222.08989999999176,
+          "inferenceLatencyMs": 8.79252000595443,
+          "totalInferenceMs": 175.8504001190886,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 523000,
+              "utilizationPct": 18.00344234079174
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 664000,
+              "utilizationPct": 22.857142857142858
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1320000,
+              "utilizationPct": 45.438898450946645
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1329000,
+              "utilizationPct": 45.748709122203095
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 959000,
+              "utilizationPct": 33.01204819277108
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 710000,
+              "utilizationPct": 24.440619621342513
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1780000,
+              "utilizationPct": 61.2736660929432
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1645000,
+              "utilizationPct": 56.62650602409639
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 450000,
+              "utilizationPct": 15.49053356282272
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 480000,
+              "utilizationPct": 16.523235800344235
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "policyId": "CANDIDATE_VALUE",
+      "seed": 90000023,
+      "repeatDeterministic": true,
+      "scenarioHash": "ddc8a2a351f4be577d7e0f6afdd7565723b08ffa4bb9ff770c11c09dfa69ab8c",
+      "results": [
+        {
+          "policyId": "SYSTEM",
+          "scenarioHash": "ddc8a2a351f4be577d7e0f6afdd7565723b08ffa4bb9ff770c11c09dfa69ab8c",
+          "metrics": {
+            "averageWaitingTimeMs": 95050,
+            "p95WaitingTimeMs": 879000,
+            "maxWaitingTimeMs": 1022000,
+            "averageLengthOfStayMs": 2957250,
+            "throughputPerSimHour": 4.078164825828377,
+            "averageRoomUtilizationPct": 28.116680826961204,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 6.3444000000017695,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 565000,
+              "utilizationPct": 16.00113282356273
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 601000,
+              "utilizationPct": 17.020674030019826
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1256000,
+              "utilizationPct": 35.57065986972529
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1058000,
+              "utilizationPct": 29.96318323421127
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 788000,
+              "utilizationPct": 22.316624185783066
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 897000,
+              "utilizationPct": 25.403568394222596
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1835000,
+              "utilizationPct": 51.96828094024356
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1942000,
+              "utilizationPct": 54.99858397054659
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 3,
+              "busyTimeMs": 723000,
+              "utilizationPct": 20.475785896346643
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 1,
+              "busyTimeMs": 263000,
+              "utilizationPct": 7.448314924950439
+            }
+          ]
+        },
+        {
+          "policyId": "CANDIDATE_VALUE",
+          "scenarioHash": "ddc8a2a351f4be577d7e0f6afdd7565723b08ffa4bb9ff770c11c09dfa69ab8c",
+          "metrics": {
+            "averageWaitingTimeMs": 95050,
+            "p95WaitingTimeMs": 879000,
+            "maxWaitingTimeMs": 1022000,
+            "averageLengthOfStayMs": 2957250,
+            "throughputPerSimHour": 4.078164825828377,
+            "averageRoomUtilizationPct": 28.116680826961204,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 105.67789999998058,
+          "inferenceLatencyMs": 3.006470005493611,
+          "totalInferenceMs": 60.12940010987222,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 565000,
+              "utilizationPct": 16.00113282356273
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 601000,
+              "utilizationPct": 17.020674030019826
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1256000,
+              "utilizationPct": 35.57065986972529
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1058000,
+              "utilizationPct": 29.96318323421127
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 788000,
+              "utilizationPct": 22.316624185783066
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 897000,
+              "utilizationPct": 25.403568394222596
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1835000,
+              "utilizationPct": 51.96828094024356
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1942000,
+              "utilizationPct": 54.99858397054659
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 3,
+              "busyTimeMs": 723000,
+              "utilizationPct": 20.475785896346643
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 1,
+              "busyTimeMs": 263000,
+              "utilizationPct": 7.448314924950439
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "policyId": "RESIDUAL_WORKLOAD_ETA",
+      "seed": 90000024,
+      "repeatDeterministic": true,
+      "scenarioHash": "39263f1091596c9c86edc900974960b68e86b86cbb4b9f2abad5e9d25677fa32",
+      "results": [
+        {
+          "policyId": "SYSTEM",
+          "scenarioHash": "39263f1091596c9c86edc900974960b68e86b86cbb4b9f2abad5e9d25677fa32",
+          "metrics": {
+            "averageWaitingTimeMs": 83550,
+            "p95WaitingTimeMs": 754000,
+            "maxWaitingTimeMs": 917000,
+            "averageLengthOfStayMs": 2953500,
+            "throughputPerSimHour": 4.082789906436065,
+            "averageRoomUtilizationPct": 28.75815140345903,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 6.274600000004284,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 530000,
+              "utilizationPct": 15.026935072299406
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 623000,
+              "utilizationPct": 17.663736886872698
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1280000,
+              "utilizationPct": 36.29146583498724
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1180000,
+              "utilizationPct": 33.456195066628865
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 823000,
+              "utilizationPct": 23.334278423589453
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 887000,
+              "utilizationPct": 25.148851715338814
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1857000,
+              "utilizationPct": 52.65097816841509
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1990000,
+              "utilizationPct": 56.42188829033172
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 485000,
+              "utilizationPct": 13.751063226538134
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 488000,
+              "utilizationPct": 13.836121349588886
+            }
+          ]
+        },
+        {
+          "policyId": "RESIDUAL_WORKLOAD_ETA",
+          "scenarioHash": "39263f1091596c9c86edc900974960b68e86b86cbb4b9f2abad5e9d25677fa32",
+          "metrics": {
+            "averageWaitingTimeMs": 83550,
+            "p95WaitingTimeMs": 754000,
+            "maxWaitingTimeMs": 917000,
+            "averageLengthOfStayMs": 2953500,
+            "throughputPerSimHour": 4.082789906436065,
+            "averageRoomUtilizationPct": 28.75815140345903,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 37.84139999997569,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 530000,
+              "utilizationPct": 15.026935072299406
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 623000,
+              "utilizationPct": 17.663736886872698
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1280000,
+              "utilizationPct": 36.29146583498724
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1180000,
+              "utilizationPct": 33.456195066628865
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 823000,
+              "utilizationPct": 23.334278423589453
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 887000,
+              "utilizationPct": 25.148851715338814
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1857000,
+              "utilizationPct": 52.65097816841509
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1990000,
+              "utilizationPct": 56.42188829033172
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 485000,
+              "utilizationPct": 13.751063226538134
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 488000,
+              "utilizationPct": 13.836121349588886
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "policyId": "PROJECTED_WORKLOAD",
+      "seed": 90000025,
+      "repeatDeterministic": true,
+      "scenarioHash": "2199635d34f12942fe6d8002a5796f41074a5f1af1a411547faa106130b41247",
+      "results": [
+        {
+          "policyId": "SYSTEM",
+          "scenarioHash": "2199635d34f12942fe6d8002a5796f41074a5f1af1a411547faa106130b41247",
+          "metrics": {
+            "averageWaitingTimeMs": 67950,
+            "p95WaitingTimeMs": 616000,
+            "maxWaitingTimeMs": 743000,
+            "averageLengthOfStayMs": 2666750,
+            "throughputPerSimHour": 4.430769230769231,
+            "averageRoomUtilizationPct": 28.640000000000004,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 4.191200000001118,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 528000,
+              "utilizationPct": 16.246153846153845
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 558000,
+              "utilizationPct": 17.16923076923077
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 966000,
+              "utilizationPct": 29.723076923076924
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1117000,
+              "utilizationPct": 34.36923076923077
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 814000,
+              "utilizationPct": 25.046153846153846
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 877000,
+              "utilizationPct": 26.984615384615385
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1681000,
+              "utilizationPct": 51.723076923076924
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1773000,
+              "utilizationPct": 54.55384615384615
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 3,
+              "busyTimeMs": 743000,
+              "utilizationPct": 22.861538461538462
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 1,
+              "busyTimeMs": 251000,
+              "utilizationPct": 7.723076923076923
+            }
+          ]
+        },
+        {
+          "policyId": "PROJECTED_WORKLOAD",
+          "scenarioHash": "2199635d34f12942fe6d8002a5796f41074a5f1af1a411547faa106130b41247",
+          "metrics": {
+            "averageWaitingTimeMs": 67950,
+            "p95WaitingTimeMs": 288000,
+            "maxWaitingTimeMs": 296000,
+            "averageLengthOfStayMs": 2666750,
+            "throughputPerSimHour": 4.430769230769231,
+            "averageRoomUtilizationPct": 28.640000000000004,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 42.79889999999432,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 528000,
+              "utilizationPct": 16.246153846153845
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 558000,
+              "utilizationPct": 17.16923076923077
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 966000,
+              "utilizationPct": 29.723076923076924
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1117000,
+              "utilizationPct": 34.36923076923077
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 814000,
+              "utilizationPct": 25.046153846153846
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 877000,
+              "utilizationPct": 26.984615384615385
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1681000,
+              "utilizationPct": 51.723076923076924
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1773000,
+              "utilizationPct": 54.55384615384615
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 3,
+              "busyTimeMs": 743000,
+              "utilizationPct": 22.861538461538462
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 1,
+              "busyTimeMs": 251000,
+              "utilizationPct": 7.723076923076923
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "policyId": "CONDITIONAL_RR_SYSTEM",
+      "seed": 90000026,
+      "repeatDeterministic": true,
+      "scenarioHash": "34d2c28adff3e6587f2ce0aff7014e09ec7b4a12d267121c09e86e5d910309fd",
+      "results": [
+        {
+          "policyId": "SYSTEM",
+          "scenarioHash": "34d2c28adff3e6587f2ce0aff7014e09ec7b4a12d267121c09e86e5d910309fd",
+          "metrics": {
+            "averageWaitingTimeMs": 88550,
+            "p95WaitingTimeMs": 882000,
+            "maxWaitingTimeMs": 889000,
+            "averageLengthOfStayMs": 2893750,
+            "throughputPerSimHour": 4.235294117647059,
+            "averageRoomUtilizationPct": 28.835294117647056,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 8.48530000000028,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 507000,
+              "utilizationPct": 14.911764705882351
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 682000,
+              "utilizationPct": 20.058823529411764
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1199000,
+              "utilizationPct": 35.26470588235294
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1102000,
+              "utilizationPct": 32.41176470588235
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 946000,
+              "utilizationPct": 27.823529411764707
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 802000,
+              "utilizationPct": 23.588235294117645
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1781000,
+              "utilizationPct": 52.38235294117647
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1858000,
+              "utilizationPct": 54.64705882352941
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 436000,
+              "utilizationPct": 12.823529411764707
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 491000,
+              "utilizationPct": 14.441176470588236
+            }
+          ]
+        },
+        {
+          "policyId": "CONDITIONAL_RR_SYSTEM",
+          "scenarioHash": "34d2c28adff3e6587f2ce0aff7014e09ec7b4a12d267121c09e86e5d910309fd",
+          "metrics": {
+            "averageWaitingTimeMs": 88550,
+            "p95WaitingTimeMs": 882000,
+            "maxWaitingTimeMs": 889000,
+            "averageLengthOfStayMs": 2893750,
+            "throughputPerSimHour": 4.235294117647059,
+            "averageRoomUtilizationPct": 28.835294117647056,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 35.23420000000624,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 507000,
+              "utilizationPct": 14.911764705882351
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 682000,
+              "utilizationPct": 20.058823529411764
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1199000,
+              "utilizationPct": 35.26470588235294
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1102000,
+              "utilizationPct": 32.41176470588235
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 946000,
+              "utilizationPct": 27.823529411764707
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 802000,
+              "utilizationPct": 23.588235294117645
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1781000,
+              "utilizationPct": 52.38235294117647
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1858000,
+              "utilizationPct": 54.64705882352941
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 436000,
+              "utilizationPct": 12.823529411764707
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 491000,
+              "utilizationPct": 14.441176470588236
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "policyId": "LOOKAHEAD_2",
+      "seed": 90000027,
+      "repeatDeterministic": true,
+      "scenarioHash": "b246b9c18ff713266f0143a858b9854caeac702ed12bfad362c7d7e7f96efe14",
+      "results": [
+        {
+          "policyId": "SYSTEM",
+          "scenarioHash": "b246b9c18ff713266f0143a858b9854caeac702ed12bfad362c7d7e7f96efe14",
+          "metrics": {
+            "averageWaitingTimeMs": 89200,
+            "p95WaitingTimeMs": 885000,
+            "maxWaitingTimeMs": 899000,
+            "averageLengthOfStayMs": 3057750,
+            "throughputPerSimHour": 3.91304347826087,
+            "averageRoomUtilizationPct": 28.38858695652174,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 3.3945999999996275,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 630000,
+              "utilizationPct": 17.119565217391305
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 572000,
+              "utilizationPct": 15.543478260869565
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1228000,
+              "utilizationPct": 33.369565217391305
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1312000,
+              "utilizationPct": 35.65217391304348
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 985000,
+              "utilizationPct": 26.766304347826086
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 964000,
+              "utilizationPct": 26.195652173913043
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1860000,
+              "utilizationPct": 50.54347826086957
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1987000,
+              "utilizationPct": 53.9945652173913
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 423000,
+              "utilizationPct": 11.494565217391305
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 486000,
+              "utilizationPct": 13.206521739130434
+            }
+          ]
+        },
+        {
+          "policyId": "LOOKAHEAD_2",
+          "scenarioHash": "b246b9c18ff713266f0143a858b9854caeac702ed12bfad362c7d7e7f96efe14",
+          "metrics": {
+            "averageWaitingTimeMs": 89200,
+            "p95WaitingTimeMs": 885000,
+            "maxWaitingTimeMs": 899000,
+            "averageLengthOfStayMs": 3057750,
+            "throughputPerSimHour": 3.91304347826087,
+            "averageRoomUtilizationPct": 28.38858695652174,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 176.44939999998314,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 572000,
+              "utilizationPct": 15.543478260869565
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 630000,
+              "utilizationPct": 17.119565217391305
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1322000,
+              "utilizationPct": 35.923913043478265
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1218000,
+              "utilizationPct": 33.09782608695652
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 988000,
+              "utilizationPct": 26.847826086956523
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 961000,
+              "utilizationPct": 26.114130434782606
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1987000,
+              "utilizationPct": 53.9945652173913
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1860000,
+              "utilizationPct": 50.54347826086957
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 486000,
+              "utilizationPct": 13.206521739130434
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 2,
+              "busyTimeMs": 423000,
+              "utilizationPct": 11.494565217391305
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "policyId": "LOOKAHEAD_3",
+      "seed": 90000028,
+      "repeatDeterministic": true,
+      "scenarioHash": "6b03ec68bf73d9d0ab3cf8a1a7f84a4c7a9782937fd5df03da722b788fa7d297",
+      "results": [
+        {
+          "policyId": "SYSTEM",
+          "scenarioHash": "6b03ec68bf73d9d0ab3cf8a1a7f84a4c7a9782937fd5df03da722b788fa7d297",
+          "metrics": {
+            "averageWaitingTimeMs": 90950,
+            "p95WaitingTimeMs": 654000,
+            "maxWaitingTimeMs": 1037000,
+            "averageLengthOfStayMs": 2875000,
+            "throughputPerSimHour": 4.021223122032952,
+            "averageRoomUtilizationPct": 27.0343479475007,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 5.311099999991711,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 625000,
+              "utilizationPct": 17.4532253560458
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 559000,
+              "utilizationPct": 15.610164758447361
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1346000,
+              "utilizationPct": 37.58726612678023
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1171000,
+              "utilizationPct": 32.700363027087405
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 756000,
+              "utilizationPct": 21.111421390672998
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 694000,
+              "utilizationPct": 19.380061435353255
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1580000,
+              "utilizationPct": 44.12175370008378
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1978000,
+              "utilizationPct": 55.23596760681374
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 4,
+              "busyTimeMs": 972000,
+              "utilizationPct": 27.143256073722423
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 0,
+              "busyTimeMs": 0,
+              "utilizationPct": 0
+            }
+          ]
+        },
+        {
+          "policyId": "LOOKAHEAD_3",
+          "scenarioHash": "6b03ec68bf73d9d0ab3cf8a1a7f84a4c7a9782937fd5df03da722b788fa7d297",
+          "metrics": {
+            "averageWaitingTimeMs": 90950,
+            "p95WaitingTimeMs": 654000,
+            "maxWaitingTimeMs": 1037000,
+            "averageLengthOfStayMs": 2875000,
+            "throughputPerSimHour": 4.021223122032952,
+            "averageRoomUtilizationPct": 27.034347947500702,
+            "completedPatientCount": 4
+          },
+          "completedServiceWaitObservations": 20,
+          "invalidActions": 0,
+          "totalRuntimeMs": 127.08680000001914,
+          "inferenceLatencyMs": null,
+          "totalInferenceMs": null,
+          "decisions": 20,
+          "rooms": [
+            {
+              "roomId": "ROOM_A_1",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 559000,
+              "utilizationPct": 15.610164758447361
+            },
+            {
+              "roomId": "ROOM_A_2",
+              "serviceId": "SERVICE_A",
+              "patientsServed": 2,
+              "busyTimeMs": 625000,
+              "utilizationPct": 17.4532253560458
+            },
+            {
+              "roomId": "ROOM_B_1",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1346000,
+              "utilizationPct": 37.58726612678023
+            },
+            {
+              "roomId": "ROOM_B_2",
+              "serviceId": "SERVICE_B",
+              "patientsServed": 2,
+              "busyTimeMs": 1171000,
+              "utilizationPct": 32.700363027087405
+            },
+            {
+              "roomId": "ROOM_C_1",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 756000,
+              "utilizationPct": 21.111421390672998
+            },
+            {
+              "roomId": "ROOM_C_2",
+              "serviceId": "SERVICE_C",
+              "patientsServed": 2,
+              "busyTimeMs": 694000,
+              "utilizationPct": 19.380061435353255
+            },
+            {
+              "roomId": "ROOM_D_1",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1580000,
+              "utilizationPct": 44.12175370008378
+            },
+            {
+              "roomId": "ROOM_D_2",
+              "serviceId": "SERVICE_D",
+              "patientsServed": 2,
+              "busyTimeMs": 1978000,
+              "utilizationPct": 55.23596760681374
+            },
+            {
+              "roomId": "ROOM_E_1",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 3,
+              "busyTimeMs": 691000,
+              "utilizationPct": 19.296285953644233
+            },
+            {
+              "roomId": "ROOM_E_2",
+              "serviceId": "SERVICE_E",
+              "patientsServed": 1,
+              "busyTimeMs": 281000,
+              "utilizationPct": 7.846970120078191
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "asyncJob": {
+    "id": "227ed0ae-1a66-4bf5-848c-70ca26843508",
+    "status": "COMPLETED"
+  },
+  "cancellation": "PASS",
+  "concurrency": "PASS",
+  "checkpointHashesBefore": {
+    "INITIAL_PPO": "5ac1b64fb47b402a2ebf60635cd8bdf3c6e3c3050c7866779109ff16727f1862",
+    "CANDIDATE_PPO": "c868b497661864641730b2d3bcf627e694a42197df6e7ba25195aca1eecf9deb",
+    "CANDIDATE_VALUE": "f787424f8ebfba494fab458846b3e398c0edc43df153a5b9070d6e77aff7fa6f"
+  },
+  "checkpointHashesAfter": {
+    "INITIAL_PPO": "5ac1b64fb47b402a2ebf60635cd8bdf3c6e3c3050c7866779109ff16727f1862",
+    "CANDIDATE_PPO": "c868b497661864641730b2d3bcf627e694a42197df6e7ba25195aca1eecf9deb",
+    "CANDIDATE_VALUE": "f787424f8ebfba494fab458846b3e398c0edc43df153a5b9070d6e77aff7fa6f"
+  },
+  "noTraining": true,
+  "learnedAsyncJob": {
+    "id": "a2a58003-8efa-43a8-9e92-15062e8a3eb0",
+    "status": "COMPLETED",
+    "checkpointHash": "c868b497661864641730b2d3bcf627e694a42197df6e7ba25195aca1eecf9deb",
+    "results": [
+      {
+        "policyId": "SYSTEM",
+        "scenarioHash": "0b806c307db85a268c06415d9ab6ac354fc8d3a1d354e293b0ec3e78e6ce2684",
+        "metrics": {
+          "averageWaitingTimeMs": 52950,
+          "p95WaitingTimeMs": 411000,
+          "maxWaitingTimeMs": 648000,
+          "averageLengthOfStayMs": 2781500,
+          "throughputPerSimHour": 4.239034442154843,
+          "averageRoomUtilizationPct": 29.634972034147786,
+          "completedPatientCount": 4
+        },
+        "completedServiceWaitObservations": 20,
+        "invalidActions": 0,
+        "totalRuntimeMs": 18.854699999999866,
+        "inferenceLatencyMs": null,
+        "totalInferenceMs": null,
+        "decisions": 20,
+        "rooms": [
+          {
+            "roomId": "ROOM_A_1",
+            "serviceId": "SERVICE_A",
+            "patientsServed": 2,
+            "busyTimeMs": 582000,
+            "utilizationPct": 17.132764203709154
+          },
+          {
+            "roomId": "ROOM_A_2",
+            "serviceId": "SERVICE_A",
+            "patientsServed": 2,
+            "busyTimeMs": 594000,
+            "utilizationPct": 17.486017073888725
+          },
+          {
+            "roomId": "ROOM_B_1",
+            "serviceId": "SERVICE_B",
+            "patientsServed": 2,
+            "busyTimeMs": 1280000,
+            "utilizationPct": 37.68030615248749
+          },
+          {
+            "roomId": "ROOM_B_2",
+            "serviceId": "SERVICE_B",
+            "patientsServed": 2,
+            "busyTimeMs": 1076000,
+            "utilizationPct": 31.675007359434797
+          },
+          {
+            "roomId": "ROOM_C_1",
+            "serviceId": "SERVICE_C",
+            "patientsServed": 2,
+            "busyTimeMs": 794000,
+            "utilizationPct": 23.373564910214895
+          },
+          {
+            "roomId": "ROOM_C_2",
+            "serviceId": "SERVICE_C",
+            "patientsServed": 2,
+            "busyTimeMs": 922000,
+            "utilizationPct": 27.141595525463647
+          },
+          {
+            "roomId": "ROOM_D_1",
+            "serviceId": "SERVICE_D",
+            "patientsServed": 2,
+            "busyTimeMs": 1774000,
+            "utilizationPct": 52.22254930821313
+          },
+          {
+            "roomId": "ROOM_D_2",
+            "serviceId": "SERVICE_D",
+            "patientsServed": 2,
+            "busyTimeMs": 2086000,
+            "utilizationPct": 61.40712393288196
+          },
+          {
+            "roomId": "ROOM_E_1",
+            "serviceId": "SERVICE_E",
+            "patientsServed": 3,
+            "busyTimeMs": 703000,
+            "utilizationPct": 20.694730644686487
+          },
+          {
+            "roomId": "ROOM_E_2",
+            "serviceId": "SERVICE_E",
+            "patientsServed": 1,
+            "busyTimeMs": 256000,
+            "utilizationPct": 7.5360612304974985
+          }
+        ]
+      },
+      {
+        "policyId": "CANDIDATE_PPO",
+        "scenarioHash": "0b806c307db85a268c06415d9ab6ac354fc8d3a1d354e293b0ec3e78e6ce2684",
+        "metrics": {
+          "averageWaitingTimeMs": 4300,
+          "p95WaitingTimeMs": 0,
+          "maxWaitingTimeMs": 86000,
+          "averageLengthOfStayMs": 2538250,
+          "throughputPerSimHour": 5.079365079365079,
+          "averageRoomUtilizationPct": 35.50970017636684,
+          "completedPatientCount": 4
+        },
+        "completedServiceWaitObservations": 20,
+        "invalidActions": 0,
+        "totalRuntimeMs": 255.4444999999978,
+        "inferenceLatencyMs": 9.540939994622022,
+        "totalInferenceMs": 190.81879989244044,
+        "decisions": 20,
+        "rooms": [
+          {
+            "roomId": "ROOM_A_1",
+            "serviceId": "SERVICE_A",
+            "patientsServed": 2,
+            "busyTimeMs": 582000,
+            "utilizationPct": 20.529100529100532
+          },
+          {
+            "roomId": "ROOM_A_2",
+            "serviceId": "SERVICE_A",
+            "patientsServed": 2,
+            "busyTimeMs": 594000,
+            "utilizationPct": 20.952380952380953
+          },
+          {
+            "roomId": "ROOM_B_1",
+            "serviceId": "SERVICE_B",
+            "patientsServed": 2,
+            "busyTimeMs": 1235000,
+            "utilizationPct": 43.56261022927689
+          },
+          {
+            "roomId": "ROOM_B_2",
+            "serviceId": "SERVICE_B",
+            "patientsServed": 2,
+            "busyTimeMs": 1121000,
+            "utilizationPct": 39.54144620811287
+          },
+          {
+            "roomId": "ROOM_C_1",
+            "serviceId": "SERVICE_C",
+            "patientsServed": 2,
+            "busyTimeMs": 867000,
+            "utilizationPct": 30.582010582010582
+          },
+          {
+            "roomId": "ROOM_C_2",
+            "serviceId": "SERVICE_C",
+            "patientsServed": 2,
+            "busyTimeMs": 849000,
+            "utilizationPct": 29.947089947089943
+          },
+          {
+            "roomId": "ROOM_D_1",
+            "serviceId": "SERVICE_D",
+            "patientsServed": 2,
+            "busyTimeMs": 1824000,
+            "utilizationPct": 64.33862433862434
+          },
+          {
+            "roomId": "ROOM_D_2",
+            "serviceId": "SERVICE_D",
+            "patientsServed": 2,
+            "busyTimeMs": 2036000,
+            "utilizationPct": 71.81657848324515
+          },
+          {
+            "roomId": "ROOM_E_1",
+            "serviceId": "SERVICE_E",
+            "patientsServed": 3,
+            "busyTimeMs": 719000,
+            "utilizationPct": 25.361552028218693
+          },
+          {
+            "roomId": "ROOM_E_2",
+            "serviceId": "SERVICE_E",
+            "patientsServed": 1,
+            "busyTimeMs": 240000,
+            "utilizationPct": 8.465608465608465
+          }
+        ]
+      }
+    ]
+  },
+  "automatedChecks": {
+    "backendRegression": {
+      "tests": 482,
+      "status": "PASS",
+      "suites": 61
+    },
+    "focusedBackend": {
+      "tests": 36,
+      "status": "PASS",
+      "suites": 3
+    },
+    "python": {
+      "status": "PASS",
+      "tests": 48
+    },
+    "frontendUnit": {
+      "status": "PASS",
+      "tests": 5
+    },
+    "browser": {
+      "tests": 11,
+      "status": "PASS",
+      "scope": "UI contract fixtures plus existing benchmark regressions"
+    },
+    "typecheck": "PASS: frontend and backend",
+    "lint": "PASS: added frontend and backend code"
+  }
+}

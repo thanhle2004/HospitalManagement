@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": [
+    "SYSTEM: fixed-observation hidden-future mutation invariance",
+    "SHORTEST_QUEUE: fixed-observation hidden-future mutation invariance",
+    "ROUND_ROBIN: fixed-observation hidden-future mutation invariance",
+    "LEAST_UTILISED: fixed-observation hidden-future mutation invariance",
+    "RANDOM: fixed-observation hidden-future mutation invariance",
+    "B_PREARRIVAL: simultaneous-event fixture independently replayed",
+    "C_NO_COMMITMENTS: simultaneous-event fixture independently replayed",
+    "A_FIFO: simultaneous-event fixture independently replayed",
+    "Equal-time completions retain deterministic room/insertion order",
+    "Replay rejects duplicated active assignment, missing enqueue, wrong FIFO patient and invalid completion time"
+  ],
+  "additionalSmallInvocations": 14,
+  "cumulativeSmallInvocations": 89,
+  "pilotRunsUnchanged": 24,
+  "cpuSeconds": 0.031,
+  "wallSeconds": 0.153,
+  "peakRssBytes": 244387840
+}

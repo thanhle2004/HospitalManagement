@@ -1,0 +1,40 @@
+{
+  "numericalSources": [
+    "analysis/claims.json",
+    "analysis/unified-results.json",
+    "analysis/primary-metrics-summary.json",
+    "analysis/factor-summary.json",
+    "analysis/practical-significance.json",
+    "analysis/mechanism-summary.json"
+  ],
+  "tableIds": [
+    "inventory",
+    "holdout_counts",
+    "interval_counts",
+    "important600",
+    "practical600",
+    "capacity",
+    "measured600",
+    "factor600",
+    "appendix_losSeconds",
+    "appendix_p95LosSeconds",
+    "appendix_physicalWaitSeconds",
+    "appendix_p95PhysicalWaitSeconds",
+    "appendix_readyToServiceSeconds"
+  ],
+  "explicitQuestions": [
+    "Q1. What exactly changes?",
+    "Q2. Mean patient LOS?",
+    "Q3. Tail LOS and physical waiting?",
+    "Q4. Arrival intensity?",
+    "Q5. DAG workflow?",
+    "Q6. Profiles and delays?",
+    "Q7. Does the effect disappear below load one?",
+    "Q8. Which evidence is independently confirmed?",
+    "Q9. Remove accounting from production?",
+    "Q10. Contribution and limitation?"
+  ],
+  "externalCitationsInvented": false,
+  "formalClinicalEquivalenceClaimed": false,
+  "newCausalMediationClaimed": false
+}

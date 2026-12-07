@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "atUtc": "2026-10-31T04:09:24.192650+00:00",
+  "method": "Agent visual inspection of all fourteen PNG figures via four contact sheets; full-size checks of figures 3, 5, 12 and 14. Shared trend legends moved outside plotting regions to avoid hiding estimates.",
+  "checks": [
+    "Readable labels and units",
+    "Historical and holdout distinction",
+    "Uncertainty descriptions",
+    "No clipped content",
+    "No plotted interpolation",
+    "Practical margin caveat"
+  ],
+  "figures": [
+    {
+      "path": "charts/01-research-timeline.png",
+      "sha256": "83c3376f6e5aa773a3ad9cc5c5fd926e2adb763e75e1b70d59d0ae8341619203"
+    },
+    {
+      "path": "charts/02-policy-accounting.png",
+      "sha256": "abcde5f5beb0eebc6ac71ffa31e4cdb461718a63a9ef531870d24948a792c074"
+    },
+    {
+      "path": "charts/03-factor-matrix.png",
+      "sha256": "3343175cac844f85fa3c2ebf0be7ab072ad52fca0c1c94585e63df6970d7c8c4"
+    },
+    {
+      "path": "charts/04-mean-los.png",
+      "sha256": "675b0befd46d7eaf94df91e8dea7bf910bfa5a2dbc7088dee812af0f277004c3"
+    },
+    {
+      "path": "charts/05-p95-patient-los.png",
+      "sha256": "7fa69901fc81c9810a213963999f87f1bc71b71549308ab16380f2a24981b103"
+    },
+    {
+      "path": "charts/06-mean-physical-wait.png",
+      "sha256": "f8698976f11d18f83fbe58c7228aa2f5b7e087e58bc0038966d1353e46fc13ea"
+    },
+    {
+      "path": "charts/07-ready-to-service.png",
+      "sha256": "e0e243014bc16eaba0d549f4b1eb12cf075bac45b1b016c6ae6087a811f6948b"
+    },
+    {
+      "path": "charts/08-nominal-capacity.png",
+      "sha256": "9ea5b488b7e9e11227be1d29db75a36cc610393753ae8b87694d4a778bf29161"
+    },
+    {
+      "path": "charts/09-effect-size-heatmap.png",
+      "sha256": "bbe9f46cb597212e1050c14a0225c5514bbc1a0c99744d587fe6f545d97126cc"
+    },
+    {
+      "path": "charts/10-workflow-effects.png",
+      "sha256": "480b33e1401cc378ae3def70f475195a221d55d74e845a6e66a0a9d3f05ed439"
+    },
+    {
+      "path": "charts/11-delay-effects.png",
+      "sha256": "75bfa0241ffa1c7ee778877cdd075f398e649bfeaca0d3583683724a61d19dd7"
+    },
+    {
+      "path": "charts/12-practical-600s.png",
+      "sha256": "37adb986f9ebb660440f268e6b4c57b81055b106dcd9102a1bd4d7cf4ebd48f2"
+    },
+    {
+      "path": "charts/13-exploratory-holdout.png",
+      "sha256": "ed7f46683003eb0e9ebc1cfcbc77be0239151d92840f0150ccafba2f2194383b"
+    },
+    {
+      "path": "charts/14-evidence-summary.png",
+      "sha256": "1293ef98d63d7ec44f2f1b7336f5db6054070db0fd464f947fae6bc5ada9fa83"
+    }
+  ]
+}

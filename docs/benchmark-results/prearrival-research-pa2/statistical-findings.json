@@ -1,0 +1,34 @@
+[
+  {
+    "metric": "physicalWaitSeconds",
+    "unadjustedAFavored": 13,
+    "unadjustedBFavored": 5,
+    "holmAFavored": 13,
+    "holmBFavored": 5,
+    "holmInconclusive": 0
+  },
+  {
+    "metric": "p95PhysicalWaitSeconds",
+    "unadjustedAFavored": 11,
+    "unadjustedBFavored": 3,
+    "holmAFavored": 10,
+    "holmBFavored": 2,
+    "holmInconclusive": 6
+  },
+  {
+    "metric": "losSeconds",
+    "unadjustedAFavored": 13,
+    "unadjustedBFavored": 5,
+    "holmAFavored": 13,
+    "holmBFavored": 5,
+    "holmInconclusive": 0
+  },
+  {
+    "metric": "readyToServiceSeconds",
+    "unadjustedAFavored": 17,
+    "unadjustedBFavored": 1,
+    "holmAFavored": 17,
+    "holmBFavored": 1,
+    "holmInconclusive": 0
+  }
+]

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "trainingStarted": false,
+  "compatibility": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "torch": "2.14.1+cpu",
+    "stable_baselines3": "2.9.0",
+    "sb3_contrib": "2.9.0"
+  },
+  "gymnasiumChecker": "PASS",
+  "maskablePpoInterface": "PASS: native action_masks()",
+  "cases": [
+    {
+      "profile": "HOMOGENEOUS",
+      "workflow": "INDEPENDENT",
+      "runs": 3,
+      "startupMsMedian": 3.88569999995525,
+      "resetMsMedian": 432.07219999976587,
+      "stepMsMean": 0.4789250000158063,
+      "stepMsP50": 0.4166999999597465,
+      "stepMsP95": 0.7890650001627364,
+      "stepMsP99": 0.9792330002210291,
+      "episodeMsMedian": 49.882700000125624,
+      "decisionsPerSecond": 1811.7987961227423,
+      "peakChildRssBytes": 8978432
+    },
+    {
+      "profile": "HOMOGENEOUS",
+      "workflow": "SEQUENTIAL",
+      "runs": 3,
+      "startupMsMedian": 4.243400000177644,
+      "resetMsMedian": 511.52900000033696,
+      "stepMsMean": 0.4998973333294998,
+      "stepMsP50": 0.45379999983197195,
+      "stepMsP95": 0.7975450000230921,
+      "stepMsP99": 1.0957279998774518,
+      "episodeMsMedian": 59.95200000006662,
+      "decisionsPerSecond": 1731.743669611721,
+      "peakChildRssBytes": 8986624
+    },
+    {
+      "profile": "HOMOGENEOUS",
+      "workflow": "PARTIAL",
+      "runs": 3,
+      "startupMsMedian": 5.7576000003791705,
+      "resetMsMedian": 640.4124999999112,
+      "stepMsMean": 1.101429999988189,
+      "stepMsP50": 1.0292499998740823,
+      "stepMsP95": 1.7955900001425107,
+      "stepMsP99": 2.322922000253128,
+      "episodeMsMedian": 127.43640000007872,
+      "decisionsPerSecond": 781.0718179925882,
+      "peakChildRssBytes": 8982528
+    },
+    {
+      "profile": "HETEROGENEOUS",
+      "workflow": "INDEPENDENT",
+      "runs": 3,
+      "startupMsMedian": 5.811699999867415,
+      "resetMsMedian": 580.3550000000541,
+      "stepMsMean": 0.7926566666552995,
+      "stepMsP50": 0.7272500001818116,
+      "stepMsP95": 1.345934999812926,
+      "stepMsP99": 1.5516279999110312,
+      "episodeMsMedian": 88.69259999983115,
+      "decisionsPerSecond": 1089.8628225998739,
+      "peakChildRssBytes": 8978432
+    },
+    {
+      "profile": "HETEROGENEOUS",
+      "workflow": "SEQUENTIAL",
+      "runs": 3,
+      "startupMsMedian": 6.259900000259222,
+      "resetMsMedian": 539.0333000000282,
+      "stepMsMean": 0.8706256666603925,
+      "stepMsP50": 0.7796999998390675,
+      "stepMsP95": 1.527255000041805,
+      "stepMsP99": 1.903492999872469,
+      "episodeMsMedian": 96.58000000035827,
+      "decisionsPerSecond": 987.6907395425164,
+      "peakChildRssBytes": 9199616
+    },
+    {
+      "profile": "HETEROGENEOUS",
+      "workflow": "PARTIAL",
+      "runs": 3,
+      "startupMsMedian": 4.825800000162417,
+      "resetMsMedian": 527.6998999997886,
+      "stepMsMean": 0.7678900000109934,
+      "stepMsP50": 0.698699999929886,
+      "stepMsP95": 1.1947050001253956,
+      "stepMsP99": 1.3897390001829988,
+      "episodeMsMedian": 87.98150000029636,
+      "decisionsPerSecond": 1126.3933485708412,
+      "peakChildRssBytes": 8982528
+    }
+  ]
+}

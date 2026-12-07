@@ -1,0 +1,10 @@
+{
+  "runs": 1080,
+  "patients": 108000,
+  "rooms": 10800,
+  "positiveDurationStateIntervals": 1186892,
+  "pairedIntervalsIndependentlyVerified": 798,
+  "tCriticalDf29": 2.045229642132753,
+  "testsPassed": 3,
+  "newSimulations": 0
+}

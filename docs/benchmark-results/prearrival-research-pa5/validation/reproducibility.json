@@ -1,0 +1,11 @@
+{
+  "pythonVersion": "3.12.14",
+  "pythonExecutable": "C:\\Users\\Admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "nodeVersion": "v22.13.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "commands": "README.md",
+  "executionLock": "validation/execution-lock.json",
+  "holdoutLock": "lock-manifest.json",
+  "workers": 4,
+  "newPackagesInstalled": false
+}

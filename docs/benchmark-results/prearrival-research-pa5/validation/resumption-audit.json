@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "auditedAtUtc": "2026-10-30T08:11:37.198616+00:00",
+  "lockedFiles": 17,
+  "existingHoldoutRuns": 4320,
+  "expectedHoldoutRuns": 4320,
+  "missingRuns": 0,
+  "duplicates": 0,
+  "verifiedTraceHashes": 4320,
+  "validInputs": 2160,
+  "partialAtomicFiles": 0,
+  "simulationReruns": 0,
+  "action": "No simulation needed; workers and event verifier finished during interruption"
+}

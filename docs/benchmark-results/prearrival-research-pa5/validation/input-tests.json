@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "intervalInputsChecked": 72,
+  "holdoutInputsGenerated": 0,
+  "fixtureSeed": 1730099001,
+  "exactCrossIntervalSamples": true
+}

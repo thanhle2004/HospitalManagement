@@ -1,0 +1,1358 @@
+{
+  "checkedTraces": 24,
+  "newSimulations": 0,
+  "developmentRuns": 0,
+  "holdoutInputs": 0,
+  "holdoutRuns": 0,
+  "summary": [
+    {
+      "file": "0-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.6512046331949448,
+        "meanWithinServiceQueueImbalance": 0.6868191701452009,
+        "roomIdleWithCommitmentsMs": [
+          522564,
+          414525,
+          469620,
+          569762,
+          467594,
+          541067,
+          628390,
+          492880,
+          643363,
+          595660
+        ],
+        "meanAssignmentToCheckinSeconds": 597.6239320000001,
+        "drainAfterLastArrivalSeconds": 14950.62,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "0-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.6512046331949448,
+        "meanWithinServiceQueueImbalance": 0.6868191701452009,
+        "roomIdleWithCommitmentsMs": [
+          522564,
+          414525,
+          469620,
+          569762,
+          467594,
+          541067,
+          628390,
+          492880,
+          643363,
+          595660
+        ],
+        "meanAssignmentToCheckinSeconds": 597.6239320000001,
+        "drainAfterLastArrivalSeconds": 14950.62,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "1-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.8872862880272754,
+        "meanWithinServiceQueueImbalance": 0.741182486547299,
+        "roomIdleWithCommitmentsMs": [
+          1249504,
+          1783855,
+          767858,
+          410587,
+          8063710,
+          9344015,
+          882485,
+          528132,
+          22904966,
+          14802393
+        ],
+        "meanAssignmentToCheckinSeconds": 597.561508,
+        "drainAfterLastArrivalSeconds": 36515.337,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "1-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.8872862880272754,
+        "meanWithinServiceQueueImbalance": 0.741182486547299,
+        "roomIdleWithCommitmentsMs": [
+          1249504,
+          1783855,
+          767858,
+          410587,
+          8063710,
+          9344015,
+          882485,
+          528132,
+          22904966,
+          14802393
+        ],
+        "meanAssignmentToCheckinSeconds": 597.561508,
+        "drainAfterLastArrivalSeconds": 36515.337,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "10-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 3200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 0.4078213610586011,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 15938,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "10-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 3200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 0.4078213610586011,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 15938,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "11-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.09456178892334843,
+        "meanWithinServiceQueueImbalance": 0.34671416542685146,
+        "roomIdleWithCommitmentsMs": [
+          171076,
+          158267,
+          50389,
+          99347,
+          57810,
+          132436,
+          94463,
+          93040,
+          3907599,
+          582840
+        ],
+        "meanAssignmentToCheckinSeconds": 45.19565,
+        "drainAfterLastArrivalSeconds": 32845.28,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "11-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.09456178892334843,
+        "meanWithinServiceQueueImbalance": 0.34671416542685146,
+        "roomIdleWithCommitmentsMs": [
+          171076,
+          158267,
+          50389,
+          99347,
+          57810,
+          132436,
+          94463,
+          93040,
+          3907599,
+          582840
+        ],
+        "meanAssignmentToCheckinSeconds": 45.19565,
+        "drainAfterLastArrivalSeconds": 32845.28,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "2-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.5998322596828356,
+        "meanWithinServiceQueueImbalance": 0.04721598624288627,
+        "roomIdleWithCommitmentsMs": [
+          19561556,
+          21264577,
+          18571266,
+          18328004,
+          19939868,
+          21785693,
+          18128562,
+          19009494,
+          21723905,
+          21731800
+        ],
+        "meanAssignmentToCheckinSeconds": 604.197498,
+        "drainAfterLastArrivalSeconds": 5123.21,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "2-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.5998322596828356,
+        "meanWithinServiceQueueImbalance": 0.04721598624288627,
+        "roomIdleWithCommitmentsMs": [
+          19561556,
+          21264577,
+          18571266,
+          18328004,
+          19939868,
+          21785693,
+          18128562,
+          19009494,
+          21723905,
+          21731800
+        ],
+        "meanAssignmentToCheckinSeconds": 604.197498,
+        "drainAfterLastArrivalSeconds": 5123.21,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "3-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.8543674852793117,
+        "meanWithinServiceQueueImbalance": 0.34717607451277194,
+        "roomIdleWithCommitmentsMs": [
+          17525399,
+          18789227,
+          11829023,
+          10942591,
+          14586242,
+          14689082,
+          7257741,
+          5529944,
+          18538713,
+          17943047
+        ],
+        "meanAssignmentToCheckinSeconds": 614.091516,
+        "drainAfterLastArrivalSeconds": 7599.413,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "3-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.8543674852793117,
+        "meanWithinServiceQueueImbalance": 0.34717607451277194,
+        "roomIdleWithCommitmentsMs": [
+          17525399,
+          18789227,
+          11829023,
+          10942591,
+          14586242,
+          14689082,
+          7257741,
+          5529944,
+          18538713,
+          17943047
+        ],
+        "meanAssignmentToCheckinSeconds": 614.091516,
+        "drainAfterLastArrivalSeconds": 7599.413,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "4-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.9379654974177323,
+        "meanWithinServiceQueueImbalance": 2.6723837855700747,
+        "roomIdleWithCommitmentsMs": [
+          395917,
+          399959,
+          538589,
+          4233841,
+          1788883,
+          3003988,
+          2838310,
+          3406478,
+          3002093,
+          3906156
+        ],
+        "meanAssignmentToCheckinSeconds": 595.562786,
+        "drainAfterLastArrivalSeconds": 21266.595,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "4-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0.9379654974177323,
+        "meanWithinServiceQueueImbalance": 2.6723837855700747,
+        "roomIdleWithCommitmentsMs": [
+          395917,
+          399959,
+          538589,
+          4233841,
+          1788883,
+          3003988,
+          2838310,
+          3406478,
+          3002093,
+          3906156
+        ],
+        "meanAssignmentToCheckinSeconds": 595.562786,
+        "drainAfterLastArrivalSeconds": 21266.595,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "5-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 3200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 0.004858562566983859,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 2182,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "5-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 0.004858562566983859,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 2182,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "6-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 3200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 0,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 1405,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "6-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 0,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 1405,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "7-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 3200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 0.3207791092213203,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 31716,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "7-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 0.3207791092213203,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 31716,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "8-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 3200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 4.231209041694368,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 20068,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "8-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 4.231209041694368,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 20068,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 300,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "9-left.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 3200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 0.2061771414090218,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 3736,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    },
+    {
+      "file": "9-right.json.gz",
+      "verification": {
+        "completeVisits": 100,
+        "serviceRecords": 500,
+        "checkedEvents": 4200,
+        "metricsMatched": true,
+        "invariantsPassed": true
+      },
+      "diagnostics": {
+        "meanWithinServiceCommitmentImbalance": 0,
+        "meanWithinServiceQueueImbalance": 0.2061771414090218,
+        "roomIdleWithCommitmentsMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "meanAssignmentToCheckinSeconds": 0,
+        "drainAfterLastArrivalSeconds": 3736,
+        "nominalServiceLoad": [
+          {
+            "service": "SERVICE_A",
+            "expectedSeconds": 300,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_B",
+            "expectedSeconds": 600,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_C",
+            "expectedSeconds": 420,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_D",
+            "expectedSeconds": 900,
+            "rooms": 2
+          },
+          {
+            "service": "SERVICE_E",
+            "expectedSeconds": 240,
+            "rooms": 2
+          }
+        ],
+        "interpretation": "Two-room imbalance is time-weighted absolute count difference; more-room extension is twice mean absolute deviation. Idle with commitments is not necessarily avoidable under binding assignments."
+      }
+    }
+  ],
+  "protected": {
+    "filesChecked": 32316,
+    "bytesChecked": 1471831811,
+    "changed": []
+  }
+}

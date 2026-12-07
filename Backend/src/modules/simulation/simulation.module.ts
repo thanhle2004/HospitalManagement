@@ -22,6 +22,8 @@ import { SimulationRoomLeasesRepository } from './repositories/simulation-room-l
 import { SimulationEnabledGuard } from './simulation-enabled.guard';
 import { BenchmarkController } from './benchmark/benchmark.controller';
 import { BenchmarkService } from './benchmark/benchmark.service';
+import { AiRoutingLabController } from './ai-routing-lab/lab.controller';
+import { AiRoutingLabService } from './ai-routing-lab/lab.service';
 
 // [Simulator Phase 0-4] Phase 4 thêm: metrics/assertions (DB-touching qua
 // SimulationAssertionsRunner — logic THUẦN của assertions nằm ở
@@ -42,7 +44,7 @@ import { BenchmarkService } from './benchmark/benchmark.service';
     DoctorModule, // DoctorService — DoctorSimulator giả lập khám bệnh
     RoutingModule, // [Phase 4] RoutingDecisionsRepository — A10
   ],
-  controllers: [SimulationController, BenchmarkController],
+  controllers: [SimulationController, BenchmarkController, AiRoutingLabController],
   providers: [
     SimulationRunsRepository,
     SimulationFixturesService,
@@ -55,6 +57,7 @@ import { BenchmarkService } from './benchmark/benchmark.service';
     SimulationRoomLeasesRepository,
     SimulationEnabledGuard,
     BenchmarkService,
+    AiRoutingLabService,
   ],
   exports: [
     SimulationRunsRepository,

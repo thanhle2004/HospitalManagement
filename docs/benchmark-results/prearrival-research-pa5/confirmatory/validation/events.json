@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "runs": 4320,
+  "events": 20304000,
+  "visits": 432000,
+  "steps": 2160000,
+  "independentQueueP95": true,
+  "independentSelectors": true,
+  "sequentialStepDivergence": 0
+}
