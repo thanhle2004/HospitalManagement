@@ -1,6 +1,7 @@
 import type { VisitStatus, VisitStepStatus } from "./types";
 
 export const visitStatusLabel: Record<VisitStatus, string> = {
+  SUSPENDED: "Tạm dừng — quá hạn check-in",
   CREATED: "Đã tạo",
   WAITING: "Đang chờ",
   IN_PROGRESS: "Đang khám",

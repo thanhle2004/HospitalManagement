@@ -29,6 +29,7 @@ const STATUS_LABEL: Record<AssignmentStatus, string> = {
   IN_PROGRESS: "Đang khám",
   COMPLETED: "Hoàn thành",
   CANCELLED: "Đã huỷ",
+  EXPIRED: "Quá hạn check-in",
 };
 
 const STATUS_BADGE: Record<
@@ -40,6 +41,7 @@ const STATUS_BADGE: Record<
   IN_PROGRESS: "success",
   COMPLETED: "success",
   CANCELLED: "destructive",
+  EXPIRED: "warning",
 };
 
 interface QueueRoomGroup {

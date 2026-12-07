@@ -1,5 +1,5 @@
 export type QueueEntrySource = "AUTO_CHECKIN" | "MANUAL_ADMIN";
-export type AssignmentStatus = "WAITING" | "CHECKED_IN" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
+export type AssignmentStatus = "EXPIRED" | "WAITING" | "CHECKED_IN" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
 
 export interface AdminQueueEntry {
   queueEntryId: number;

@@ -4,7 +4,7 @@ export type PatientService = ClinicService;
 export type PatientServiceDetail = ClinicServiceDetail;
 
 export type VisitStatus =
-  | "CREATED"
+  | "SUSPENDED" | "CREATED"
   | "WAITING"
   | "IN_PROGRESS"
   | "COMPLETED"

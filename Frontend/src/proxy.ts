@@ -7,7 +7,7 @@ import {
 
 export function proxy(request: NextRequest): NextResponse {
   if (request.nextUrl.pathname.startsWith("/patient")) {
-    if (request.nextUrl.pathname === "/patient/login") {
+    if (["/patient/login", "/patient/manifest.webmanifest"].includes(request.nextUrl.pathname)) {
       return NextResponse.next();
     }
 

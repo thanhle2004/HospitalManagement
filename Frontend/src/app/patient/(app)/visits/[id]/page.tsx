@@ -1,6 +1,7 @@
 "use client";
 
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
+import { VisitLifecycle, useVisitLifecycle } from "@/features/patient-portal/components/visit-lifecycle";
 import { Check, CheckCircle2, CircleDashed, Clock3, DoorOpen, Info, LockKeyhole, MapPin, RefreshCw, Stethoscope, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PatientPageHeader } from "@/features/patient-portal/components/patient-page-header";
@@ -41,6 +42,14 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
   const { id } = use(params);
   const [selectedStepId, setSelectedStepId] = useState<number | null>(null);
   const visit = usePatientVisit(id);
+  const lifecycle = useVisitLifecycle(id);
+  const [clock, setClock] = useState(0);
+  useEffect(() => {
+    const tick = () => setClock(Date.now());
+    tick();
+    const timer = setInterval(tick, 1_000);
+    return () => clearInterval(timer);
+  }, []);
 
   if (visit.isLoading) return <PatientState variant="loading" description="Đang cập nhật tiến trình lượt khám." />;
   if (visit.isError || !visit.data) {
@@ -58,6 +67,15 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
     activeSteps.find((step) => step.id === selectedStepId) ?? findCurrentStep(orderedSteps);
   const completedCount = orderedSteps.filter((step) => ["COMPLETED", "SKIPPED"].includes(step.status)).length;
   const progress = orderedSteps.length > 0 ? Math.round((completedCount / orderedSteps.length) * 100) : 0;
+  const assignment = lifecycle.data?.currentAssignment;
+  const serverNow = lifecycle.data ? Date.parse(lifecycle.data.serverTime) + Math.max(0, clock - lifecycle.dataUpdatedAt) : clock;
+  const showQr = currentStep?.status === "ASSIGNED" && assignment?.visitStepId === currentStep.id &&
+    assignment.status === "WAITING" && assignment.qrAvailable && !assignment.deadlineElapsed &&
+    assignment.qrExpiresAt === currentStep.assignment?.qrExpiresAt &&
+    (!assignment.checkInDeadlineAt || Date.parse(assignment.checkInDeadlineAt) > serverNow) &&
+    !!currentStep.assignment?.qrExpiresAt && Date.parse(currentStep.assignment.qrExpiresAt) > serverNow &&
+    clock - visit.dataUpdatedAt < 15_000 && clock - lifecycle.dataUpdatedAt < 15_000 &&
+    !visit.isError && !lifecycle.isError && typeof navigator !== "undefined" && navigator.onLine;
   return (
     <div>
       <PatientPageHeader title="Chi tiết lượt khám" description={`Mã lượt ${shortVisitId(visit.data.id)}`} backHref="/patient/visits" />
@@ -85,7 +103,13 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
         </div>
       </section>
 
-      {visit.data.status === "COMPLETED" ? (
+      <VisitLifecycle id={id} />
+      {visit.data.status === "SUSPENDED" || visit.data.status === "CANCELLED" ? (
+        <section className="mt-5 rounded-3xl border border-orange-200 bg-orange-50 p-5">
+          <h2 className="text-sm font-bold text-orange-950">{visit.data.status === "SUSPENDED" ? "Lượt khám đang tạm dừng" : "Lượt khám đã huỷ"}</h2>
+          <p className="mt-1 text-xs leading-5 text-orange-800">{visit.data.status === "SUSPENDED" ? "Bạn đã quá hạn check-in. Chọn tiếp tục khi được phép hoặc liên hệ điều dưỡng." : "Các bước khám đã hoàn thành được giữ lại trong lịch sử."}</p>
+        </section>
+      ) : visit.data.status === "COMPLETED" ? (
         <section className="mt-5 flex items-start gap-3 rounded-3xl border border-emerald-200 bg-emerald-50 p-5">
           <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white text-emerald-700 shadow-sm"><CheckCircle2 className="size-5" /></span>
           <div>
@@ -147,15 +171,15 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
             )}
           </div>
 
-          {currentStep.assignment?.qrToken ? (
+          {showQr && currentStep.assignment?.qrToken ? (
             <div className="border-t border-white/10 bg-white p-5 text-center text-slate-900">
               <div className="mx-auto w-fit rounded-3xl border border-slate-100 bg-white p-2 shadow-sm">
-                <PatientQrCode token={currentStep.assignment.qrToken} />
+                <PatientQrCode key={currentStep.assignment.qrToken} token={currentStep.assignment.qrToken} />
               </div>
               <p className="mt-3 text-sm font-semibold">Quét mã để check-in</p>
               {currentStep.assignment.qrExpiresAt ? <p className="mt-1 text-xs text-slate-500">Có hiệu lực đến {formatDateTime(currentStep.assignment.qrExpiresAt)}</p> : null}
             </div>
-          ) : null}
+          ) : currentStep.status === "ASSIGNED" ? <p role="status" className="bg-white p-4 text-center text-sm text-slate-700">Mã QR chưa khả dụng hoặc đã hết hạn. Giữ kết nối để cập nhật trạng thái.</p> : null}
         </section>
         </>
       ) : (
@@ -185,14 +209,14 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
               return (
                 <li key={step.id} className={cn("rounded-2xl border bg-white p-4", isCurrent ? "border-sky-300 ring-2 ring-sky-100" : "border-slate-200/80")}>
                   <div className="flex items-start gap-3">
-                    <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl border", stepTone(step.status))}><Icon className={cn("size-4", step.status === "READY" && "animate-spin")} /></span>
+                    <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl border", stepTone(step.status))}><Icon className={cn("size-4", step.status === "READY" && visit.data.status !== "SUSPENDED" && "animate-spin")} /></span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <p className="text-[11px] font-medium text-slate-400">Bước {index + 1}</p>
                           <h3 className="mt-0.5 text-sm font-semibold text-slate-900">{step.roomType.name}</h3>
                         </div>
-                        <span className="shrink-0 text-[11px] font-medium text-slate-500">{visitStepStatusLabel[step.status]}</span>
+                        <span className="shrink-0 text-[11px] font-medium text-slate-500">{visit.data.status === "SUSPENDED" && step.status === "READY" ? "Tạm dừng" : visitStepStatusLabel[step.status]}</span>
                       </div>
                       {step.assignment ? <p className="mt-2 text-xs text-slate-500">Phòng {step.assignment.room.roomNumber} · {step.assignment.room.name}</p> : null}
                       {step.isOptional ? <p className="mt-2 text-[10px] font-medium text-amber-700">Bước tuỳ chọn</p> : null}

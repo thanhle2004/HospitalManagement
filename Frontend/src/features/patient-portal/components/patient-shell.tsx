@@ -49,7 +49,7 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="min-h-[calc(100dvh-8rem)] px-4 pb-28 pt-5 sm:px-6">{children}</main>
+        <main className="min-h-[calc(100dvh-8rem)] px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-5 sm:px-6">{children}</main>
 
         <nav
           className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-xl border-t border-slate-200/80 bg-white/95 px-2 pt-2 shadow-[0_-8px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl"

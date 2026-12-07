@@ -140,6 +140,8 @@ export function isSameOriginMutation(request: Request): boolean {
 
 export function copyBackendResponse(response: Response): Response {
   const headers = new Headers();
+  const cacheControl = response.headers.get("cache-control");
+  if (cacheControl) headers.set("Cache-Control", cacheControl);
   const contentType = response.headers.get("content-type");
   const requestId = response.headers.get("x-request-id");
   if (contentType) headers.set("Content-Type", contentType);

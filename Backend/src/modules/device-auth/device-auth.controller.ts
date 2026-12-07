@@ -5,6 +5,9 @@ import {
   HttpStatus,
   Post,
   Req,
+  Get,
+  Header,
+  UseGuards,
 } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { DeviceAuthService } from './device-auth.service';
@@ -14,11 +17,21 @@ import { Public } from '../../common/decorators/public.decorator';
 import type { Request } from 'express';
 import { AuthRateLimitService } from '../../common/security/auth-rate-limit.service';
 import { getClientAddress } from '../../common/http/client-address.util';
+import { DeviceJwtAuthGuard } from './guards/device-jwt-auth.guard';
+import { CurrentDevice } from './decorators/current-device.decorator';
+import { DeviceJwtPayload } from './interfaces/device-jwt-payload.interface';
 
 @ApiTags('Device Auth')
 @Public() // Toàn bộ controller này bỏ qua JwtAuthGuard (Staff, global)
 @Controller('device-auth')
 export class DeviceAuthController {
+  @Get('me')
+  @UseGuards(DeviceJwtAuthGuard)
+  @Header('Cache-Control', 'no-store')
+  me(@CurrentDevice() device: DeviceJwtPayload) {
+    return this.deviceAuthService.identity(device.sub);
+  }
+
   constructor(
     private readonly deviceAuthService: DeviceAuthService,
     private readonly rateLimit: AuthRateLimitService,

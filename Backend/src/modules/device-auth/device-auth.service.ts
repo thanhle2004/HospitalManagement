@@ -14,6 +14,17 @@ import { DeviceJwtPayload } from './interfaces/device-jwt-payload.interface';
 
 @Injectable()
 export class DeviceAuthService {
+  async identity(id: string) {
+    const device = await this.devicesRepository.findById(id);
+    if (!device || device.status !== DeviceStatus.ACTIVE) {
+      throw new UnauthorizedException('Phiên thiết bị không còn hiệu lực');
+    }
+    return {
+      id: device.id, code: device.code, name: device.name,
+      room: { id: device.room.id, roomNumber: device.room.roomNumber, name: device.room.name },
+    };
+  }
+
   constructor(
     private readonly devicesRepository: DevicesRepository,
     private readonly jwtService: JwtService,

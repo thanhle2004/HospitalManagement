@@ -5,6 +5,7 @@ import { formatDateTime, shortVisitId, visitStatusLabel } from "../format";
 import type { PatientVisit, VisitStatus } from "../types";
 
 const statusStyles: Record<VisitStatus, string> = {
+  SUSPENDED: "bg-orange-100 text-orange-800",
   CREATED: "bg-slate-100 text-slate-700",
   WAITING: "bg-amber-100 text-amber-800",
   IN_PROGRESS: "bg-sky-100 text-sky-800",

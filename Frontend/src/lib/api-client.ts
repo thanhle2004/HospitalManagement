@@ -13,6 +13,7 @@ export class ApiError extends Error {
   constructor(
     public readonly statusCode: number,
     message: string,
+    public readonly code?: string,
   ) {
     super(message);
     this.name = "ApiError";
@@ -24,6 +25,7 @@ interface ApiEnvelope<T> {
   statusCode: number;
   data?: T;
   message?: string | string[];
+  code?: string;
 }
 
 function toMessage(message: string | string[] | undefined, fallback: string): string {
@@ -61,7 +63,7 @@ export async function envelopeFetch<T>(
     ) {
       useAuthStore.getState().clearAuth();
     }
-    throw new ApiError(body.statusCode ?? response.status, toMessage(body.message, "Có lỗi xảy ra"));
+    throw new ApiError(body.statusCode ?? response.status, toMessage(body.message, "Có lỗi xảy ra"), body.code);
   }
 
   return body.data as T;

@@ -1,7 +1,7 @@
 import type { DoctorAssignment } from "@/features/doctor-assignments/types";
 
 export type AssignmentStatus =
-  | "WAITING"
+  | "EXPIRED" | "WAITING"
   | "CHECKED_IN"
   | "IN_PROGRESS"
   | "COMPLETED"
