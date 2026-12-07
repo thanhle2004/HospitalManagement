@@ -34,3 +34,33 @@ Thumbs.db
 # Python generated files
 **/__pycache__/
 *.py[cod]
+.venv-ai-lab/
+
+# Private authentication material, local database exports and TLS files
+**/*service-account*.json
+**/*serviceAccount*.json
+**/firebase-adminsdk*.json
+**/*firebase-adminsdk*.json
+**/private-demo-accounts*.json
+**/private-inventory*.json
+**/pre-reset-*.sql
+**/*backup*.sql
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Disposable browser profiles may contain cookies, sessions and cached responses
+**/installability-profile/
+**/browser-profile/
+**/browser-profiles/
+**/edge-profile*/
+**/chrome-profile*/
+**/chromium-profile*/
+**/trace.zip
+**/.last-run.json
+**/storage-state*.json
+**/storageState*.json
+**/cookies*.json
