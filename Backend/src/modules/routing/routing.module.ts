@@ -11,7 +11,7 @@ import { RoomTypesModule } from '../room-types/room-types.module';
 
 @Module({
   imports: [
-    VisitsModule, // VisitStepsRepository, RoutingQueueRepository, VisitsRepository (Phase 3: tra simulationRunId)
+    VisitsModule, // VisitStepsRepository, RoutingQueueRepository, VisitsRepository (tra simulationRunId)
     RoomsModule, // RoomsRepository.findActiveByRoomType
     RoomTypesModule, // RoomTypesRepository (avgProcessTime)
   ],
@@ -20,8 +20,8 @@ import { RoomTypesModule } from '../room-types/room-types.module';
     RoutingEngineService,
     VisitAssignmentsRepository,
     VisitTokensRepository,
-    RoutingDecisionsRepository, // [Phase 3] Routing Decision Log — bảng production, xem docs/simulator-architecture.md §6
-    RoutingStrategyRegistry, // [Phase 3] xem docs/simulator-architecture.md §5.1
+    RoutingDecisionsRepository, // Routing Decision Log — bảng production, xem thiết kế simulator §6
+    RoutingStrategyRegistry, // xem thiết kế simulator §5.1
   ],
   exports: [VisitAssignmentsRepository, VisitTokensRepository, RoutingDecisionsRepository],
 })

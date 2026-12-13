@@ -40,7 +40,7 @@ export class RoomQueueEntriesRepository {
     return (last?.position ?? 0) + 1;
   }
 
-  /** [Phase 10] Vị trí nhỏ nhất hiện có trong phòng — dùng để tính "đưa lên đầu hàng đợi" */
+  /** Vị trí nhỏ nhất hiện có trong phòng — dùng để tính "đưa lên đầu hàng đợi" */
   async getMinPosition(roomId: number, db: Db = this.prisma): Promise<number | null> {
     const first = await db.roomQueueEntry.findFirst({
       where: { roomId },
@@ -49,7 +49,7 @@ export class RoomQueueEntriesRepository {
     return first?.position ?? null;
   }
 
-  /** [Phase 10] Entry đứng NGAY SAU 1 vị trí cho trước — dùng để tính midpoint khi chèn giữa hàng đợi */
+  /** Entry đứng NGAY SAU 1 vị trí cho trước — dùng để tính midpoint khi chèn giữa hàng đợi */
   findNextAfter(
     roomId: number,
     position: number,
@@ -61,7 +61,7 @@ export class RoomQueueEntriesRepository {
     });
   }
 
-  /** [Phase 10] Admin đổi vị trí thủ công — luôn kèm đổi source thành MANUAL_ADMIN để phân biệt với check-in tự động */
+  /** Admin đổi vị trí thủ công — luôn kèm đổi source thành MANUAL_ADMIN để phân biệt với check-in tự động */
   updatePosition(
     id: number,
     position: number,
@@ -80,7 +80,7 @@ export class RoomQueueEntriesRepository {
     });
   }
 
-  /** [Phase 8] Hàng đợi đầy đủ thông tin (bệnh nhân, bước khám) cho các phòng Doctor đang trực */
+  /** Hàng đợi đầy đủ thông tin (bệnh nhân, bước khám) cho các phòng Doctor đang trực */
   findAllByRoomsWithDetails(roomIds: number[], db: Db = this.prisma) {
     if (roomIds.length === 0) return Promise.resolve([]);
     return db.roomQueueEntry.findMany({
@@ -102,7 +102,7 @@ export class RoomQueueEntriesRepository {
     });
   }
 
-  /** [Phase 10] Giống trên nhưng KHÔNG lọc theo phòng — Admin xem toàn viện */
+  /** Giống trên nhưng KHÔNG lọc theo phòng — Admin xem toàn viện */
   findAllWithDetails(db: Db = this.prisma) {
     return db.roomQueueEntry.findMany({
       include: {

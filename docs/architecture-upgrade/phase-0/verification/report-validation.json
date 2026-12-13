@@ -1,6 +1,0 @@
-{
-  "reports": 10,
-  "missingLinks": [],
-  "trackedStatusMatchesInitial": true,
-  "note": "Source hash check separately covers 727 files; tracked status match alone is not a content comparison."
-}

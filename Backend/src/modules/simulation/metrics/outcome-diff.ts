@@ -94,7 +94,7 @@ export function diffSimulationOutcomes(
  * kích hoạt ở 1 seed/1 lần chạy cụ thể dù CONCURRENT mode có bật song song
  * thật. Muốn tăng độ tin cậy: chạy so sánh nhiều seed khác nhau, hoặc tăng
  * patientCount/giảm concurrencyLimit để buộc nhiều request cạnh tranh cùng
- * lúc hơn (xem docs/simulator-architecture.md §12 Scenario 2 — burst 10
+ * lúc hơn (xem thiết kế simulator §12 Scenario 2 — burst 10
  * bệnh nhân cùng lúc là kịch bản được thiết kế RIÊNG để tối đa hoá khả năng
  * kích hoạt §2.1).
  */

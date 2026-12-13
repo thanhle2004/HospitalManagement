@@ -1,7 +1,7 @@
 /**
  * Hàng đợi sự kiện của Simulator — min-heap nhị phân theo (simTimeMs, seq).
  *
- * KHÔNG dùng hàng trăm setTimeout() (xem docs/simulator-architecture.md §6.3
+ * KHÔNG dùng hàng trăm setTimeout() (xem thiết kế simulator §6.3
  * "Do NOT rely on hundreds of setTimeout() calls") — 1 đồng hồ ảo trung tâm
  * (SimulationClock) chỉ nhảy tới thời điểm của sự kiện tiếp theo trong hàng
  * đợi này.

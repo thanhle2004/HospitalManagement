@@ -25,11 +25,11 @@ import { BenchmarkService } from './benchmark/benchmark.service';
 import { AiRoutingLabController } from './ai-routing-lab/lab.controller';
 import { AiRoutingLabService } from './ai-routing-lab/lab.service';
 
-// [Simulator Phase 0-4] Phase 4 thêm: metrics/assertions (DB-touching qua
+// Phase 4 thêm: metrics/assertions (DB-touching qua
 // SimulationAssertionsRunner — logic THUẦN của assertions nằm ở
 // metrics/simulation-assertions.ts, không phụ thuộc DI), orchestrator
 // (headless — xem simulation-orchestrator.service.ts) và Controller đầu
-// tiên của module này. Engine (Phase 1) vẫn KHÔNG nằm trong DI — plain
+// tiên của module này. Engine vẫn KHÔNG nằm trong DI — plain
 // class, `new SimulationEngine(...)` trực tiếp trong orchestrator.
 @Module({
   imports: [
@@ -38,22 +38,22 @@ import { AiRoutingLabService } from './ai-routing-lab/lab.service';
     VisitsModule, // VisitsService/VisitStepsRepository/VisitsRepository
     UsersModule, // UsersRepository — tạo/xoá User bác sĩ tổng hợp
     DoctorAssignmentsModule, // DoctorAssignmentsRepository — ca trực cho bác sĩ tổng hợp
-    RoomsModule, // RoomsRepository, RoomRuntimeRepository (Phase 4: A6/A7)
+    RoomsModule, // RoomsRepository, RoomRuntimeRepository (A6/A7)
     DevicesModule, // DevicesRepository — tạo/xoá Device QR_SCANNER tổng hợp
-    CheckInModule, // CheckInService, RoomQueueEntriesRepository (Phase 4: A2/A5/A6)
+    CheckInModule, // CheckInService, RoomQueueEntriesRepository (A2/A5/A6)
     DoctorModule, // DoctorService — DoctorSimulator giả lập khám bệnh
-    RoutingModule, // [Phase 4] RoutingDecisionsRepository — A10
+    RoutingModule, // RoutingDecisionsRepository — A10
   ],
   controllers: [SimulationController, BenchmarkController, AiRoutingLabController],
   providers: [
     SimulationRunsRepository,
     SimulationFixturesService,
     SimulationActorsFactory,
-    SimulationViolationsRepository, // [Phase 4]
-    SimulationEventsRepository, // [Phase 4]
-    SimulationAssertionsRunner, // [Phase 4]
-    SimulationGateway, // [Phase 6]
-    SimulationOrchestratorService, // [Phase 4]
+    SimulationViolationsRepository,
+    SimulationEventsRepository,
+    SimulationAssertionsRunner,
+    SimulationGateway,
+    SimulationOrchestratorService,
     SimulationRoomLeasesRepository,
     SimulationEnabledGuard,
     BenchmarkService,

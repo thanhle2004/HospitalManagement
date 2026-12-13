@@ -74,8 +74,8 @@ import { PermissionsGuard } from './modules/rbac/guards/permissions.guard';
     ActivityLogModule,
     AdminQueueModule,
     HealthModule,
-    // [Simulator Phase 0] Chỉ có SimulationFixturesService ở phase này — chưa
-    // có Controller/Gateway (xem Phase 4/6 trong docs/simulator-architecture.md).
+    // Chỉ có SimulationFixturesService ở phase này — chưa
+    // có Controller/Gateway (xem Phase 4/6 trong thiết kế simulator).
     SimulationModule,
   ],
   controllers: [AppController],

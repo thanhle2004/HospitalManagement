@@ -68,7 +68,7 @@ export class RoutingQueueRepository {
     await db.routingQueue.deleteMany({ where: { visitStepId } });
   }
 
-  /** [Phase 4] Dùng bởi SimulationAssertionsRunner cho A12 — chỉ các entry
+  /** Dùng bởi SimulationAssertionsRunner cho A12 — chỉ các entry
    * thuộc về VisitStep của 1 scenario đang chạy, không quét toàn bộ hàng đợi. */
   findAllByVisitStepIds(
     visitStepIds: number[],

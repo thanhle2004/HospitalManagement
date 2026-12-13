@@ -19,7 +19,7 @@ export class RoutingDecisionsRepository {
     });
   }
 
-  /** [Phase 8] Dùng bởi SimulationAssertionsRunner để lấy quyết định routing
+  /** Dùng bởi SimulationAssertionsRunner để lấy quyết định routing
    * chỉ trong phạm vi các step đang được sweep. */
   findAllByVisitStepIds(
     visitStepIds: number[],

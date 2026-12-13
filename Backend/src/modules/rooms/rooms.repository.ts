@@ -50,7 +50,7 @@ export class RoomsRepository {
     });
   }
 
-  /** Danh sách phòng ACTIVE thuộc 1 RoomType — Routing Engine (Phase 6) sẽ dùng lại hàm này */
+  /** Danh sách phòng ACTIVE thuộc 1 RoomType — Routing Engine sẽ dùng lại hàm này */
   findActiveByRoomType(
     roomTypeId: number,
     db: Db = this.prisma,

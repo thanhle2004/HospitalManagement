@@ -9,12 +9,12 @@ import { DoctorSimulator, RoomServiceTimeConfig } from './doctor-simulator';
 
 /**
  * Điểm nối DUY NHẤT giữa DI của NestJS và 2 actor class thuần (plain
- * class — xem docs/simulator-architecture.md §4). PatientGenerator/
+ * class — xem thiết kế simulator §4). PatientGenerator/
  * DoctorSimulator KHÔNG tự là NestJS provider vì mỗi SimulationRun cần 1
  * instance actor RIÊNG (giữ state riêng cho run đó — vd rng, room maps), còn
  * NestJS provider mặc định là singleton dùng chung cho cả ứng dụng.
  *
- * SimulationOrchestrator (Phase 4) sẽ là nơi duy nhất gọi tới factory này —
+ * SimulationOrchestrator sẽ là nơi duy nhất gọi tới factory này —
  * 1 lần cho mỗi lần start() 1 run.
  */
 @Injectable()

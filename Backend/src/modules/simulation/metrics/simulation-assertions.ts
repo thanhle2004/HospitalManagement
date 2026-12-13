@@ -1,10 +1,10 @@
 /**
- * Kiểm tra các bất biến A1-A12 (xem docs/simulator-architecture.md §11) trên
+ * Kiểm tra các bất biến A1-A12 (xem thiết kế simulator §11) trên
  * MỘT lát cắt trạng thái (snapshot) — hàm THUẦN, không tự đọc DB.
  *
  * A13 (so sánh LOCKSTEP vs CONCURRENT) KHÔNG nằm ở đây — nó cần 2 lần CHẠY
  * khác nhau để so sánh, không phải 1 phép quét trạng thái, và CONCURRENT
- * mode chưa tồn tại (Phase 5).
+ * mode chưa tồn tại.
  *
  * A3 (step status không được đi lùi khỏi trạng thái kết thúc) là bất biến
  * DUY NHẤT thực sự cần LỊCH SỬ — giải quyết bằng cách để CALLER tự giữ và

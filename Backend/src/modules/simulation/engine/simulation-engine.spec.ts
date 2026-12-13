@@ -513,7 +513,7 @@ describe('SimulationEngine', () => {
         expect(shared.value).toBe(20);
       });
 
-      it('CONCURRENT reliably loses updates on the SAME unguarded-read-then-write scenario — this is the race, reproduced deterministically enough to build a thesis chapter on', async () => {
+      it('CONCURRENT reliably loses updates on the SAME unguarded-read-then-write scenario — this is the race, reproduced deterministically', async () => {
         const { engine, shared } = buildUnguardedIncrementScenario('CONCURRENT', 20);
         await engine.run();
         // KHÔNG có khoá nào bảo vệ shared.value -> 1 số CLAIM đọc cùng 1 giá

@@ -10,11 +10,11 @@ import { Server, Socket } from 'socket.io';
 import { SimulationRunSnapshot } from './simulation-orchestrator.service';
 
 /**
- * [Phase 6] Namespace /simulation — CHỈ đẩy snapshot cho run đang ở
+ * Namespace /simulation — CHỈ đẩy snapshot cho run đang ở
  * clockPolicy PACED/STEP (ai đó đang thực sự XEM trực tiếp). Run headless
- * ASAP (Phase 4, đa số Scenario chạy để lấy số liệu) không đụng tới gateway
+ * ASAP (đa số Scenario chạy để lấy số liệu) không đụng tới gateway
  * này — không có ai xem thì không có gì để đẩy, xem
- * docs/simulator-architecture.md §2.6 (lý do KHÔNG dùng lại pattern signal-
+ * thiết kế simulator §2.6 (lý do KHÔNG dùng lại pattern signal-
  * only của RealtimeGateway hiện có: full-table join lặp lại quá thường
  * xuyên ở tốc độ 10x-50x — gateway này đẩy PAYLOAD đầy đủ đã tính sẵn, để
  * client không phải tự gọi API lại mỗi lần nhận tín hiệu).

@@ -27,7 +27,7 @@ interface ActiveRun {
   metricsCollector: MetricsCollector;
   eventBuffer: SimulationEventBuffer;
   roomIds: number[];
-  /** [Phase 6] Giữ lại config đã đọc từ DB lúc start — Frontend cần
+  /** Giữ lại config đã đọc từ DB lúc start — Frontend cần
    * config.rooms để vẽ Hospital Board, và getActiveSnapshot() không nên
    * bắt Controller phải tự query lại SimulationRun chỉ để lấy field này. */
   config: CreateSimulationRunInput;
@@ -84,7 +84,7 @@ export interface SimulationRoomState {
 }
 
 /**
- * SimulationOrchestrator (xem docs/simulator-architecture.md §4, §13) —
+ * SimulationOrchestrator (xem thiết kế simulator §4, §13) —
  * "Chỉ orchestrate — không chứa bất kỳ logic nghiệp vụ bệnh viện nào".
  *
  * Giữ 1 SỔ ĐĂNG KÝ (registry) các run ĐANG CHẠY trong bộ nhớ (`activeRuns`)
@@ -97,7 +97,7 @@ export interface SimulationRoomState {
  *
  * "Headless" (mặc định — clockPolicy 'ASAP', xem CreateSimulationRunInput)
  * nghĩa là chạy hết tốc lực để lấy số liệu, không ai xem trực tiếp; đa số
- * Scenario chạy để nghiên cứu dùng chế độ này (Phase 4). [Phase 6] Đặt
+ * Scenario chạy để nghiên cứu dùng chế độ này. Đặt
  * clockPolicy 'PACED' hoặc 'STEP' để xem TRỰC TIẾP trên Admin UI — khi đó
  * pause/resume/step/setSpeed có tác dụng thấy được, và orchestrator đẩy
  * snapshot qua SimulationGateway (throttle ≤4/s, xem pushLiveSnapshotIfDue()).
@@ -132,7 +132,7 @@ export class SimulationOrchestratorService {
   }
 
   /**
-   * [Phase 5] Chạy CÙNG 1 scenario (cùng seed) 2 LẦN — 1 LOCKSTEP, 1
+   * Chạy CÙNG 1 scenario (cùng seed) 2 LẦN — 1 LOCKSTEP, 1
    * CONCURRENT — rồi so khác biệt kết quả cuối cùng (A13, §3.1). Bất kỳ
    * khác biệt nào ở đây, theo định nghĩa, chỉ có thể do race condition gây
    * ra, vì input 2 lần chạy giống hệt nhau.
@@ -230,7 +230,7 @@ export class SimulationOrchestratorService {
     active.engine.stop();
   }
 
-  /** [Phase 6] Tạm dừng — chỉ có tác dụng thấy được nếu run đang PACED/STEP
+  /** Tạm dừng — chỉ có tác dụng thấy được nếu run đang PACED/STEP
    * (ASAP chạy hết tốc lực, "tạm dừng" giữa 2 sự kiện ASAP gần như không có
    * ý nghĩa thời gian thực vì khoảng cách giữa chúng đã bằng 0 sẵn). */
   pauseRun(runId: string): void {
@@ -241,7 +241,7 @@ export class SimulationOrchestratorService {
     this.getActiveEngineOrThrow(runId).resume();
   }
 
-  /** [Phase 6] Chỉ có tác dụng khi clock đang ở policy STEP. */
+  /** Chỉ có tác dụng khi clock đang ở policy STEP. */
   stepRun(runId: string): void {
     this.getActiveEngineOrThrow(runId).step();
   }
@@ -367,7 +367,7 @@ export class SimulationOrchestratorService {
 
     const metricsCollector = new MetricsCollector();
     const eventBuffer = new SimulationEventBuffer();
-    // [Phase 6] Throttle thủ công ≤4/s bằng mốc thời gian THẬT (không phải
+    // Throttle thủ công ≤4/s bằng mốc thời gian THẬT (không phải
     // simTimeMs — người xem quan tâm "mỗi giây có gì mới trên màn hình",
     // không phải nhịp mô phỏng) — chỉ áp dụng khi có người XEM (isLive).
     let lastLivePushAtRealMs = 0;

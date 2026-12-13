@@ -2,7 +2,7 @@
  * Gom sự kiện vào bộ nhớ rồi trả ra theo LÔ — không tự ghi DB (đó là việc
  * của SimulationEventsRepository, gọi từ SimulationOrchestrator). Tách
  * riêng để test được logic "khi nào nên flush" mà không cần Prisma (xem
- * cảnh báo write-volume ở docs/simulator-architecture.md §5.3 — 500 bệnh
+ * cảnh báo write-volume ở thiết kế simulator §5.3 — 500 bệnh
  * nhân × ~8 event × vài bước ≈ hàng nghìn dòng, không được ghi từng dòng một
  * lúc đang chạy).
  */

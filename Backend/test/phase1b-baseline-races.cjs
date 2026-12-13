@@ -1,4 +1,0 @@
-// Baseline-only reproduction; evidence recorded before AdminQueueService hardening.
-require('ts-node/register');require('reflect-metadata');
-const assert=require('node:assert/strict');const {AdminQueueService}=require('../src/modules/admin-queue/admin-queue.service');
-(async()=>{let writes=0;const queue={findByIdWithAssignment:async()=>({id:1,roomId:1,position:3,visitAssignment:{status:'CHECKED_IN'}}),getMinPosition:async()=>1,updatePosition:async()=>{writes++;}};const service=new AdminQueueService(queue,{log:async()=>{throw new Error('audit unavailable');}},{emit:()=>{}});await assert.rejects(service.moveToFront('admin',1),/audit unavailable/);assert.equal(writes,1);console.log('REPRODUCED (mock repository, actual pre-Phase1B service): queue changed but operation rejected on audit failure.');})().catch(e=>{console.error(e);process.exitCode=1;});

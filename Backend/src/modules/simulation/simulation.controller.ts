@@ -25,8 +25,8 @@ import {
 import { SimulationEnabledGuard } from './simulation-enabled.guard';
 
 /**
- * [Phase 4-6] Headless CRUD (Phase 4) + so sánh LOCKSTEP/CONCURRENT (Phase 5)
- * + điều khiển trực tiếp pause/resume/step/speed (Phase 6, chỉ có tác dụng
+ * Headless CRUD + so sánh LOCKSTEP/CONCURRENT
+ * + điều khiển trực tiếp pause/resume/step/speed (chỉ có tác dụng
  * thấy được khi run tạo với clockPolicy PACED/STEP — xem
  * simulation-run-config.types.ts). CHƯA có Patient/Room Inspector (§8, §9)
  * hay export CSV/JSON — đó là Phase 7.

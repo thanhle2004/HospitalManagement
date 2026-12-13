@@ -16,13 +16,13 @@ export type SimulationArrivalConfig =
   | { kind: 'FIXED'; intervalMs: number }
   | { kind: 'BURST'; atMs?: number };
 
-/** [Phase 5] Mặc định LOCKSTEP — giữ nguyên hành vi Phase 4 khi không chỉ
+/** Mặc định LOCKSTEP — giữ nguyên hành vi Phase 4 khi không chỉ
  * định. CONCURRENT dùng để tái tạo race (xem §2.1, §12 Scenario 2). */
 export type SimulationRunMode = 'LOCKSTEP' | 'CONCURRENT';
 
 /**
- * [Phase 4] Scope CHỦ Ý thu hẹp so với ScenarioConfig đầy đủ ở
- * docs/simulator-architecture.md §3.3 — chỉ đủ cho chạy HEADLESS (không có
+ * Scope CHỦ Ý thu hẹp so với ScenarioConfig đầy đủ ở
+ * thiết kế simulator §3.3 — chỉ đủ cho chạy HEADLESS (không có
  * UI live), đúng như tên gọi "MetricsCollector + SimulationAssertions + REST
  * endpoints — Scenarios 2, 3, 7 runnable headless" của Phase 4. CHƯA hỗ trợ:
  * nhiều Flow theo trọng số (patients.flowIds), UNIFORM/POISSON arrival,
@@ -40,15 +40,15 @@ export interface CreateSimulationRunInput {
   /** 0..1, mặc định 0. */
   noShowProbability?: number;
   rooms: SimulationRoomConfig[];
-  /** [Phase 5] Mặc định LOCKSTEP. */
+  /** Mặc định LOCKSTEP. */
   mode?: SimulationRunMode;
-  /** [Phase 5] CHỈ có ý nghĩa khi mode = CONCURRENT — xem SimulationEngineOptions.concurrencyLimit. */
+  /** CHỈ có ý nghĩa khi mode = CONCURRENT — xem SimulationEngineOptions.concurrencyLimit. */
   concurrencyLimit?: number;
-  /** [Phase 6] Mặc định 'ASAP' (chạy headless, hết tốc lực — hành vi Phase
+  /** Mặc định 'ASAP' (chạy headless, hết tốc lực — hành vi Phase
    * 4). Đặt 'PACED' để xem trực tiếp trên Admin UI ở tốc độ speed×; 'STEP'
    * để dò từng sự kiện một. */
   clockPolicy?: 'ASAP' | 'PACED' | 'STEP';
-  /** [Phase 6] CHỈ có ý nghĩa khi clockPolicy = 'PACED'. Mặc định 1. */
+  /** CHỈ có ý nghĩa khi clockPolicy = 'PACED'. Mặc định 1. */
   speed?: 1 | 2 | 5 | 10 | 50;
   /** ms MÔ PHỎNG giữa 2 lần quét bất biến — mặc định 5000. */
   assertionSweepIntervalMs?: number;

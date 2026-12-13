@@ -1,9 +1,0 @@
-{
-  "verifiedRuns": 1800,
-  "verifiedPairs": 900,
-  "replayedEvents": 8460000,
-  "protectedFilesUnchanged": 2417,
-  "independentTCriticalDf29": 2.045229642132753,
-  "metricRecomputation": "all 1800 runs from uncapped events",
-  "statisticsRecomputation": "all scenario groups from raw runs"
-}

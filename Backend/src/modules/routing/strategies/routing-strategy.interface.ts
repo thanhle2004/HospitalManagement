@@ -1,7 +1,7 @@
 /**
  * Interface tách rời thuật toán "chọn phòng nào" khỏi phần còn lại của
  * RoutingEngineService — đọc dữ liệu ứng viên, ghi VisitAssignment/
- * VisitToken, ghi RoutingDecision (xem docs/simulator-architecture.md §5.1
+ * VisitToken, ghi RoutingDecision (xem thiết kế simulator §5.1
  * "Extract routing strategy behind an interface").
  *
  * MỌI implementation ở đây PHẢI là hàm THUẦN (không tự query DB, không tự
@@ -41,7 +41,7 @@ export interface RoutingCandidate {
 
 export interface RoutingStrategyContext {
   /** CHỈ simulator LOCKSTEP truyền vào — cho RandomStrategy tất định theo
-   * seed của run (xem docs/simulator-architecture.md §3.4). Production
+   * seed của run (xem thiết kế simulator §3.4). Production
    * KHÔNG truyền — RandomStrategy tự dùng Math.random(). */
   random?: () => number;
 }

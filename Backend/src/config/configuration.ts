@@ -11,9 +11,9 @@ const ROUTING_STRATEGY_NAMES = [
   'LEAST_UTILISED',
 ] as const;
 
-/** [Phase 3] Không hợp lệ hoặc để trống -> mặc định MIN_ESTIMATED_WAITING_TIME
+/** Không hợp lệ hoặc để trống -> mặc định MIN_ESTIMATED_WAITING_TIME
  * — giữ nguyên hành vi routing trước khi có khái niệm "strategy" (xem
- * docs/simulator-architecture.md §5.1). Không throw khi giá trị sai — 1
+ * thiết kế simulator §5.1). Không throw khi giá trị sai — 1
  * biến môi trường gõ nhầm không được phép làm sập routing của cả bệnh viện,
  * chỉ nên log cảnh báo và rơi về mặc định an toàn. */
 const parseRoutingStrategy = (value: string | undefined): string => {
@@ -102,7 +102,7 @@ export default () => {
         process.env.ROUTING_MAX_RETRY_ATTEMPTS || '5',
         10,
       ),
-      // [Phase 3] xem docs/simulator-architecture.md §5.1 — mặc định giữ
+      // xem thiết kế simulator §5.1 — mặc định giữ
       // nguyên hành vi Greedy ETA nhỏ nhất đã có từ trước.
       strategy: parseRoutingStrategy(process.env.ROUTING_STRATEGY),
     },

@@ -4,7 +4,7 @@ import { VisitStatus, VisitStepStatus } from '@prisma/client';
 
 export const VisitStepNodeSchema = z.object({
   id: z.number(),
-  code: z.string().nullable(), // null nếu là bước ad-hoc (isAdHoc=true, Phase 8)
+  code: z.string().nullable(), // null nếu là bước ad-hoc (isAdHoc=true)
   status: z.nativeEnum(VisitStepStatus),
   isOptional: z.boolean(),
   isAdHoc: z.boolean(),

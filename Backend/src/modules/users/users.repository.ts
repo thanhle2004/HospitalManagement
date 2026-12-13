@@ -72,7 +72,7 @@ export class UsersRepository {
     return db.userProfile.update({ where: { userId }, data });
   }
 
-  /** [Simulator Phase 0] Xoá cứng (không phải soft-delete) — CHỈ dùng cho
+  /** Xoá cứng (không phải soft-delete) — CHỈ dùng cho
    * User bác sĩ tổng hợp do fixtures service tạo ra. DoctorAssignment.doctor
    * có onDelete: Cascade nên các ca trực tổng hợp tự dọn theo. */
   deleteManyByIds(

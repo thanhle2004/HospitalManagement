@@ -26,7 +26,6 @@ const BaseSimulationRunFields = {
   assertionSweepIntervalMs: z.coerce.number().int().positive().optional(),
   stuckThresholdMs: z.coerce.number().int().positive().optional(),
   routingMaxPendingMs: z.coerce.number().int().positive().optional(),
-  // [Phase 6]
   clockPolicy: z.enum(['ASAP', 'PACED', 'STEP']).optional(),
   speed: z.union([z.literal(1), z.literal(2), z.literal(5), z.literal(10), z.literal(50)]).optional(),
 };
@@ -34,7 +33,6 @@ const BaseSimulationRunFields = {
 export const CreateSimulationRunSchema = z
   .object({
     ...BaseSimulationRunFields,
-    // [Phase 5]
     mode: z.enum(['LOCKSTEP', 'CONCURRENT']).optional(),
     concurrencyLimit: z.coerce.number().int().positive().optional(),
   })
@@ -42,7 +40,7 @@ export const CreateSimulationRunSchema = z
 
 export class CreateSimulationRunDto extends createZodDto(CreateSimulationRunSchema) {}
 
-/** [Phase 5] Input cho POST /runs/compare — giống hệt CreateSimulationRunDto
+/** Input cho POST /runs/compare — giống hệt CreateSimulationRunDto
  * nhưng KHÔNG có `mode` (endpoint compare tự quyết định, chạy cả 2 mode).
  * Định nghĩa ĐỘC LẬP (không .omit() từ schema trên) để tránh phụ thuộc vào
  * hành vi giữ/không giữ `.strict()` của .omit() qua các version zod khác
@@ -55,7 +53,6 @@ export const CompareSimulationRunSchema = z
   .strict();
 export class CompareSimulationRunDto extends createZodDto(CompareSimulationRunSchema) {}
 
-// [Phase 6]
 export const UpdateSimulationSpeedSchema = z
   .object({
     speed: z.union([z.literal(1), z.literal(2), z.literal(5), z.literal(10), z.literal(50)]),

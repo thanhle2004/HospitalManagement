@@ -47,7 +47,7 @@ type SweepVisitGraphRow = {
  * SimulationSweepInput -> gọi hàm thuần -> ghi kết quả.
  *
  * KHÔNG unit-test được trong môi trường hiện tại (Prisma client chưa
- * generate được, xem ghi chú trong docs/simulator-architecture.md hoặc PR
+ * generate được, xem ghi chú trong thiết kế simulator hoặc PR
  * description) — review kỹ bằng tay, đối chiếu chữ ký từng repository.
  */
 @Injectable()
@@ -213,7 +213,7 @@ export class SimulationAssertionsRunner {
         currentVisitAssignmentId: r.currentVisitAssignmentId,
       })),
       // findAllByRoomsWithDetails() include sâu tới visitStep — xem
-      // RoomQueueEntriesRepository (Phase 8) — .visitAssignment.visitStep.id
+      // RoomQueueEntriesRepository — .visitAssignment.visitStep.id
       // luôn tồn tại vì VisitAssignment.visitStep là quan hệ bắt buộc.
       queueEntries: queueEntriesRaw.map((e) => ({
         roomId: e.roomId,

@@ -1,57 +1,170 @@
-# Secrets and local configuration
+# =====================================================================
+# 1. Environment files and secrets
+#    Every environment file stays local, including example/template files.
+#    Configuration is documented in Backend/README.md and Frontend/README.md.
+# =====================================================================
 **/.env
 **/.env.*
-!**/.env.example
-!**/.env.*.example
+**/*.env
+**/.envrc
 
-# Dependencies and generated application output
-**/node_modules/
-**/dist/
-**/.next/
-**/coverage/
-**/playwright-report/
-**/test-results/
-**/*.tsbuildinfo
-**/next-env.d.ts
-
-# Database artifacts must stay outside version control
-artifacts/
-backups/
-*.sql.gz
-*.dump
-
-# Logs and local runtime files
-*.log
-*.pid
-.DS_Store
-Thumbs.db
-
-# Editors
-.idea/
-.vscode/
-*.swp
-
-# Python generated files
-**/__pycache__/
-*.py[cod]
-.venv-ai-lab/
-
-# Private authentication material, local database exports and TLS files
+# Private authentication material, credentials and TLS files
 **/*service-account*.json
 **/*serviceAccount*.json
 **/firebase-adminsdk*.json
 **/*firebase-adminsdk*.json
+**/*credentials*.json
 **/private-demo-accounts*.json
 **/private-inventory*.json
-**/pre-reset-*.sql
-**/*backup*.sql
 *.pem
 *.key
 *.p12
 *.pfx
 *.crt
 *.cer
+id_rsa*
+id_ed25519*
 
+# =====================================================================
+# 2. AI coding agent files (instructions, rules, skills, memory, context)
+# =====================================================================
+**/AGENTS.md
+**/CLAUDE.md
+**/CLAUDE.local.md
+**/GEMINI.md
+**/.agent/
+**/.agents/
+**/.claude/
+**/.codex/
+**/.gemini/
+**/.cursor/
+**/.cursorrules
+**/.cursorignore
+**/.windsurf/
+**/.windsurfrules
+**/.roo/
+**/.roomodes
+**/.clinerules
+**/.clinerules/
+**/.aider*
+**/.continue/
+**/.copilot/
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.github/chatmodes/
+.github/modernize/
+
+# =====================================================================
+# 3. Research, thesis and internal development documentation
+#    Listed explicitly: docs/ itself is NOT ignored, so future product
+#    documentation (installation, operations, user guides) can be tracked.
+# =====================================================================
+# Thesis material and thesis audits
+docs/thesis/
+docs/thesis-*/
+# Phase, slice and research reports, verification evidence and screenshots
+docs/phase-*
+docs/slice-*
+docs/architecture-upgrade/
+docs/benchmark-results/
+docs/screenshots/
+# Internal survey, planning and audit documents
+docs/README.md
+docs/PROJECT_NORTH_STAR.md
+docs/api-inventory.md
+docs/business-modules.md
+docs/business-questions.md
+docs/current-architecture.md
+docs/current-database-erd.md
+docs/database-inventory.md
+docs/feature-migration-matrix.md
+docs/legacy-system-audit.md
+docs/migration-plan.md
+docs/migration-risks.md
+docs/patient-pwa.md
+docs/simulation-benchmark.md
+docs/target-architecture.md
+docs/threat-model.md
+/SIMULATION_AUDIT.md
+**/*_AUDIT.md
+**/*-audit-report*.md
+
+# =====================================================================
+# 4. Research code, experiments, benchmarks and AI training artifacts
+# =====================================================================
+# Reinforcement-learning research workspace. Only the runtime files that the
+# AI Routing Lab inference worker loads (Backend/src/modules/simulation/
+# ai-routing-lab) remain tracked.
+/research_rl/*
+!/research_rl/requirements.txt
+!/research_rl/lab_inference.py
+!/research_rl/candidate_policy.py
+!/research_rl/preprocessing.py
+!/research_rl/hospital_routing_env.py
+
+# Standalone pre-arrival research harnesses (not registered in any Nest module)
+Backend/src/modules/simulation/prearrival-research/
+Backend/src/modules/simulation/prearrival-routing-development/
+Backend/src/modules/simulation/prearrival-routing-qualification/
+
+# Research evidence and report generators, phase/thesis rehearsal scripts
+Backend/scripts/build-ai-lab-*.ts
+Backend/scripts/verify-ai-*.ts
+Backend/scripts/database/phase3-*
+Backend/prisma/seed-demo.ts
+# Local manual-test fixture scripts (contain local-only demo credentials)
+Backend/scripts/prepare-*-test.cjs
+Backend/test/phase1b-*
+Backend/test/phase1c2-*
+Frontend/e2e-live/
+Frontend/playwright.ai-lab*.config.ts
+Frontend/scripts/phase3-*
+
+# Model checkpoints and training outputs
+**/*.ckpt
+**/*.pt
+**/*.pth
+**/*.onnx
+**/*.safetensors
+**/tensorboard/
+**/runs/
+**/wandb/
+**/mlruns/
+
+# =====================================================================
+# 5. Generated artifacts, evidence and database exports
+# =====================================================================
+artifacts/
+backups/
+*.sql.gz
+*.dump
+**/pre-reset-*.sql
+**/*backup*.sql
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+
+# =====================================================================
+# 6. Dependencies and build output
+# =====================================================================
+**/node_modules/
+**/dist/
+**/build/
+**/.next/
+**/out/
+**/*.tsbuildinfo
+**/next-env.d.ts
+
+# =====================================================================
+# 7. Tests, coverage and browser automation output
+# =====================================================================
+**/coverage/
+**/playwright-report/
+**/blob-report/
+**/test-results/
+**/.last-run.json
+**/trace.zip
 # Disposable browser profiles may contain cookies, sessions and cached responses
 **/installability-profile/
 **/browser-profile/
@@ -59,8 +172,44 @@ Thumbs.db
 **/edge-profile*/
 **/chrome-profile*/
 **/chromium-profile*/
-**/trace.zip
-**/.last-run.json
 **/storage-state*.json
 **/storageState*.json
 **/cookies*.json
+
+# =====================================================================
+# 8. Python environments and caches
+# =====================================================================
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+.venv/
+.venv-*/
+venv/
+
+# =====================================================================
+# 9. Logs, caches, temporary and backup files
+# =====================================================================
+*.log
+*.pid
+**/.cache/
+**/.tmp*/
+**/tmp/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.backup
+*~
+
+# =====================================================================
+# 10. Editors and operating system files
+# =====================================================================
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

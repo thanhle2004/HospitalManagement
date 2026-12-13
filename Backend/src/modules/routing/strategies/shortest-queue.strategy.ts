@@ -9,7 +9,7 @@ import {
  * định: nếu 2 chiến lược cho waiting-time thực tế gần giống nhau, nghĩa là
  * avgProcessTime hiện tại không tạo khác biệt đáng kể giữa các phòng cùng
  * RoomType — 1 tín hiệu đáng ngờ nếu bạn NGHĨ RẰNG các phòng có tốc độ khám
- * khác nhau rõ rệt (xem docs/simulator-architecture.md §1.4 — trên thực tế
+ * khác nhau rõ rệt (xem thiết kế simulator §1.4 — trên thực tế
  * hiện avgProcessTime là thuộc tính của RoomType, không phải Room, nên MỌI
  * phòng cùng RoomType đã LUÔN có avgProcessTime giống hệt nhau). */
 export class ShortestQueueStrategy implements RoutingStrategy {

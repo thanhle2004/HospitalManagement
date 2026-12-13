@@ -32,7 +32,7 @@ import {
 
 /** Code cố định cho PatientType dùng riêng cho mọi bệnh nhân tổng hợp — cho
  * phép /admin/patients và mọi báo cáo lọc bỏ dữ liệu mô phỏng bằng 1 `where`
- * (xem docs/simulator-architecture.md §3.2, lựa chọn #1). */
+ * (xem thiết kế simulator §3.2, lựa chọn #1). */
 const SIMULATION_PATIENT_TYPE_CODE = 'SIMULATION';
 const SIMULATION_PATIENT_TYPE_NAME = 'Bệnh nhân mô phỏng (Simulator)';
 
@@ -87,7 +87,7 @@ export class SimulationFixturesService {
    * mỗi phòng được scenario yêu cầu — 1 User bác sĩ (+ UserProfile +
    * DoctorAssignment đã roomConfirmedAt) và/hoặc 1 Device QR_SCANNER.
   *
-   * thống (xem docs/simulator-architecture.md §3.2), vì Room là dữ liệu cấu
+   * thống (xem thiết kế simulator §3.2), vì Room là dữ liệu cấu
    * hình vật lý của bệnh viện, không phải thứ mô phỏng nên tổng hợp ra.
    *
    * Toàn bộ nằm trong 1 Unit of Work — lỗi ở bất kỳ bước nào rollback sạch,

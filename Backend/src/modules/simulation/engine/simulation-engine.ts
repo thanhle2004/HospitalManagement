@@ -1,9 +1,9 @@
 /**
  * Vòng lặp điều phối trung tâm của Simulator (xem
- * docs/simulator-architecture.md §3.1, §4, §6.3).
+ * thiết kế simulator §3.1, §4, §6.3).
  *
  * CHỈ orchestrate — không chứa bất kỳ logic nghiệp vụ bệnh viện nào (không
- * biết Patient/Visit/Room là gì). PatientGenerator/DoctorSimulator (Phase 2)
+ * biết Patient/Visit/Room là gì). PatientGenerator/DoctorSimulator
  * đăng ký handler cho từng loại sự kiện bằng on(type, handler); handler đó
  * mới là nơi gọi các service production thật (VisitsService, CheckInService,
  * DoctorService...).
@@ -14,7 +14,7 @@
  *    schedule() lồng bên trong handler) trước khi chuyển sang sự kiện tiếp
  *    theo. Tất định tuyệt đối với cùng 1 seed (xem simulation-engine.spec.ts
  *    "determinism (Phase 1 gate)").
- *  - CONCURRENT [Phase 5]: TOÀN BỘ sự kiện cùng simTimeMs được dispatch
+ *  - CONCURRENT: TOÀN BỘ sự kiện cùng simTimeMs được dispatch
  *    ĐỒNG THỜI (qua runWithConcurrencyLimit — Promise.allSettled có giới
  *    hạn mức song song, xem concurrency-limiter.ts), giống hệt cách N
  *    request thật cùng lúc chạm production code. Input (thời điểm/nội dung
@@ -60,7 +60,7 @@ export type EventHandler<TType extends string = string, TPayload = unknown> = (
   ctx: SimulationEngineContext<TType, TPayload>,
 ) => Promise<void> | void;
 
-/** [Phase 5] Gọi khi dispatch 1 sự kiện ở CONCURRENT mode ném lỗi. KHÔNG
+/** Gọi khi dispatch 1 sự kiện ở CONCURRENT mode ném lỗi. KHÔNG
  * bao giờ gọi ở LOCKSTEP — ở đó lỗi vẫn propagate thẳng ra run() như trước
  * (làm FAILED cả run, xem test "a handler that throws fails the run"), vì
  * LOCKSTEP dùng để xác thực LOGIC đúng/sai tuyệt đối, không phải để "chịu
@@ -86,7 +86,7 @@ export interface SimulationEngineOptions {
   /** CHỈ có ý nghĩa ở CONCURRENT — số sự kiện tối đa dispatch song song
    * trong CÙNG 1 tick. Mặc định không giới hạn (bằng đúng số sự kiện của
    * tick đó) — xem cảnh báo về Prisma connection pool ở
-   * docs/simulator-architecture.md §2.5 nếu muốn kiểm soát mức độ song song
+   * thiết kế simulator §2.5 nếu muốn kiểm soát mức độ song song
    * để tách bạch "hospital bị nghẽn" khỏi "hạ tầng bị nghẽn". */
   concurrencyLimit?: number;
 }
@@ -96,9 +96,9 @@ export class SimulationEngine<TType extends string = string, TPayload = unknown>
   readonly clock: SimulationClock;
   private readonly scheduler = new EventScheduler<TType, TPayload>();
   private readonly handlers = new Map<TType, EventHandler<TType, TPayload>[]>();
-  /** [Phase 4] Observer chạy cho MỌI event đã dispatch THÀNH CÔNG, không
+  /** Observer chạy cho MỌI event đã dispatch THÀNH CÔNG, không
    * phân biệt type — nguồn dữ liệu cho MetricsCollector và bộ ghi
-   * SimulationEvent xuống DB (xem docs/simulator-architecture.md §10, §5.3).
+   * SimulationEvent xuống DB (xem thiết kế simulator §10, §5.3).
    * Tách khỏi `handlers` có chủ đích: 1 observer không được phép ném lỗi
    * làm hỏng run loop, và không tham gia vào ngữ nghĩa LOCKSTEP (không nhận
    * ctx, không được schedule() thêm sự kiện). "Thành công" nghĩa là handler
@@ -107,7 +107,7 @@ export class SimulationEngine<TType extends string = string, TPayload = unknown>
   private readonly everyEventListeners: Array<
     (event: ScheduledEvent<TType, TPayload>) => void
   > = [];
-  /** [Phase 5] Xem EventErrorHandler ở trên. */
+  /** Xem EventErrorHandler ở trên. */
   private readonly eventErrorListeners: EventErrorHandler<TType, TPayload>[] = [];
   private readonly maxEvents: number;
 
@@ -147,14 +147,14 @@ export class SimulationEngine<TType extends string = string, TPayload = unknown>
     this.handlers.set(type, list);
   }
 
-  /** [Phase 4] Đăng ký 1 observer chạy cho MỌI event dispatch thành công.
+  /** Đăng ký 1 observer chạy cho MỌI event dispatch thành công.
    * Lỗi ném ra từ observer bị NUỐT (chỉ log ra console) — 1 observer bug
    * (vd MetricsCollector) không được phép làm FAILED cả run mô phỏng. */
   onEveryEvent(listener: (event: ScheduledEvent<TType, TPayload>) => void): void {
     this.everyEventListeners.push(listener);
   }
 
-  /** [Phase 5] Đăng ký 1 listener nhận lỗi dispatch ở CONCURRENT mode — xem EventErrorHandler. */
+  /** Đăng ký 1 listener nhận lỗi dispatch ở CONCURRENT mode — xem EventErrorHandler. */
   onEventError(listener: EventErrorHandler<TType, TPayload>): void {
     this.eventErrorListeners.push(listener);
   }

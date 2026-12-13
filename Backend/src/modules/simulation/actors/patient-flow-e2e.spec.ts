@@ -7,7 +7,7 @@ import { PatientFlowEventType, PatientFlowPayload } from './patient-flow-events'
  * "Bệnh viện giả" tối thiểu — mô hình hoá ĐÚNG state machine mà VisitsService
  * /CheckInService/DoctorService thật vận hành (VisitStep: LOCKED -> READY ->
  * ASSIGNED -> CHECKED_IN -> IN_PROGRESS -> COMPLETED, xem
- * docs/simulator-architecture.md §1.4), nhưng lưu toàn bộ trong bộ nhớ thay
+ * thiết kế simulator §1.4), nhưng lưu toàn bộ trong bộ nhớ thay
  * vì MySQL thật.
  *
  * QUAN TRỌNG: đây KHÔNG phải mock kiểu "trả về giá trị cố định" — nó mô

@@ -401,7 +401,7 @@ export class VisitsService {
     }
   }
 
-  /** [Phase 9] Báo RealtimeGateway push cập nhật cho Patient đang theo dõi Visit này qua WebSocket */
+  /** Báo RealtimeGateway push cập nhật cho Patient đang theo dõi Visit này qua WebSocket */
   private async emitVisitUpdated(visitId: string): Promise<void> {
     await notifyLifecycle('visit event', () => this.eventEmitter.emitAsync(VISIT_UPDATED_EVENT, new VisitUpdatedEvent(visitId)));
   }

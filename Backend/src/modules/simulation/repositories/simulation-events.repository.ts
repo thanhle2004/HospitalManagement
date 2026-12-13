@@ -18,9 +18,9 @@ export interface SimulationEventInput {
 export class SimulationEventsRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  /** [Phase 4] Ghi theo batch — KHÔNG BAO GIỜ gọi 1-event-1-insert trong lúc
+  /** Ghi theo batch — KHÔNG BAO GIỜ gọi 1-event-1-insert trong lúc
    * run đang chạy (xem cảnh báo write-volume ở
-   * docs/simulator-architecture.md §5.3). Caller (SimulationOrchestrator)
+   * thiết kế simulator §5.3). Caller (SimulationOrchestrator)
    * chịu trách nhiệm gom event vào SimulationEventBuffer rồi flush theo lô. */
   createMany(
     runId: string,

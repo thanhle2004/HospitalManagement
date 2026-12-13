@@ -24,7 +24,7 @@ export class RoutingStrategyRegistry {
 
   /** Không truyền `name` (hoặc truyền undefined) -> chiến lược mặc định —
    * đây chính là hành vi production trước khi có khái niệm "strategy" (xem
-   * docs/simulator-architecture.md §5.1). */
+   * thiết kế simulator §5.1). */
   get(name: RoutingStrategyName = DEFAULT_ROUTING_STRATEGY_NAME): RoutingStrategy {
     return this.strategies[name];
   }

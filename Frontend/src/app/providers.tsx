@@ -18,7 +18,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
 
   useEffect(() => {
-    // Dọn token do phiên bản cũ từng persist vào localStorage. Slice 1 chỉ dùng
+    // Dọn token do phiên bản cũ từng persist vào localStorage. Phiên đăng nhập hiện chỉ dùng
     // cookie HttpOnly do Route Handler phía server quản lý.
     window.localStorage.removeItem("staff-auth");
   }, []);

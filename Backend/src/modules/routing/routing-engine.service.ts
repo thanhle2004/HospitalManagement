@@ -93,10 +93,10 @@ export class RoutingEngineService {
    *  Bước 4: ETA = (đang chờ + đang khám) * avgProcessTime mỗi phòng
    *  Bước 5: chọn phòng theo RoutingStrategy đang cấu hình (mặc định Greedy
    *          ETA nhỏ nhất, tie-break bằng sortOrder — xem
-   *          docs/simulator-architecture.md §5.1 "Extract routing strategy
+   *          thiết kế simulator §5.1 "Extract routing strategy
    *          behind an interface")
    *  Bước 6: sinh VisitAssignment + VisitToken (QR)
-   *  Bước 7 [MỚI — Phase 3]: ghi lại quyết định vào RoutingDecision (§6 của
+   *  Bước 7: ghi lại quyết định vào RoutingDecision (§6 của
    *          spec — "Routing Decision Log"), cho MỌI traffic (thật lẫn mô
    *          phỏng), không chỉ khi chạy simulator.
    */

@@ -3,7 +3,7 @@
  * thật ngoại trừ khi ở chế độ PACED (để hiển thị "chạy 2x tốc độ thật" cho
  * người xem trên UI). Đây là lý do mọi metric của simulator được tính từ
  * SimulationEvent.simTimeMs, KHÔNG BAO GIỜ từ timestamp thật của DB (xem
- * docs/simulator-architecture.md §2.7 "Wall-clock vs simulation-clock").
+ * thiết kế simulator §2.7 "Wall-clock vs simulation-clock").
  */
 
 export type ClockPolicyKind = 'ASAP' | 'PACED' | 'STEP';
@@ -14,7 +14,7 @@ export interface ClockConfig {
    * lấy kết quả nhanh nhất (LOCKSTEP xác thực logic, hoặc CONCURRENT chạy
    * hết tốc lực để đo race condition).
    * PACED: chờ theo tỉ lệ `speed` — dùng khi có người đang xem live trên
-   * Admin UI (Phase 6).
+   * Admin UI.
    * STEP: không tự chạy — chờ step() được gọi tường minh cho từng sự kiện,
    * dùng cho nút "Step" trên UI hoặc khi debug từng bước 1. */
   policy: ClockPolicyKind;

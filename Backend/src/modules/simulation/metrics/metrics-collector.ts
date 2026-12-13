@@ -2,15 +2,15 @@
  * Tính toán metrics (§10) HOÀN TOÀN từ nhật ký sự kiện của chính simulator —
  * KHÔNG BAO GIỜ từ timestamp thật của DB (createdAt/updatedAt...), vì đồng
  * hồ mô phỏng và đồng hồ thật là 2 trục thời gian khác nhau khi chạy PACED
- * ở tốc độ khác 1x (xem docs/simulator-architecture.md §2.7).
+ * ở tốc độ khác 1x (xem thiết kế simulator §2.7).
  *
  * Gắn vào SimulationEngine bằng engine.onEveryEvent(collector.recordEvent).
  * KHÔNG tự đọc DB, KHÔNG phụ thuộc NestJS/Prisma — 1 class thuần, giống hệt
- * tinh thần của engine/ (Phase 1) và routing/strategies/ (Phase 3): dễ test,
- * dễ tái sử dụng ở LOCKSTEP lẫn CONCURRENT (Phase 5).
+ * tinh thần của engine/ và routing/strategies/: dễ test,
+ * dễ tái sử dụng ở LOCKSTEP lẫn CONCURRENT.
  *
  * Số lượng patient trong 1 scenario bị chặn ở vài trăm (xem
- * docs/simulator-architecture.md §12), nên giữ toàn bộ mẫu trong mảng rồi
+ * thiết kế simulator §12), nên giữ toàn bộ mẫu trong mảng rồi
  * sort khi cần quantile là ĐỦ NHANH và CHÍNH XÁC TUYỆT ĐỐI — cố tình KHÔNG
  * dùng cấu trúc quantile xấp xỉ kiểu streaming (P², t-digest...) vì ở quy mô
  * này chúng chỉ thêm độ phức tạp mà không đổi lại lợi ích gì.

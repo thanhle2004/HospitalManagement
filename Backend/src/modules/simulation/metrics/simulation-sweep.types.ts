@@ -1,6 +1,6 @@
 /**
  * Hình dạng dữ liệu tối thiểu 1 lần "quét" (sweep) cần để kiểm tra các bất
- * biến A1-A12 (xem docs/simulator-architecture.md §11). Cố tình KHÔNG dùng
+ * biến A1-A12 (xem thiết kế simulator §11). Cố tình KHÔNG dùng
  * type của Prisma trực tiếp — evaluateSimulationAssertions() (cùng thư mục)
  * là hàm THUẦN, không đụng DB, nên input của nó phải là dữ liệu thuần.
  * Việc TRUY VẤN DB để lắp ra input này là trách nhiệm của 1 lớp khác

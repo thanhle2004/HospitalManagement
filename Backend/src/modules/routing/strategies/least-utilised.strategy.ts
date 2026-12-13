@@ -17,10 +17,10 @@ import {
  * gian thực nhưng nếu routing chỉ được hỏi vào đúng những lúc phòng đó rảnh
  * thì con số ở đây vẫn thấp. Muốn utilisation thật cần
  * MetricsCollector theo dõi busy-time tích luỹ theo simulation clock (xem
- * docs/simulator-architecture.md §10) — việc đó thuộc Phase 4+, CHƯA làm ở
- * đây. Ghi rõ giới hạn này thay vì che giấu, vì strategy này sẽ được dùng để
- * SO SÁNH với chiến lược khác trong 1 thesis — kết quả sai lệch do xấp xỉ
- * cần được biết trước, không phải phát hiện sau khi đã kết luận.
+ * thiết kế simulator §10) — CHƯA làm ở đây. Ghi rõ giới hạn này thay vì che
+ * giấu, vì strategy này được dùng để SO SÁNH với các chiến lược khác — kết
+ * quả sai lệch do xấp xỉ cần được biết trước, không phải phát hiện sau khi đã
+ * kết luận.
  *
  * CÓ TRẠNG THÁI (tích luỹ qua nhiều lần gọi, giống RoundRobinStrategy) —
  * phải dùng lại đúng 1 instance qua toàn bộ vòng đời ứng dụng/run.

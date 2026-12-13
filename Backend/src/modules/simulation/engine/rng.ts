@@ -1,6 +1,6 @@
 /**
  * Bộ sinh số ngẫu nhiên tất định cho Simulator (xem
- * docs/simulator-architecture.md §3.4 — "Determinism guarantees").
+ * thiết kế simulator §3.4 — "Determinism guarantees").
  *
  * Ý tưởng cốt lõi: KHÔNG dùng 1 PRNG duy nhất dùng chung cho mọi thứ (arrival
  * time, chọn Flow, service time, no-show...) — vì khi đó thêm/bớt 1 lệnh gọi

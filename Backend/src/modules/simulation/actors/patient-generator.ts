@@ -1,6 +1,6 @@
 /**
  * Giả lập hành vi của 1 bệnh nhân thật (xem
- * docs/simulator-architecture.md §4 "Orchestrator and actors"). CHỈ gọi các
+ * thiết kế simulator §4 "Orchestrator and actors"). CHỈ gọi các
  * service production thật — VisitsService.create()/findDetailById() và
  * CheckInService.checkIn() — KHÔNG BAO GIỜ gọi thẳng RoutingEngineService.
  * Routing luôn được QUAN SÁT (đợi kết quả), không bao giờ bị KÍCH bởi actor
@@ -97,7 +97,7 @@ export class PatientGenerator {
           this.config.simulationRunId,
         )
       : await this.visitsService.create(payload.patientId, { flowId: payload.flowId });
-    // [Phase 4] Sự kiện thuần ghi sổ — xem patient-flow-events.ts. Phát ngay
+    // Sự kiện thuần ghi sổ — xem patient-flow-events.ts. Phát ngay
     // ở simTimeMs hiện tại (tạo Visit không tiêu tốn thời gian mô phỏng).
     ctx.schedule({ simTimeMs: ctx.now, type: 'VISIT_CREATED', visitId: visit.id });
     await this.progressVisit(ctx, visit.id);

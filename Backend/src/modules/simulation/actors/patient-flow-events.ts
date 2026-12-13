@@ -1,7 +1,7 @@
 /**
  * Từ vựng sự kiện dùng chung giữa PatientGenerator và DoctorSimulator, chạy
  * trên CÙNG 1 SimulationEngine<PatientFlowEventType> (xem
- * docs/simulator-architecture.md §6.2). Chỉ gồm các COMMAND event mà 2 actor
+ * thiết kế simulator §6.2). Chỉ gồm các COMMAND event mà 2 actor
  * này thực sự lên lịch/xử lý ở Phase 2 — các OBSERVATION event (VISIT_
  * CREATED, ROUTING_STARTED...) sẽ được ghi nhận riêng ở Phase 4 bằng cách
  * subscribe EventEmitter2 thật của ứng dụng, không phải do actor tự phát ra.
@@ -21,7 +21,7 @@
  *    với nhau trong cùng 1 handler; tách ra chỉ có ý nghĩa nếu cần mốc thời
  *    gian log riêng cho "nhìn thấy hàng đợi" so với "bắt đầu khám".
  *
- * [Phase 4] Bổ sung VISIT_CREATED và SERVICE_STARTED — 2 event THUẦN GHI SỔ
+ * Bổ sung VISIT_CREATED và SERVICE_STARTED — 2 event THUẦN GHI SỔ
  * (không có handler nào xử lý, không ai gọi service thật khi dispatch),
  * phát ra đúng lúc PatientGenerator/DoctorSimulator đã biết visitId/
  * visitStepId tương ứng. Lý do cần: MetricsCollector (chạy qua
@@ -45,7 +45,7 @@ export type PatientFlowEventType =
   | 'DOCTOR_POLL'
   | 'SERVICE_STARTED'
   | 'SERVICE_END'
-  // [Phase 4] SimulationOrchestrator — không thuộc về patient hay doctor,
+  // SimulationOrchestrator — không thuộc về patient hay doctor,
   // nhưng chạy trên CÙNG 1 engine nên cần góp mặt ở đây (xem lý giải trong
   // giữ 1 union duy nhất thay vì hợp nhất 2 kiểu generic khác nhau).
   | 'ASSERTION_SWEEP';
@@ -65,7 +65,7 @@ export interface PatientFlowPayload {
 /** Ánh xạ roomId -> deviceId/doctorId tổng hợp của 1 SimulationRun, dựng từ
  * ProvisionedRoomFixture[] (kết quả của SimulationFixturesService.
  * provisionFixtures() — Phase 0). 2 actor không tự tra Phase 0's fixtures —
- * SimulationOrchestrator (Phase 4) dựng map này 1 lần rồi truyền vào cả hai. */
+ * SimulationOrchestrator dựng map này 1 lần rồi truyền vào cả hai. */
 export interface RoomFixtureMaps {
   roomIdToDeviceId: Map<number, string>;
   roomIdToDoctorId: Map<number, string>;

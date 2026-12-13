@@ -8,7 +8,7 @@
  * 1 burst thật — NHIỀU request cùng lúc — nhưng có thể GIỚI HẠN mức độ
  * song song, tránh kết quả đo được bị bóp méo bởi giới hạn hạ tầng (vd
  * Prisma connection pool cạn kiệt) thay vì phản ánh đúng hành vi bệnh viện
- * thật (xem docs/simulator-architecture.md §2.5 — "measuring Prisma pool
+ * thật (xem thiết kế simulator §2.5 — "measuring Prisma pool
  * exhaustion, not hospital dynamics").
  */
 export async function runWithConcurrencyLimit<TItem, TResult>(

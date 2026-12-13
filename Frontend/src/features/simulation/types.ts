@@ -1,5 +1,5 @@
 // Khớp với Backend/src/modules/simulation/{metrics,orchestrator}/*.ts
-// (Phase 4-6). Xem docs/simulator-architecture.md nếu cần đối chiếu ngược.
+//. Xem thiết kế simulator nếu cần đối chiếu ngược.
 import type { components } from "@/generated/critical-staff-contract";
 
 export type SimulationRunStatus =

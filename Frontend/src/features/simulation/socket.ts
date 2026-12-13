@@ -1,5 +1,5 @@
 /**
- * [Phase 6] Client cho namespace /simulation (xem Backend/.../simulation.gateway.ts).
+ * Client cho namespace /simulation (xem Backend/.../simulation.gateway.ts).
  *
  * CHƯA được hooks.ts sử dụng mặc định — lý do: RealtimeGateway (gateway
  * thật đã có sẵn trong Backend, không phải do phase này tạo ra) yêu cầu

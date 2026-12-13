@@ -62,7 +62,7 @@ export class DevicesRepository {
     });
   }
 
-  /** [Simulator Phase 0] Xoá cứng — CHỈ dùng cho Device tổng hợp do fixtures
+  /** Xoá cứng — CHỈ dùng cho Device tổng hợp do fixtures
    * service tạo ra. CheckInLog.deviceId là quan hệ tuỳ chọn (SET NULL) nên
    * không bị chặn nếu còn log tham chiếu tới thiết bị này. */
   deleteManyByIds(

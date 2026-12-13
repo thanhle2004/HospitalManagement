@@ -1,9 +1,0 @@
-{
-  "shard": 3,
-  "shards": 4,
-  "runs": 360,
-  "generated": 360,
-  "reused": 0,
-  "node": "v22.13.1",
-  "endedAt": "2026-10-29T18:25:23.482Z"
-}

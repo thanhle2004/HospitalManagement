@@ -91,7 +91,7 @@ export class PatientsRepository {
     return db.patient.create({ data });
   }
 
-  /** [Simulator Phase 0] Bulk insert — MySQL createMany không trả id, nên
+  /** Bulk insert — MySQL createMany không trả id, nên
    * caller phải tự query lại (vd findAllBySimulationRun) nếu cần id ngay. */
   createMany(
     data: Prisma.PatientCreateManyInput[],
@@ -101,7 +101,7 @@ export class PatientsRepository {
     return db.patient.createMany({ data });
   }
 
-  /** [Simulator Phase 0] Toàn bộ Patient tổng hợp thuộc 1 run mô phỏng. */
+  /** Toàn bộ Patient tổng hợp thuộc 1 run mô phỏng. */
   findAllBySimulationRun(
     simulationRunId: string,
     db: Db = this.prisma,
@@ -112,7 +112,7 @@ export class PatientsRepository {
     });
   }
 
-  /** [Simulator Phase 0] Dọn Patient tổng hợp — CHỈ an toàn gọi SAU KHI mọi
+  /** Dọn Patient tổng hợp — CHỈ an toàn gọi SAU KHI mọi
    * Visit của run này đã bị xoá (Visit.patientId là quan hệ bắt buộc, mặc
    * định RESTRICT — xem SimulationFixturesService.teardownRun). */
   deleteManyBySimulationRun(

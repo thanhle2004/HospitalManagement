@@ -1,6 +1,6 @@
 /**
  * Giả lập hành vi của 1 bác sĩ thật (xem
- * docs/simulator-architecture.md §4). CHỈ gọi DoctorService.getMyQueue()/
+ * thiết kế simulator §4). CHỈ gọi DoctorService.getMyQueue()/
  * startExam()/completeExam() — cùng 3 method mà DoctorController thật expose
  * cho ứng dụng bác sĩ dùng, không có đường tắt nào khác.
  *
@@ -57,7 +57,7 @@ export class DoctorSimulator {
     if (!doctorId) {
       // Scenario này không cấp bác sĩ cho phòng — bệnh nhân chờ vô thời hạn
       // trong lần chạy này, đúng như hệ thống thật sẽ chờ nếu không ai trực
-      // (chính là Scenario 6 "Doctor leaves room" trong docs/simulator-architecture.md §12).
+      // (chính là Scenario 6 "Doctor leaves room" trong thiết kế simulator §12).
       return;
     }
 
@@ -77,7 +77,7 @@ export class DoctorSimulator {
 
     await this.doctorService.startExam(doctorId, head.visitAssignmentId);
 
-    // [Phase 4] Sự kiện thuần ghi sổ — xem patient-flow-events.ts.
+    // Sự kiện thuần ghi sổ — xem patient-flow-events.ts.
     ctx.schedule({
       simTimeMs: ctx.now,
       type: 'SERVICE_STARTED',

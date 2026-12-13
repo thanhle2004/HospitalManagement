@@ -35,7 +35,7 @@ export class VisitsRepository {
     return db.visit.findUnique({ where: { id }, include: { flow: true } });
   }
 
-  /** [Phase 8] Tải toàn bộ graph của các Visit thuộc 1 SimulationRun để
+  /** Tải toàn bộ graph của các Visit thuộc 1 SimulationRun để
    * SimulationAssertionsRunner lấy state theo run và kiểm tra A1-A12. */
   findAllBySimulationRunWithGraph(
     simulationRunId: string,
@@ -106,7 +106,7 @@ export class VisitsRepository {
     return db.visit.update({ where: { id }, data: { status, ...extra } });
   }
 
-  /** [Simulator Phase 0] Xoá toàn bộ Visit tổng hợp của 1 run — cascades qua
+  /** Xoá toàn bộ Visit tổng hợp của 1 run — cascades qua
    * VisitStep -> VisitAssignment -> VisitToken/CheckInLog/RoomQueueEntry và
    * VisitStep -> RoutingQueue/VisitStepDependency (xem schema.prisma). PHẢI
    * gọi TRƯỚC PatientsRepository.deleteManyBySimulationRun trong cùng 1
