@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { acceptsMutationOrigin } from "./origin-policy";
 import { createHash } from "node:crypto";
 import { STAFF_ACCESS_COOKIE, STAFF_REFRESH_COOKIE } from "@/features/auth/cookies";
 
@@ -133,9 +134,7 @@ export async function refreshSession(
 }
 
 export function isSameOriginMutation(request: Request): boolean {
-  if (["GET", "HEAD", "OPTIONS"].includes(request.method)) return true;
-  const origin = request.headers.get("origin");
-  return origin !== null && origin === new URL(request.url).origin;
+  return acceptsMutationOrigin(request, process.env.BFF_PUBLIC_ORIGINS);
 }
 
 export function copyBackendResponse(response: Response): Response {

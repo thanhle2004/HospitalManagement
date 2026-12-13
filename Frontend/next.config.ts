@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Quick Tunnel hostnames rotate on restart; this applies only to next dev.
+  allowedDevOrigins: ["*.trycloudflare.com"],
   async headers() {
     return [
       {
