@@ -12,6 +12,14 @@ import { SimulationEnabledGuard } from '../simulation-enabled.guard';
 import * as fs from 'node:fs';
 
 const config: LabConfig = { policyId: 'RESIDUAL_WORKLOAD_ETA', baseline: 'SYSTEM', patientCount: 4, seed: 90_000_002, workflow: 'INDEPENDENT', processingProfile: 'HETEROGENEOUS', roomAllocation: 'BALANCED' };
+// Registered checkpoints are research artifacts that are not part of the repository;
+// classification tests use a stand-in file so they do not depend on local research data.
+const CHECKPOINT = /research_rl[\\/]artifacts[\\/].*(model-final\.zip|candidate-value-model\.pt)$/;
+function withRegisteredCheckpoints() {
+  const exists = fs.existsSync, read = fs.readFileSync;
+  jest.spyOn(fs, 'existsSync').mockImplementation(path => CHECKPOINT.test(String(path)) || exists(path));
+  jest.spyOn(fs, 'readFileSync').mockImplementation(((path: fs.PathOrFileDescriptor, ...rest: unknown[]) => CHECKPOINT.test(String(path)) ? Buffer.from('checkpoint-fixture') : (read as (...args: unknown[]) => unknown)(path, ...rest)) as typeof fs.readFileSync);
+}
 describe('AI Routing Lab isolation and execution', () => {
   it.each([20261001, 5002001, 5601001, 5601036, -1, 100000000])('rejects non-demonstration seed %s', seed => {
     expect(LabConfigSchema.safeParse({ ...config, seed }).success).toBe(false);
@@ -49,6 +57,7 @@ describe('AI Routing Lab isolation and execution', () => {
     jest.restoreAllMocks();
   });
   it('separates missing dependencies from historical validation and discovers executables', async () => {
+    withRegisteredCheckpoints();
     jest.spyOn(InferenceWorker.prototype, 'start').mockRejectedValue(new Error("ModuleNotFoundError: No module named 'torch'"));
     const policies = await discoverPolicies();
     expect(policies.filter(p => p.trainingRequirement).every(p => !p.available && p.availability === 'Missing Runtime Dependency')).toBe(true);
@@ -57,6 +66,7 @@ describe('AI Routing Lab isolation and execution', () => {
     jest.restoreAllMocks();
   });
   it('does not load models on the initial nonblocking capability response', async () => {
+    withRegisteredCheckpoints();
     const start = jest.spyOn(InferenceWorker.prototype, 'start');
     const policies = await discoverPolicies(false);
     expect(policies.filter(p => p.trainingRequirement).every(p => !p.available && p.availability === 'Checking readiness')).toBe(true);
@@ -71,6 +81,7 @@ describe('AI Routing Lab isolation and execution', () => {
     jest.restoreAllMocks();
   });
   it('reports an incompatible feature schema without exposing a runnable model', async () => {
+    withRegisteredCheckpoints();
     jest.spyOn(InferenceWorker.prototype, 'start').mockRejectedValue(new Error('Incompatible Schema: candidate normalization manifest'));
     const policies = await discoverPolicies();
     expect(policies.filter(p => p.trainingRequirement).every(p => !p.available && p.availability === 'Incompatible Schema')).toBe(true);
@@ -80,11 +91,24 @@ describe('AI Routing Lab isolation and execution', () => {
     expect(Reflect.getMetadata(GUARDS_METADATA, AiRoutingLabController)).toContain(SimulationEnabledGuard);
     expect(Reflect.getMetadata('permissions', AiRoutingLabController)).toEqual(['simulation.manage']);
   });
-  it('loads actual reports and the unexecuted confirmation record', () => {
+  // The recorded-report assertions live in lab.research-data.spec.ts (npm run test:research).
+  it('reports research data that is not included in this distribution', () => {
+    const exists = fs.existsSync;
+    jest.spyOn(fs, 'existsSync').mockImplementation(path => /[\\/](docs|research_rl[\\/]artifacts[\\/].*\.json)$/.test(String(path)) ? false : exists(path));
     const history = researchHistory();
-    expect(history.phases.length).toBeGreaterThanOrEqual(19);
-    expect(history.artifacts.find(a => a.source.endsWith('/confirmation-results.json'))?.data).toMatchObject({ status: 'NOT_RUN', authorized: false });
-    expect(history.phases.find(p => p.source.includes('6a'))?.content).toContain('NO LOOKAHEAD IMPROVEMENT');
+    expect(history.availability).toMatchObject({ status: 'NOT_INCLUDED', reports: 'NOT_INCLUDED' });
+    expect(history.phases).toEqual([]);
+    expect(history.artifacts.every(a => a.status === 'NOT_INCLUDED' && a.unavailable)).toBe(true);
+    jest.restoreAllMocks();
+  });
+  it('distinguishes an unreadable research artifact from a missing one', () => {
+    const exists = fs.existsSync, read = fs.readFileSync, broken = /confirmation-results\.json$/;
+    jest.spyOn(fs, 'existsSync').mockImplementation(path => broken.test(String(path)) || exists(path));
+    jest.spyOn(fs, 'readFileSync').mockImplementation(((path: fs.PathOrFileDescriptor, ...rest: unknown[]) => broken.test(String(path)) ? '{ not json' : (read as (...args: unknown[]) => unknown)(path, ...rest)) as typeof fs.readFileSync);
+    const history = researchHistory();
+    expect(history.availability.status).toBe('LOAD_FAILED');
+    expect(history.artifacts.find(a => broken.test(a.source))).toMatchObject({ status: 'LOAD_FAILED', unavailable: true, error: 'INVALID_JSON' });
+    jest.restoreAllMocks();
   });
   it('validates run lookup paths and input without launching jobs', async () => {
     const lab = new AiRoutingLabService();

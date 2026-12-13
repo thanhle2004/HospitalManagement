@@ -10,17 +10,53 @@ import {
   QueueEntrySource,
 } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
+import { createHash } from 'node:crypto';
 
 const prisma = new PrismaClient();
+
+// Seed credentials come only from the environment; there are no built-in
+// defaults. SHA-256 digests of demo credentials that were published in earlier
+// versions of this repository: those values must never be reused.
+const PUBLISHED_CREDENTIAL_SHA256 = new Set([
+  '9a4aabf0e5cf71cae2cea646613ce7e2a5919fa758e56819704be25a3a2c1f0b',
+  '1959719705d46b7f722c4af081013f8f52d9fadba09d742cc84af7e8cd4f72c6',
+  '81e22496bd87e5ffae5f2c933154e65c1f290a6cc921072c4f5d3fd08d9b9a87',
+]);
+const MIN_SEED_SECRET_LENGTH = 12;
+
+function requiredSeedSecret(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Seed: ${name} is required (no default credentials are built in)`);
+  }
+  if (value.length < MIN_SEED_SECRET_LENGTH) {
+    throw new Error(`Seed: ${name} must be at least ${MIN_SEED_SECRET_LENGTH} characters`);
+  }
+  if (PUBLISHED_CREDENTIAL_SHA256.has(createHash('sha256').update(value).digest('hex'))) {
+    throw new Error(`Seed: ${name} matches a credential previously published in this repository; choose a new value`);
+  }
+  return value;
+}
 
 // ─────────────────────────────────────────────────────────────────────────
 // Helper — mỗi hàm idempotent (chạy lại nhiều lần không tạo trùng), TRỪ
 // phần "Visit demo" ở cuối — xem ghi chú cleanup trước khi tạo.
 // ─────────────────────────────────────────────────────────────────────────
 
-async function seedAdmin() {
+async function ensureRoleAssignment(userId: string, roleCode: string) {
+  // RBAC migrations backfill assignments only for users that existed at migration time;
+  // seeded staff need the same assignment so their role permissions apply.
+  const role = await prisma.role.findUnique({ where: { code: roleCode } });
+  if (!role) throw new Error(`Seed: role ${roleCode} is missing; run migrations first`);
+  await prisma.userRoleAssignment.upsert({
+    where: { userId_roleId: { userId, roleId: role.id } },
+    update: {},
+    create: { userId, roleId: role.id },
+  });
+}
+
+async function seedAdmin(adminPassword: string) {
   const adminEmail = process.env.SEED_ADMIN_EMAIL || 'admin@hospital.local';
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'ChangeMe123!';
   const passwordHash = await bcrypt.hash(adminPassword, 10);
 
   const admin = await prisma.user.upsert({
@@ -34,6 +70,7 @@ async function seedAdmin() {
     },
   });
 
+  await ensureRoleAssignment(admin.id, 'ADMIN');
   console.log('✅ Admin demo account created (credentials omitted from logs)');
   return admin;
 }
@@ -53,7 +90,7 @@ async function seedDefaultPatientType() {
 }
 
 async function seedDoctor(email: string, fullName: string, passwordHash: string) {
-  return prisma.user.upsert({
+  const doctor = await prisma.user.upsert({
     where: { email },
     update: {},
     create: {
@@ -63,6 +100,8 @@ async function seedDoctor(email: string, fullName: string, passwordHash: string)
       profile: { create: { fullName } },
     },
   });
+  await ensureRoleAssignment(doctor.id, 'DOCTOR');
+  return doctor;
 }
 
 async function seedRoomType(name: string, avgProcessTimeSeconds: number) {
@@ -185,7 +224,7 @@ async function seedQrScanner(
   });
 }
 
-async function seedPhysicalHospitalRooms(roomTypes: HospitalRoomTypes) {
+async function seedPhysicalHospitalRooms(roomTypes: HospitalRoomTypes, scannerSecret: string) {
   const fixtures: PhysicalRoomSeed[] = [
     // Tầng trệt — tiếp nhận, đo sinh hiệu và ưu tiên người lớn tuổi.
     { roomNumber: 'TN01', name: 'Tiếp nhận & Sinh hiệu 1', roomTypeId: roomTypes.vitalSigns, status: RoomStatus.ACTIVE, sortOrder: 1 },
@@ -229,7 +268,7 @@ async function seedPhysicalHospitalRooms(roomTypes: HospitalRoomTypes) {
     { roomNumber: 'P402', name: 'Phòng Tư vấn kết luận 2', roomTypeId: roomTypes.conclusion, status: RoomStatus.ACTIVE, sortOrder: 402 },
   ];
 
-  const scannerSecretHash = await bcrypt.hash('Scanner123!', 10);
+  const scannerSecretHash = await bcrypt.hash(scannerSecret, 10);
   const roomsByNumber = new Map<
     string,
     Awaited<ReturnType<typeof seedRoom>>
@@ -719,12 +758,18 @@ async function seedClinicServices(roomTypes: HospitalRoomTypes) {
 }
 
 async function main() {
-  await seedAdmin();
+  // Validate every credential before writing anything.
+  const credentials = {
+    adminPassword: requiredSeedSecret('SEED_ADMIN_PASSWORD'),
+    doctorPassword: requiredSeedSecret('SEED_DOCTOR_PASSWORD'),
+    scannerSecret: requiredSeedSecret('SEED_SCANNER_SECRET'),
+  };
+  await seedAdmin(credentials.adminPassword);
   const patientType = await seedDefaultPatientType();
 
   console.log('\n--- Dữ liệu demo cho Dashboard ---');
 
-  const doctorPasswordHash = await bcrypt.hash('Doctor123!', 10);
+  const doctorPasswordHash = await bcrypt.hash(credentials.doctorPassword, 10);
   const doctorsByEmail = new Map<
     string,
     Awaited<ReturnType<typeof seedDoctor>>
@@ -773,7 +818,7 @@ async function main() {
   };
 
   console.log('\n--- Hạ tầng phòng khám vật lý ---');
-  const hospitalRooms = await seedPhysicalHospitalRooms(hospitalRoomTypes);
+  const hospitalRooms = await seedPhysicalHospitalRooms(hospitalRoomTypes, credentials.scannerSecret);
   const { roomsByNumber } = hospitalRooms;
   const roomP101 = roomsByNumber.get('P101')!;
   const roomP102 = roomsByNumber.get('P102')!;

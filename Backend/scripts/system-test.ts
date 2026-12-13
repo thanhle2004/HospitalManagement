@@ -94,9 +94,16 @@ const apiBaseUrl = (process.env.SYSTEM_TEST_API_URL ?? 'http://localhost:3000').
   '',
 );
 const adminEmail = process.env.SYSTEM_TEST_ADMIN_EMAIL ?? 'admin@hospital.local';
-const adminPassword = process.env.SYSTEM_TEST_ADMIN_PASSWORD ?? 'ChangeMe123!';
-const doctorPassword = process.env.SYSTEM_TEST_DOCTOR_PASSWORD ?? 'Doctor123!';
-const scannerSecret = process.env.SYSTEM_TEST_SCANNER_SECRET ?? 'Scanner123!';
+// Credentials must match the ones the target database was seeded with; there
+// are no built-in defaults.
+function requiredCredential(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`${name} is required to run the system test`);
+  return value;
+}
+const adminPassword = requiredCredential('SYSTEM_TEST_ADMIN_PASSWORD');
+const doctorPassword = requiredCredential('SYSTEM_TEST_DOCTOR_PASSWORD');
+const scannerSecret = requiredCredential('SYSTEM_TEST_SCANNER_SECRET');
 
 const systemSteps: SystemStepFixture[] = [
   { code: 'DERM_TEST', roomTypeName: 'Da liễu', expectedRoomNumber: 'P111' },
@@ -344,6 +351,26 @@ async function run(): Promise<void> {
   let firstDoctorToken: string | null = null;
   let firstDeviceToken: string | null = null;
 
+  // Routing only selects rooms whose on-duty doctor has confirmed the room, so each
+  // doctor confirms through the production endpoint before routing is triggered.
+  for (const fixture of systemSteps) {
+    const room = await prisma.room.findFirst({ where: { roomNumber: fixture.expectedRoomNumber } });
+    assert(room, `Thiếu phòng ${fixture.expectedRoomNumber}`);
+    const duty = await prisma.doctorAssignment.findFirst({
+      where: { roomId: room.id, startTime: { lte: new Date() }, OR: [{ endTime: null }, { endTime: { gt: new Date() } }] },
+      include: { doctor: true },
+      orderBy: { startTime: 'desc' },
+    });
+    assert(duty, `Phòng ${fixture.expectedRoomNumber} chưa có bác sĩ trực`);
+    if (duty.roomConfirmedAt) continue;
+    let tokens = doctorTokensByEmail.get(duty.doctor.email);
+    if (!tokens) {
+      tokens = await loginStaff(duty.doctor.email, doctorPassword);
+      doctorTokensByEmail.set(duty.doctor.email, tokens);
+    }
+    resetConfirmedAssignmentIds.add(duty.id);
+    await apiRequest(`/doctor/duty-assignments/${duty.id}/confirm-room`, { method: 'POST', token: tokens.accessToken });
+  }
   for (const [index, fixture] of systemSteps.entries()) {
     await apiRequest('/routing/process-now', {
       method: 'POST',

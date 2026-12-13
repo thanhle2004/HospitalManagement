@@ -1,4 +1,5 @@
 import { spawn, spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { requireIsolatedDatabaseUrl } from '../../src/contract-harness/isolated-database.guard';
 
 const databaseUrl = process.env.DATABASE_URL;
@@ -8,6 +9,13 @@ const e2eDatabaseUrl = requireIsolatedDatabaseUrl(
   process.env.CI === 'true',
 );
 
+// Fresh random credentials for every run: the disposable database is seeded
+// with them and the system test logs in with the same values.
+const randomCredential = (): string => `e2e-${randomBytes(24).toString('base64url')}`;
+const adminPassword = randomCredential();
+const doctorPassword = randomCredential();
+const scannerSecret = randomCredential();
+
 const env = {
   ...process.env,
   NODE_ENV: 'test',
@@ -15,11 +23,13 @@ const env = {
   DATABASE_URL: e2eDatabaseUrl,
   SYSTEM_TEST_API_URL: 'http://127.0.0.1:3100',
   SEED_ADMIN_EMAIL: 'admin@hospital.local',
-  SEED_ADMIN_PASSWORD: 'ChangeMe123!',
+  SEED_ADMIN_PASSWORD: adminPassword,
+  SEED_DOCTOR_PASSWORD: doctorPassword,
+  SEED_SCANNER_SECRET: scannerSecret,
   SYSTEM_TEST_ADMIN_EMAIL: 'admin@hospital.local',
-  SYSTEM_TEST_ADMIN_PASSWORD: 'ChangeMe123!',
-  SYSTEM_TEST_DOCTOR_PASSWORD: 'Doctor123!',
-  SYSTEM_TEST_SCANNER_SECRET: 'Scanner123!',
+  SYSTEM_TEST_ADMIN_PASSWORD: adminPassword,
+  SYSTEM_TEST_DOCTOR_PASSWORD: doctorPassword,
+  SYSTEM_TEST_SCANNER_SECRET: scannerSecret,
 };
 
 function run(command: string, args: string[]): void {

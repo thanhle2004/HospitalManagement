@@ -29,6 +29,7 @@
     "db:backup": "powershell -NoProfile -File scripts/database/backup.ps1",
     "test": "jest",
     "test:ci": "jest --runInBand",
+    "test:research": "jest --config jest.research.config.js --runInBand",
     "test:system": "ts-node --transpile-only scripts/system-test.ts",
     "test:system:isolated": "ts-node --transpile-only scripts/e2e/run-isolated-system-test.ts",
     "test:watch": "jest --watch",
