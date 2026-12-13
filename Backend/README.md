@@ -5,54 +5,36 @@ Backend NestJS + Prisma + MySQL cho hệ thống tối ưu luồng khám chữa 
 ## Cấu trúc
 ```
 src/
-  common/
-    decorators/
-      public.decorator.ts          # @Public() — bỏ qua JwtAuthGuard cho route này
-    filters/
-      all-exceptions.filter.ts     # chuẩn hoá lỗi HTTP + lỗi Prisma (P2002, P2025, P2003...)
-    interceptors/
-      transform.interceptor.ts     # bọc response thành công: { success, statusCode, data }
-  config/
-    configuration.ts                # namespace config đọc từ .env
-    validation.schema.ts            # Joi schema — app fail ngay khi start nếu thiếu env bắt buộc
-  prisma/
-    prisma.service.ts               # wrap PrismaClient + helper transaction() (Unit of Work)
-    prisma.module.ts                # @Global module, export PrismaService
+  common/          # decorators (@Public), filters, interceptors,
+                   # middleware (request id), security (redaction), utils (graph/DAG), websocket
+  config/          # configuration.ts + validation.schema.ts (Joi — dừng khi thiếu env bắt buộc)
+  prisma/          # PrismaService + transaction() (Unit of Work)
+  contract-harness/# kiểm thử hợp đồng API Staff và ma trận phân quyền
   modules/
-    auth/                           # Phase 1 — JWT auth cho Admin/Doctor
-      dto/                          # LoginDto, RefreshTokenDto, TokenResponseDto
-      guards/                       # JwtAuthGuard (global), RolesGuard (global)
-      decorators/                   # @Roles(...), @CurrentUser()
-      strategies/jwt.strategy.ts
-      repositories/refresh-token.repository.ts
-      auth.service.ts               # login / refresh (có rotation) / logout
-      auth.controller.ts            # POST /auth/login, /auth/refresh, /auth/logout
-    users/                          # Phase 1 — Admin quản lý Doctor + self-service
-      dto/
-      users.repository.ts
-      users.mapper.ts               # ẩn passwordHash khỏi mọi response
-      users.service.ts
-      users.controller.ts
-    health/                         # health check qua @nestjs/terminus
-      health.controller.ts          # GET /health/live và /health/ready (public)
-    patient-auth/                   # JWT Patient + xác minh Firebase Phone Authentication
-      dto/                          # Firebase ID token, hoàn tất hồ sơ, refresh...
-      guards/patient-jwt-auth.guard.ts    # KHÔNG global — gắn thủ công @UseGuards()
-      strategies/patient-jwt.strategy.ts  # strategy tên 'patient-jwt', secret RIÊNG với Staff
-      decorators/current-patient.decorator.ts
-      repositories/                 # PatientOtpRepository cũ + PatientSessionRepository
-      firebase-phone-auth.service.ts # xác minh Firebase ID token và phone_number
-      patient-auth.service.ts       # login/register ticket / refresh / logout
-      patient-auth.controller.ts    # POST /patient-auth/...
-    patients/                       # Phase 2 — hồ sơ Patient (Admin CRUD đầy đủ sẽ ở Phase 3)
-      patients.repository.ts        # export dùng chung cho patient-auth + các phase sau (Visit...)
-      patients.mapper.ts
-      patients.controller.ts        # GET /patients/me (self-service)
-  app.module.ts                     # đăng ký JwtAuthGuard + RolesGuard làm global guard
-  main.ts
+    auth/                # phiên Staff (/api/v1/auth/sessions) + endpoint /auth tương thích
+    rbac/                # role, permission, PermissionsGuard, quản lý vai trò Staff
+    users/               # Admin quản lý Doctor, hồ sơ cá nhân, đổi mật khẩu
+    patient-auth/        # Firebase Phone Authentication -> phiên Patient (JWT riêng)
+    patients/            # hồ sơ Patient, quản trị Patient
+    device-auth/ devices/# thiết bị quét QR và token thiết bị
+    room-types/ rooms/   # loại phòng, phòng vật lý, trạng thái runtime
+    doctor-assignments/  # phân công bác sĩ trực phòng
+    doctor/              # workspace bác sĩ: xác nhận phòng, hàng đợi, bắt đầu/hoàn tất khám
+    flows/               # quy trình khám dạng DAG (Flow/FlowStep/FlowDependency)
+    patient-types/       # loại bệnh nhân
+    visits/              # Visit + VisitStep runtime, vòng đời lượt khám
+    routing/             # Routing Engine và các routing strategy
+    check-in/            # check-in bằng QR, hàng đợi phòng
+    admin-queue/         # Admin theo dõi/điều chỉnh hàng đợi toàn viện
+    realtime/            # Socket.IO gateway cho Admin/Doctor/Patient
+    activity-log/        # audit log
+    health/              # /health/live, /health/ready
+    simulation/          # Admin Patient Flow Simulator + AI Routing Lab (tắt mặc định)
 prisma/
-  schema.prisma         # toàn bộ domain: Auth, Patient, Room, Flow/Workflow (DAG), Visit runtime, Routing, Audit
-  seed.ts                # tạo tài khoản Admin đầu tiên + PatientType mặc định "STANDARD"
+  schema.prisma    # domain: Auth/RBAC, Patient, Room, Flow (DAG), Visit runtime, Routing, Audit, Simulation
+  migrations/      # migration SQL theo thứ tự thời gian
+  seed.ts          # dữ liệu khởi tạo (idempotent) — xem mục 4
+scripts/           # database safety, contract generation, system test
 ```
 
 ### Response format
@@ -109,16 +91,43 @@ npm install
 
 ## 2. Cấu hình database + JWT
 
-```powershell
-Copy-Item .env.example .env
-```
+Repository không chứa file môi trường mẫu. Tạo file `Backend/.env` (đã được `.gitignore` loại trừ — **không commit**) với các biến dưới đây. Giá trị cấu hình được kiểm tra khi khởi động trong `src/config/validation.schema.ts`; thiếu biến bắt buộc thì app dừng ngay.
 
-Sửa `.env`:
-```
-DATABASE_URL="mysql://root:password@localhost:3306/hospital_management"
-JWT_ACCESS_SECRET="<chuỗi random dài>"
-JWT_REFRESH_SECRET="<chuỗi random khác>"
-```
+Bắt buộc:
+
+| Biến | Mục đích |
+|---|---|
+| `DATABASE_URL` | Chuỗi kết nối MySQL, dạng `mysql://USER:PASSWORD@HOST:PORT/DATABASE` |
+| `JWT_ACCESS_SECRET` | Khoá ký access token Staff (≥ 16 ký tự, ngẫu nhiên) |
+| `JWT_REFRESH_SECRET` | Khoá ký refresh token Staff (≥ 16 ký tự, khác các khoá khác) |
+| `JWT_PATIENT_ACCESS_SECRET` | Khoá ký access token Patient (≥ 16 ký tự) |
+| `JWT_PATIENT_REFRESH_SECRET` | Khoá ký refresh token Patient (≥ 16 ký tự) |
+| `JWT_DEVICE_ACCESS_SECRET` | Khoá ký token thiết bị quét QR (≥ 16 ký tự) |
+| `CORS_ORIGINS` | Danh sách origin frontend, phân tách bằng dấu phẩy, không dùng `*` (bắt buộc khi `NODE_ENV=production`) |
+
+Tuỳ chọn (có giá trị mặc định):
+
+| Biến | Mục đích | Mặc định |
+|---|---|---|
+| `NODE_ENV` | `development` \| `production` \| `test` | `development` |
+| `PORT` | Cổng HTTP của API | `3000` |
+| `SWAGGER_ENABLED` | Bật Swagger UI tại `/docs` | `true` (dev), `false` (production) |
+| `JWT_ACCESS_EXPIRES_IN` / `JWT_REFRESH_EXPIRES_IN` | Thời hạn token Staff | `15m` / `7d` |
+| `JWT_PATIENT_ACCESS_EXPIRES_IN` / `JWT_PATIENT_REFRESH_EXPIRES_IN` | Thời hạn token Patient | `30m` / `30d` |
+| `JWT_DEVICE_ACCESS_EXPIRES_IN` | Thời hạn token thiết bị | `12h` |
+| `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` | Service account Firebase Admin để xác minh đăng nhập Patient bằng số điện thoại (`CLIENT_EMAIL` và `PRIVATE_KEY` phải đi cùng nhau) | — |
+| `OTP_LENGTH`, `OTP_EXPIRES_IN_SECONDS`, `OTP_RESEND_COOLDOWN_SECONDS`, `OTP_MAX_ATTEMPTS` | Chính sách OTP | `6`, `300`, `60`, `5` |
+| `AUTH_RATE_LIMIT_ENABLED` | Giới hạn tần suất đăng nhập | `true` |
+| `AUDIT_RETENTION_DAYS` | Số ngày lưu audit log (≥ 365) | `2555` |
+| `ROUTING_QR_EXPIRES_IN_SECONDS`, `ROUTING_MAX_RETRY_ATTEMPTS` | Thời hạn QR token và số lần thử lại khi phân phòng | `1800`, `5` |
+| `ROUTING_STRATEGY` | Chiến lược chọn phòng | `MIN_ESTIMATED_WAITING_TIME` |
+| `SIMULATION_ENABLED` | Bật API mô phỏng — **chỉ** dùng với database dành riêng cho mô phỏng | `false` |
+| `SEED_ADMIN_EMAIL` | Email tài khoản Admin đầu tiên do `npm run prisma:seed` tạo | `admin@hospital.local` |
+| `SEED_ADMIN_PASSWORD`, `SEED_DOCTOR_PASSWORD`, `SEED_SCANNER_SECRET` | Mật khẩu Admin, mật khẩu các tài khoản Doctor demo và secret của các thiết bị quét QR do seed tạo. **Bắt buộc khi chạy seed**, ≥ 12 ký tự, không có giá trị mặc định | — |
+
+Chỉ dùng cho Docker Compose: `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `DATABASE_URL_DOCKER` (chuỗi kết nối tới host `mysql` bên trong mạng Compose).
+
+Tạo khoá ngẫu nhiên, ví dụ: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`.
 
 Tạo database trước (nếu chưa có), chạy trong MySQL client:
 ```sql
@@ -128,18 +137,25 @@ CREATE DATABASE hospital_management CHARACTER SET utf8mb4 COLLATE utf8mb4_unicod
 ## 3. Migration + generate Prisma Client
 
 ```powershell
-npx prisma migrate dev --name init
+npm run prisma:generate
+npm run prisma:migrate:deploy   # áp dụng các migration có sẵn
 ```
 
-## 4. Seed tài khoản Admin đầu tiên
+Khi phát triển và cần tạo migration mới: `npm run prisma:migrate` (`prisma migrate dev`) — chỉ dùng trên database phát triển.
 
-Không có endpoint đăng ký Admin (đúng theo spec — chỉ Admin mới tạo được tài khoản Doctor), nên **bắt buộc** seed trước khi dùng:
+## 4. Seed dữ liệu khởi tạo
+
+Không có endpoint đăng ký Admin, nên cần seed trước khi dùng:
 
 ```powershell
 npm run prisma:seed
 ```
 
-Mặc định tạo `admin@hospital.local` / `ChangeMe123!` (đổi qua `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD` trong `.env` nếu muốn). Credential không được ghi ra log; **đổi mật khẩu ngay** sau khi login lần đầu qua `POST /users/me/change-password`.
+Seed idempotent (chạy lại nhiều lần không tạo trùng) và tạo: tài khoản Admin đầu tiên, PatientType mặc định, các RoomType/Room vật lý, tài khoản Doctor và phân công trực phòng, thiết bị quét QR, các dịch vụ khám mẫu. Mỗi tài khoản Staff được gán role RBAC tương ứng (`ADMIN`/`DOCTOR`) để quyền theo permission có hiệu lực.
+
+Seed không chứa credential mặc định: phải đặt `SEED_ADMIN_PASSWORD`, `SEED_DOCTOR_PASSWORD` và `SEED_SCANNER_SECRET` (mỗi giá trị ≥ 12 ký tự, sinh ngẫu nhiên — xem lệnh tạo khoá ở mục 2). Seed dừng trước khi ghi dữ liệu nếu thiếu biến, giá trị quá ngắn hoặc trùng credential demo từng được công bố trong các phiên bản trước của repository. Credential không được ghi ra log.
+
+Seed chỉ **tạo** tài khoản/thiết bị chưa tồn tại; chạy lại không đổi mật khẩu hay secret của bản ghi đã có. Để thay credential trên database đã seed: đổi mật khẩu qua `POST /users/me/change-password` (hoặc trang hồ sơ) và cấp secret thiết bị mới qua `POST /devices/:id/regenerate-secret`. **Chỉ chạy seed trên database phát triển/demo.**
 
 ## 5. Chạy server
 
@@ -147,51 +163,14 @@ Mặc định tạo `admin@hospital.local` / `ChangeMe123!` (đổi qua `SEED_AD
 npm run start:dev
 ```
 
-## 6. Test nhanh API Auth + Users (Phase 1)
+## 6. Cơ chế xác thực và phân quyền Staff
 
-```bash
-# 1. Login bằng tài khoản Admin vừa seed
-curl -X POST http://localhost:3000/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"admin@hospital.local","password":"ChangeMe123!"}'
-# → { "data": { "accessToken": "...", "refreshToken": "..." } }
-
-# 2. Dùng accessToken cho mọi request tiếp theo (thay <TOKEN>)
-curl http://localhost:3000/users/me \
-  -H "Authorization: Bearer <TOKEN>"
-
-# 3. Admin tạo tài khoản Doctor
-curl -X POST http://localhost:3000/users/doctors \
-  -H "Authorization: Bearer <TOKEN>" \
-  -H "Content-Type: application/json" \
-  -d '{"email":"doctor1@hospital.local","password":"Doctor123!","fullName":"Bs. Nguyễn Văn A","phone":"0900000000"}'
-
-# 4. Danh sách Doctor
-curl http://localhost:3000/users/doctors -H "Authorization: Bearer <TOKEN>"
-
-# 5. Khoá / mở khoá tài khoản Doctor (thay <DOCTOR_ID>)
-curl -X PATCH http://localhost:3000/users/doctors/<DOCTOR_ID>/lock -H "Authorization: Bearer <TOKEN>"
-curl -X PATCH http://localhost:3000/users/doctors/<DOCTOR_ID>/unlock -H "Authorization: Bearer <TOKEN>"
-
-# 6. Refresh access token khi hết hạn
-curl -X POST http://localhost:3000/auth/refresh \
-  -H "Content-Type: application/json" \
-  -d '{"refreshToken":"<REFRESH_TOKEN>"}'
-
-# 7. Logout — revoke toàn bộ refresh token của user
-curl -X POST http://localhost:3000/auth/logout -H "Authorization: Bearer <TOKEN>"
-
-# 8. Đổi mật khẩu (self-service, dùng được cho cả Admin lẫn Doctor)
-curl -X POST http://localhost:3000/users/me/change-password \
-  -H "Authorization: Bearer <TOKEN>" -H "Content-Type: application/json" \
-  -d '{"oldPassword":"ChangeMe123!","newPassword":"NewPass123!"}'
-```
-
-### Cơ chế Auth (Phase 1)
-- **Global guard** (`app.module.ts`): mọi route mặc định **yêu cầu JWT hợp lệ**. Route nào không cần đăng nhập → gắn `@Public()` (đã áp dụng cho `/auth/login`, `/auth/refresh`, `/health`, `/`).
-- **Phân quyền**: gắn `@Roles(UserRole.ADMIN)` trên route/method — không gắn `@Roles` nghĩa là mọi user đã đăng nhập (bất kỳ role) đều vào được (dùng cho `/users/me`...).
-- **Refresh token rotation**: mỗi lần gọi `/auth/refresh`, token cũ bị revoke ngay lập tức và token mới được cấp. Nếu 1 refresh token bị lộ và dùng lại sau khi đã rotate → request sẽ fail (đã bị revoke).
-- **Mật khẩu**: hash bằng `bcryptjs` (pure JS, không cần build native trên Windows), 10 salt rounds.
+- **Phiên Staff**: `POST /api/v1/auth/sessions` (đăng nhập), `POST /api/v1/auth/sessions/refresh`, `GET|DELETE /api/v1/auth/sessions/current`, quản lý các phiên đang hoạt động. Frontend gọi các endpoint này qua BFF và lưu token trong cookie httpOnly — trình duyệt không đọc được token. Endpoint `/auth/login|refresh|logout` được giữ để tương thích.
+- **Global guard** (`app.module.ts`): `JwtAuthGuard` → `RolesGuard` → `PermissionsGuard`. Mọi route mặc định yêu cầu JWT hợp lệ; route công khai gắn `@Public()`.
+- **RBAC**: `@Roles(...)` giới hạn theo vai trò; `@Permissions(...)` (module `rbac`) kiểm tra permission qua `user_role_assignments` → `role_permissions`. Admin quản lý vai trò tại module `rbac`.
+- **Refresh token rotation**: mỗi lần refresh, token cũ bị thu hồi; dùng lại token đã rotate sẽ bị từ chối.
+- **Mật khẩu**: hash bằng `bcryptjs`.
+- **Thiết bị QR**: đăng nhập qua `/device-auth/login`, nhận token thiết bị riêng (`JWT_DEVICE_ACCESS_SECRET`) chỉ dùng cho `/check-in`.
 
 ## 7. Firebase Phone Authentication cho Patient
 
@@ -228,9 +207,11 @@ cho simulation, tuyệt đối không bật trên database nhận traffic thật
 room lease ngăn hai SimulationRun cùng chiếm một phòng, nhưng không thay thế
 ranh giới database này.
 
+AI Routing Lab (trong `simulation/ai-routing-lab`) cần Python runtime trong `research_rl/` và checkpoint mô hình đã huấn luyện tại `research_rl/artifacts/`. Checkpoint và báo cáo nghiên cứu không thuộc bản phân phối: API lịch sử nghiên cứu trả trạng thái `NOT_INCLUDED` (không có dữ liệu), `LOAD_FAILED` (có nhưng đọc lỗi) hoặc `AVAILABLE`, và giao diện hiển thị thông báo tương ứng thay vì danh sách rỗng.
+
 ## Testing và safety gate
 
-Unit/characterization test hiện không cần database; DB smoke/reconciliation chạy riêng trên MySQL:
+Unit/characterization test không cần database; DB smoke/reconciliation chạy riêng trên MySQL:
 
 ```powershell
 npm test              # chạy 1 lần
@@ -258,23 +239,28 @@ xem hàng đợi, bắt đầu/hoàn tất từng bước, mở khóa bước k�
 ma trận phân quyền Admin/Doctor/Patient/Device. Workflow, Patient, Visit và refresh
 token tạm được dọn trong `finally`, kể cả khi test thất bại giữa chừng.
 
-Có thể đổi URL/credential fixture qua `SYSTEM_TEST_API_URL`,
-`SYSTEM_TEST_ADMIN_EMAIL`, `SYSTEM_TEST_ADMIN_PASSWORD`,
-`SYSTEM_TEST_DOCTOR_PASSWORD` và `SYSTEM_TEST_SCANNER_SECRET`. Test này dùng
+`npm run test:system` cần `SYSTEM_TEST_ADMIN_PASSWORD`, `SYSTEM_TEST_DOCTOR_PASSWORD`
+và `SYSTEM_TEST_SCANNER_SECRET` khớp với giá trị đã dùng khi seed (tuỳ chọn:
+`SYSTEM_TEST_API_URL`, `SYSTEM_TEST_ADMIN_EMAIL`). `test:system:isolated` tự sinh
+credential ngẫu nhiên cho mỗi lần chạy. Test này dùng
 Patient JWT ngắn hạn ký bằng secret local để tập trung vào luồng khám; việc gửi SMS
 và xác minh Firebase Phone Authentication cần kiểm tra riêng bằng Firebase test phone
 number hoặc Emulator.
 
-Đã test:
-- `graph.util.ts` — `topologicalSort` (Kahn's algorithm), `wouldCreateCycle`, `findReadyNodes`: chuỗi tuyến tính, node độc lập, đúng ví dụ trong spec §6 (A→C, B→E, D), phát hiện cycle trực tiếp/gián tiếp, multi-dependency (1 node chờ ≥2 tiền nhiệm)
-- `generate-otp.util.ts` — đúng độ dài, không lặp cố định
-- request-id validation và sensitive-text redaction
-- Staff login/token persistence
-- Visit create/copy flow/initial routing queue
-- QR check-in transaction
-- Doctor start-exam transaction/room claim
+Chạy tự động trên MySQL dùng một lần (database tạm, migration, seed, backend, system test, dọn dẹp):
 
-Tổng local hiện tại: **8 suites, 31 tests**. GitHub Actions còn chạy Prisma validate/migration/drift/reconciliation, build và `/health/live` + `/health/ready` smoke.
+```powershell
+npm run test:system:isolated
+```
+
+### Contract và research data
+
+```powershell
+npm run contract:check   # sinh lại OpenAPI contract Staff và so sánh với bản đã commit
+npm run test:research    # kiểm thử với dữ liệu nghiên cứu AI Routing Lab (chỉ có trong môi trường nghiên cứu)
+```
+
+`test:research` cần thư mục `docs/` và `research_rl/artifacts/`; hai thư mục này không thuộc bản phân phối, nên lệnh sẽ báo lỗi rõ ràng (không bỏ qua) nếu thiếu dữ liệu. `npm test`/`test:ci` không phụ thuộc dữ liệu nghiên cứu.
 
 ## Database safety
 
@@ -286,13 +272,12 @@ npm run db:baseline:draft  # sinh draft SQL; không apply/resolve migration
 npm run db:backup          # backup + SHA-256 + count manifest
 ```
 
-Không replay hai migration lịch sử lên database legacy/production có sẵn. Xem `prisma/baseline/README.md` và `../docs/slice-0-implementation.md`.
+Không replay hai migration lịch sử lên database legacy/production có sẵn. Xem `prisma/baseline/README.md`.
 
-## Docker (Phase 11)
+## Docker
 
 ```powershell
-Copy-Item .env.example .env
-# → đặt MYSQL_ROOT_PASSWORD, MYSQL_PASSWORD và DATABASE_URL_DOCKER
+# Tạo Backend/.env như mục 2, đặt thêm MYSQL_ROOT_PASSWORD, MYSQL_PASSWORD và DATABASE_URL_DOCKER
 
 docker compose up -d mysql
 docker compose --profile operations run --rm migrate
@@ -318,22 +303,3 @@ Xem `Dockerfile` và service `migrate` trong `docker-compose.yml` để biết r
 - **Event-driven** (`@nestjs/event-emitter`) — `VisitsService`/`RoutingEngineService`/`CheckInService`/`DoctorService`/`AdminQueueService` không import lẫn nhau, chỉ emit event (`visit-step.ready`, `visit.updated`, `room-queue.updated`) — `RoutingEngineService` và `RealtimeGateway` lắng nghe, tránh circular dependency.
 - **Optimistic Locking** — `RoomRuntime.version`, dùng khi Doctor "start exam" (chống 2 request cùng claim 1 phòng).
 - **Fractional Ordering** — `RoomQueueEntry.position` kiểu `Float`, Admin chèn giữa hàng đợi bằng trung điểm 2 vị trí lân cận, không cần re-index toàn bộ.
-
-## Roadmap các Phase
-1. ~~Auth Staff (Admin/Doctor) + JWT Guard~~ ✅
-2. ~~Auth Patient (Firebase Phone Authentication)~~ ✅
-3. ~~Dữ liệu nền: RoomType, Room, PatientType, Device, DoctorAssignment~~ ✅
-4. ~~Workflow Builder (Flow/FlowStep/FlowDependency) + thuật toán kiểm tra DAG~~ ✅
-5. ~~Visit creation (copy Flow → VisitStep runtime) + Kahn's algorithm xác định bước READY~~ ✅
-6. ~~Routing Engine (Greedy ETA selection)~~ ✅
-7. ~~QR Check-in~~ ✅
-8. ~~Doctor khám bệnh + điều chỉnh Workflow runtime~~ ✅
-9. ~~Real-time (WebSocket) cho Admin/Doctor/Patient~~ ✅
-10. ~~Giám sát & Audit (ActivityLog)~~ ✅
-11. ~~Unit test thuật toán lõi + Docker~~ ✅ (Phase này — hoàn tất toàn bộ roadmap)
-
-### Gợi ý cho bước tiếp theo (ngoài roadmap gốc)
-- Cấp production schema-only dump/anonymized clone để lặp lại inventory, reconciliation và restore rehearsal.
-- Hoàn tất authorization/E2E/concurrency test còn thiếu.
-- Bổ sung Firebase App Check và shared rate-limit store trước khi scale nhiều backend replica.
-- Xử lý dependency advisory qua kế hoạch upgrade riêng có regression test.
