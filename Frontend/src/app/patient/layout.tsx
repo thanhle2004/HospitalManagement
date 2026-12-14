@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Smart Hospital", statusBarStyle: "default" },
   // Next 16 emits mobile-web-app-capable; retain Apple's legacy spelling too.
   other: { "apple-mobile-web-app-capable": "yes" },
-  icons: { apple: [{ url: "/patient-pwa/v1/apple-touch-icon.png", sizes: "180x180" }] },
+  icons: { apple: [{ url: "/patient-pwa/v2/apple-touch-icon.png", sizes: "180x180" }] },
   formatDetection: { telephone: false },
 };
 

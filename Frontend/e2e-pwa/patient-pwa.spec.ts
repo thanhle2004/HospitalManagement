@@ -1,5 +1,11 @@
 import { chromium, expect, test } from '@playwright/test';
 
+// These scenarios assert the Vietnamese patient UI; the language is a presentation
+// cookie only (English is the default, covered by the dedicated test at the end).
+test.beforeEach(async ({ context }) => {
+  await context.addCookies([{ name: 'hm_locale', value: 'vi', url: 'http://localhost:3101' }]);
+});
+
 test('session bootstrap, refresh, QR rendering and logout retain existing behavior (mock APIs)', async ({ page, context }) => {
   let loggedIn = true;
   let logoutCalls = 0;
@@ -45,9 +51,9 @@ test('session bootstrap, refresh, QR rendering and logout retain existing behavi
   await expect(page.getByText('Phòng QA101 · Phòng QA').first()).toBeVisible();
   const cacheUrls = await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
-    return (await (await caches.open('smart-hospital-patient-static-v1')).keys()).map((request) => request.url);
+    return (await (await caches.open('smart-hospital-patient-static-v2')).keys()).map((request) => request.url);
   });
-  expect(cacheUrls.every((url) => new URL(url).pathname.startsWith('/patient-pwa/v1/'))).toBe(true);
+  expect(cacheUrls.every((url) => new URL(url).pathname.startsWith('/patient-pwa/v2/'))).toBe(true);
   await page.getByRole('link', { name: 'Cá nhân', exact: true }).click();
   await page.getByRole('button', { name: 'Đăng xuất', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Đăng xuất', exact: true }).click();
@@ -69,7 +75,7 @@ test('patient manifest, icons, metadata and scoped worker; staff unaffected', as
   expect(manifestResponse.ok()).toBeTruthy();
   const manifest = await manifestResponse.json();
   expect(manifest).toMatchObject({ name: 'Smart Hospital', start_url: '/patient/login', scope: '/patient', display: 'standalone', orientation: 'portrait' });
-  for (const icon of [...manifest.icons, { src: '/patient-pwa/v1/apple-touch-icon.png', sizes: '180x180' }]) {
+  for (const icon of [...manifest.icons, { src: '/patient-pwa/v2/apple-touch-icon.png', sizes: '180x180' }]) {
     const response = await request.get(icon.src);
     expect(response.status()).toBe(200);
     const png = await response.body();
@@ -125,11 +131,11 @@ test('offline navigation shows only generic fallback and safe cache entries', as
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Cần kết nối mạng' })).toBeVisible();
   const urls = await page.evaluate(async () => {
-    const cache = await caches.open('smart-hospital-patient-static-v1');
+    const cache = await caches.open('smart-hospital-patient-static-v2');
     return (await cache.keys()).map((request) => new URL(request.url).pathname);
   });
   expect(urls).toHaveLength(5);
-  expect(urls.every((url) => url.startsWith('/patient-pwa/v1/'))).toBe(true);
+  expect(urls.every((url) => url.startsWith('/patient-pwa/v2/'))).toBe(true);
   await context.setOffline(false);
   await page.getByRole('link', { name: 'Thử kết nối lại' }).click();
   await expect(page.getByRole('heading', { name: 'Chào mừng bạn' })).toBeVisible();
@@ -174,4 +180,28 @@ test('browser install prompt is only invoked by a click (event emulation)', asyn
   await page.getByRole('button', { name: 'Thêm Smart Hospital vào màn hình chính' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-prompt-calls', '1');
   await expect(page.getByRole('complementary', { name: 'Cài đặt Smart Hospital' })).toHaveCount(0);
+});
+
+test('English is the default patient language, including install and offline fallbacks', async ({ page, context }) => {
+  await context.clearCookies();
+  await page.goto('/patient/login');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible();
+  await page.evaluate(() => {
+    const event = new Event('beforeinstallprompt', { cancelable: true });
+    Object.assign(event, { prompt: async () => {}, userChoice: Promise.resolve({ outcome: 'dismissed' }) });
+    window.dispatchEvent(event);
+  });
+  await expect(page.getByRole('button', { name: 'Add Smart Hospital to the home screen' })).toBeVisible();
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await context.setOffline(true);
+  await expect(page.getByRole('heading', { name: 'Network connection required' })).toBeVisible();
+  await page.reload();
+  // The cached static fallback cannot read cookies, so it presents both languages.
+  await expect(page.getByRole('heading', { name: 'Network connection required' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Cần kết nối mạng' })).toBeVisible();
+  await context.setOffline(false);
+  await page.getByRole('link', { name: 'Try to reconnect' }).click();
+  await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible();
 });

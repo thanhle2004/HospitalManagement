@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useT } from "@/i18n/provider";
 
 const STATUS_OPTIONS: RoomStatus[] = ["ACTIVE", "INACTIVE", "MAINTENANCE"];
 
@@ -25,15 +26,12 @@ const STATUS_BADGE: Record<RoomStatus, "success" | "default" | "warning"> = {
   MAINTENANCE: "warning",
 };
 
-const STATUS_LABEL: Record<RoomStatus, string> = {
-  ACTIVE: "Đang hoạt động",
-  INACTIVE: "Ngừng hoạt động",
-  MAINTENANCE: "Bảo trì",
-};
 
 export default function RoomsPage() {
   const rooms = useRooms();
   const updateStatus = useUpdateRoomStatus();
+  const all = useT();
+  const t = all.facilities.rooms;
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Room | undefined>();
@@ -51,12 +49,12 @@ export default function RoomsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Phòng khám</h1>
-          <p className="text-sm text-slate-500">Quản lý phòng khám vật lý</p>
+          <h1 className="text-xl font-semibold text-slate-900">{t.title}</h1>
+          <p className="text-sm text-slate-500">{t.subtitle}</p>
         </div>
         <Button onClick={openCreate}>
           <Plus className="h-4 w-4" />
-          Tạo mới
+          {all.common.createNew}
         </Button>
       </div>
 
@@ -64,26 +62,26 @@ export default function RoomsPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Số phòng</TableHead>
-              <TableHead>Tên phòng</TableHead>
-              <TableHead>Loại phòng</TableHead>
-              <TableHead>Thời gian TB (giây)</TableHead>
-              <TableHead>Trạng thái</TableHead>
-              <TableHead className="w-40 text-right">Hành động</TableHead>
+              <TableHead>{t.roomNumber}</TableHead>
+              <TableHead>{t.roomName}</TableHead>
+              <TableHead>{t.roomType}</TableHead>
+              <TableHead>{t.avgTime}</TableHead>
+              <TableHead>{t.status}</TableHead>
+              <TableHead className="w-40 text-right">{all.common.actions}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {rooms.isLoading && (
               <TableRow>
                 <TableCell colSpan={6} className="text-center text-slate-500">
-                  Đang tải...
+                  {all.common.loading}
                 </TableCell>
               </TableRow>
             )}
             {rooms.data?.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="text-center text-slate-500">
-                  Chưa có phòng khám nào
+                  {t.empty}
                 </TableCell>
               </TableRow>
             )}
@@ -94,15 +92,16 @@ export default function RoomsPage() {
                 <TableCell>{room.roomType.name}</TableCell>
                 <TableCell>
                   {room.avgProcessTime !== null
-                    ? `${room.avgProcessTime} giây (override)`
-                    : `${room.roomType.avgProcessTime} giây (kế thừa)`}
+                    ? t.overrideTime(room.avgProcessTime)
+                    : t.inheritedTime(room.roomType.avgProcessTime)}
                 </TableCell>
                 <TableCell>
-                  <Badge variant={STATUS_BADGE[room.status]}>{STATUS_LABEL[room.status]}</Badge>
+                  <Badge variant={STATUS_BADGE[room.status]}>{t.statusLabels[room.status]}</Badge>
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center justify-end gap-2">
                     <select
+                      aria-label={t.changeStatus(room.roomNumber)}
                       className="h-8 rounded-md border border-slate-300 bg-white px-2 text-xs"
                       value={room.status}
                       disabled={updateStatus.isPending}
@@ -112,11 +111,11 @@ export default function RoomsPage() {
                     >
                       {STATUS_OPTIONS.map((s) => (
                         <option key={s} value={s}>
-                          {STATUS_LABEL[s]}
+                          {t.statusLabels[s]}
                         </option>
                       ))}
                     </select>
-                    <Button variant="ghost" size="sm" onClick={() => openEdit(room)}>
+                    <Button variant="ghost" size="sm" aria-label={all.common.editItem} title={all.common.editItem} onClick={() => openEdit(room)}>
                       <Pencil className="h-4 w-4" />
                     </Button>
                   </div>

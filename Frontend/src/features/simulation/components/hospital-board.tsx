@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/i18n/provider";
 import type { MetricsSnapshot, SimulationRoomState } from "../types";
 import { RoomCard, type RoomBoardEntry } from "./room-card";
 
@@ -10,8 +13,9 @@ export function HospitalBoard({
   perRoom: MetricsSnapshot["perRoom"];
   roomState?: SimulationRoomState[];
 }) {
+  const t = useT().simulation.room;
   if (rooms.length === 0) {
-    return <p className="text-sm text-slate-500">Chưa có phòng nào trong scenario này.</p>;
+    return <p className="text-sm text-slate-500">{t.noRooms}</p>;
   }
 
   return (

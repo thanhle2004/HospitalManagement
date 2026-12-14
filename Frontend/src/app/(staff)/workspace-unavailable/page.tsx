@@ -6,22 +6,21 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLogout } from "@/features/auth/hooks";
 import { useAuthStore } from "@/features/auth/store";
+import { useT } from "@/i18n/provider";
 
 function WorkspaceUnavailableContent() {
   const user = useAuthStore((state) => state.user);
   const logout = useLogout();
+  const t = useT();
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
       <Card className="w-full max-w-lg p-8 text-center">
         <ShieldAlert className="mx-auto mb-4 h-10 w-10 text-amber-600" />
-        <h1 className="text-xl font-semibold">Chưa có không gian làm việc</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Tài khoản đã đăng nhập nhưng các vai trò hiện tại chưa có workspace
-          nghiệp vụ hoàn chỉnh. Vui lòng liên hệ quản trị viên.
-        </p>
+        <h1 className="text-xl font-semibold">{t.shell.workspaceUnavailable.title}</h1>
+        <p className="mt-2 text-sm text-slate-600">{t.shell.workspaceUnavailable.body}</p>
         <p className="mt-4 text-xs text-slate-500">
-          Vai trò: {user?.effectiveRoles.join(", ") || "Chưa được gán"}
+          {t.shell.workspaceUnavailable.roles} {user?.effectiveRoles.join(", ") || t.shell.workspaceUnavailable.unassigned}
         </p>
         <Button
           className="mt-6"
@@ -29,7 +28,7 @@ function WorkspaceUnavailableContent() {
           isLoading={logout.isPending}
           onClick={() => logout.mutate()}
         >
-          Đăng xuất
+          {t.shell.signOut}
         </Button>
       </Card>
     </main>

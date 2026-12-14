@@ -1,7 +1,8 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ApiError } from "@/lib/api-client";
+import { presentError } from "@/i18n/errors";
+import { currentMessages } from "@/i18n/provider";
 import { toast } from "@/lib/toast-store";
 import { rbacApi } from "./api";
 import type { CreateRolePayload, CreateStaffPayload } from "./types";
@@ -24,9 +25,9 @@ export function useCreateRole() {
     mutationFn: (payload: CreateRolePayload) => rbacApi.createRole(payload),
     onSuccess: () => {
       client.invalidateQueries({ queryKey: ["rbac", "roles"] });
-      toast.success("Đã tạo vai trò");
+      toast.success(currentMessages().toasts.roleCreated);
     },
-    onError: (error) => toast.error(error instanceof ApiError ? error.message : "Tạo vai trò thất bại"),
+    onError: (error) => toast.error(presentError(error, currentMessages().toasts.roleCreateFailed)),
   });
 }
 
@@ -36,9 +37,9 @@ export function useAssignRole() {
     mutationFn: ({ userId, roleCode, reason }: { userId: string; roleCode: string; reason: string }) => rbacApi.assignRole(userId, roleCode, reason),
     onSuccess: () => {
       client.invalidateQueries({ queryKey: ["rbac"] });
-      toast.success("Đã gán vai trò");
+      toast.success(currentMessages().toasts.roleAssigned);
     },
-    onError: (error) => toast.error(error instanceof ApiError ? error.message : "Gán vai trò thất bại"),
+    onError: (error) => toast.error(presentError(error, currentMessages().toasts.roleAssignFailed)),
   });
 }
 
@@ -48,9 +49,9 @@ export function useRevokeRole() {
     mutationFn: ({ userId, roleCode, reason }: { userId: string; roleCode: string; reason: string }) => rbacApi.revokeRole(userId, roleCode, reason),
     onSuccess: () => {
       client.invalidateQueries({ queryKey: ["rbac"] });
-      toast.success("Đã thu hồi vai trò");
+      toast.success(currentMessages().toasts.roleRevoked);
     },
-    onError: (error) => toast.error(error instanceof ApiError ? error.message : "Thu hồi vai trò thất bại"),
+    onError: (error) => toast.error(presentError(error, currentMessages().toasts.roleRevokeFailed)),
   });
 }
 
@@ -60,9 +61,9 @@ export function useCreateStaff() {
     mutationFn: (payload: CreateStaffPayload) => rbacApi.createStaff(payload),
     onSuccess: () => {
       client.invalidateQueries({ queryKey: ["rbac", "staff"] });
-      toast.success("Đã tạo tài khoản nhân viên");
+      toast.success(currentMessages().toasts.staffCreated);
     },
-    onError: (error) => toast.error(error instanceof ApiError ? error.message : "Tạo tài khoản thất bại"),
+    onError: (error) => toast.error(presentError(error, currentMessages().toasts.accountCreateFailed)),
   });
 }
 
@@ -72,8 +73,8 @@ export function useUpdateStaffStatus() {
     mutationFn: ({ userId, status, reason }: { userId: string; status: "ACTIVE" | "INACTIVE" | "LOCKED"; reason: string }) => rbacApi.updateStaffStatus(userId, status, reason),
     onSuccess: () => {
       client.invalidateQueries({ queryKey: ["rbac", "staff"] });
-      toast.success("Đã cập nhật trạng thái tài khoản");
+      toast.success(currentMessages().toasts.accountStatusUpdated);
     },
-    onError: (error) => toast.error(error instanceof ApiError ? error.message : "Cập nhật trạng thái thất bại"),
+    onError: (error) => toast.error(presentError(error, currentMessages().toasts.accountStatusFailed)),
   });
 }

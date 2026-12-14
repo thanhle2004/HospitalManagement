@@ -1,7 +1,8 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ApiError } from "@/lib/api-client";
+import { presentError } from "@/i18n/errors";
+import { currentMessages } from "@/i18n/provider";
 import { toast } from "@/lib/toast-store";
 import { servicesApi } from "./api";
 import type {
@@ -18,7 +19,7 @@ export const serviceKeys = {
 };
 
 function errorMessage(error: unknown, fallback: string) {
-  return error instanceof ApiError ? error.message : fallback;
+  return presentError(error, fallback);
 }
 
 function useRefreshService() {
@@ -47,9 +48,9 @@ export function useCreateService() {
     mutationFn: (payload: CreateServicePayload) => servicesApi.create(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: serviceKeys.all });
-      toast.success("Đã tạo dịch vụ khám");
+      toast.success(currentMessages().toasts.serviceCreated);
     },
-    onError: (error) => toast.error(errorMessage(error, "Tạo dịch vụ thất bại")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.serviceCreateFailed)),
   });
 }
 
@@ -60,9 +61,9 @@ export function useUpdateService() {
       servicesApi.update(id, payload),
     onSuccess: (service) => {
       refresh(service.id);
-      toast.success("Đã cập nhật dịch vụ khám");
+      toast.success(currentMessages().toasts.serviceUpdated);
     },
-    onError: (error) => toast.error(errorMessage(error, "Cập nhật dịch vụ thất bại")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.serviceUpdateFailed)),
   });
 }
 
@@ -72,9 +73,9 @@ export function useDeleteService() {
     mutationFn: (id: number) => servicesApi.remove(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: serviceKeys.all });
-      toast.success("Đã xoá dịch vụ khám");
+      toast.success(currentMessages().toasts.serviceDeleted);
     },
-    onError: (error) => toast.error(errorMessage(error, "Xoá dịch vụ thất bại")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.serviceDeleteFailed)),
   });
 }
 
@@ -85,9 +86,9 @@ export function useCreateServiceStep() {
       servicesApi.createStep(serviceId, payload),
     onSuccess: (_, variables) => {
       refresh(variables.serviceId);
-      toast.success("Đã thêm bước khám");
+      toast.success(currentMessages().toasts.stepAdded);
     },
-    onError: (error) => toast.error(errorMessage(error, "Thêm bước khám thất bại")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.stepAddFailed)),
   });
 }
 
@@ -105,9 +106,9 @@ export function useUpdateServiceStep() {
     }) => servicesApi.updateStep(serviceId, stepId, payload),
     onSuccess: (_, variables) => {
       refresh(variables.serviceId);
-      toast.success("Đã cập nhật bước khám");
+      toast.success(currentMessages().toasts.stepUpdated);
     },
-    onError: (error) => toast.error(errorMessage(error, "Cập nhật bước khám thất bại")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.stepUpdateFailed)),
   });
 }
 
@@ -118,9 +119,9 @@ export function useDeleteServiceStep() {
       servicesApi.removeStep(serviceId, stepId),
     onSuccess: (_, variables) => {
       refresh(variables.serviceId);
-      toast.success("Đã xoá bước khám");
+      toast.success(currentMessages().toasts.stepDeleted);
     },
-    onError: (error) => toast.error(errorMessage(error, "Xoá bước khám thất bại")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.stepDeleteFailed)),
   });
 }
 
@@ -136,9 +137,9 @@ export function useCreateServiceDependency() {
     }) => servicesApi.createDependency(serviceId, payload),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: serviceKeys.detail(variables.serviceId) });
-      toast.success("Đã thêm điều kiện trước");
+      toast.success(currentMessages().toasts.prerequisiteAdded);
     },
-    onError: (error) => toast.error(errorMessage(error, "Thêm điều kiện thất bại")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.prerequisiteAddFailed)),
   });
 }
 
@@ -156,8 +157,8 @@ export function useDeleteServiceDependency() {
     }) => servicesApi.removeDependency(serviceId, stepId, requiredStepId),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: serviceKeys.detail(variables.serviceId) });
-      toast.success("Đã gỡ điều kiện trước");
+      toast.success(currentMessages().toasts.prerequisiteRemoved);
     },
-    onError: (error) => toast.error(errorMessage(error, "Gỡ điều kiện thất bại")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.prerequisiteRemoveFailed)),
   });
 }

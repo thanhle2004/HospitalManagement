@@ -18,11 +18,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useI18n } from "@/i18n/provider";
 
 export default function DevicesPage() {
   const devices = useDevices();
   const updateStatus = useUpdateDeviceStatus();
   const regenerateSecret = useRegenerateDeviceSecret();
+  const { t: all, intl } = useI18n();
+  const t = all.facilities.devices;
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Device | undefined>();
@@ -42,12 +45,12 @@ export default function DevicesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Thiết bị</h1>
-          <p className="text-sm text-slate-500">Thiết bị Android dùng để quét QR check-in</p>
+          <h1 className="text-xl font-semibold text-slate-900">{t.title}</h1>
+          <p className="text-sm text-slate-500">{t.subtitle}</p>
         </div>
         <Button onClick={openCreate}>
           <Plus className="h-4 w-4" />
-          Đăng ký thiết bị
+          {t.register}
         </Button>
       </div>
 
@@ -55,26 +58,26 @@ export default function DevicesPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Code</TableHead>
-              <TableHead>Tên</TableHead>
-              <TableHead>Phòng</TableHead>
-              <TableHead>Trạng thái</TableHead>
-              <TableHead>Heartbeat gần nhất</TableHead>
-              <TableHead className="w-32 text-right">Hành động</TableHead>
+              <TableHead>{t.code}</TableHead>
+              <TableHead>{t.name}</TableHead>
+              <TableHead>{t.room}</TableHead>
+              <TableHead>{t.status}</TableHead>
+              <TableHead>{t.lastHeartbeat}</TableHead>
+              <TableHead className="w-32 text-right">{all.common.actions}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {devices.isLoading && (
               <TableRow>
                 <TableCell colSpan={6} className="text-center text-slate-500">
-                  Đang tải...
+                  {all.common.loading}
                 </TableCell>
               </TableRow>
             )}
             {devices.data?.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="text-center text-slate-500">
-                  Chưa có thiết bị nào
+                  {t.empty}
                 </TableCell>
               </TableRow>
             )}
@@ -87,6 +90,8 @@ export default function DevicesPage() {
                 </TableCell>
                 <TableCell>
                   <button
+                    type="button"
+                    aria-label={t.toggleStatus(device.code)}
                     onClick={() =>
                       updateStatus.mutate({
                         id: device.id,
@@ -96,21 +101,21 @@ export default function DevicesPage() {
                     disabled={updateStatus.isPending}
                   >
                     <Badge variant={device.status === "ACTIVE" ? "success" : "default"}>
-                      {device.status === "ACTIVE" ? "Đang hoạt động" : "Đã tắt"}
+                      {device.status === "ACTIVE" ? t.active : t.disabled}
                     </Badge>
                   </button>
                 </TableCell>
                 <TableCell className="text-xs text-slate-500">
                   {device.lastHeartbeatAt
-                    ? new Date(device.lastHeartbeatAt).toLocaleString("vi-VN")
-                    : "Chưa từng kết nối"}
+                    ? new Date(device.lastHeartbeatAt).toLocaleString(intl)
+                    : t.neverConnected}
                 </TableCell>
                 <TableCell>
                   <div className="flex justify-end gap-1">
-                    <Button variant="ghost" size="sm" onClick={() => setRegenerateTarget(device)}>
+                    <Button variant="ghost" size="sm" aria-label={t.issueSecret} title={t.issueSecret} onClick={() => setRegenerateTarget(device)}>
                       <KeyRound className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" size="sm" onClick={() => openEdit(device)}>
+                    <Button variant="ghost" size="sm" aria-label={all.common.editItem} title={all.common.editItem} onClick={() => openEdit(device)}>
                       <Pencil className="h-4 w-4" />
                     </Button>
                   </div>
@@ -141,9 +146,9 @@ export default function DevicesPage() {
         open={!!regenerateTarget}
         onOpenChange={(open) => !open && setRegenerateTarget(null)}
         variant="default"
-        confirmLabel="Cấp secret mới"
-        title="Cấp secret mới?"
-        description={`Secret cũ của "${regenerateTarget?.code}" sẽ NGỪNG hoạt động ngay lập tức. Chỉ làm việc này khi thiết bị thất lạc hoặc nghi lộ secret.`}
+        confirmLabel={t.issueSecret}
+        title={t.issueSecretTitle}
+        description={t.issueSecretDescription(regenerateTarget?.code ?? "")}
         isLoading={regenerateSecret.isPending}
         onConfirm={() => {
           if (!regenerateTarget) return;

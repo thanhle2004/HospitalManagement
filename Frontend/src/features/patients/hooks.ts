@@ -1,7 +1,8 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ApiError } from "@/lib/api-client";
+import { presentError } from "@/i18n/errors";
+import { currentMessages } from "@/i18n/provider";
 import { toast } from "@/lib/toast-store";
 import { patientsApi } from "./api";
 import type { PatientFilters } from "./types";
@@ -12,7 +13,7 @@ const PATIENT_KEYS = {
 };
 
 function errorMessage(error: unknown, fallback: string) {
-  return error instanceof ApiError ? error.message : fallback;
+  return presentError(error, fallback);
 }
 
 export function usePatients(filters: PatientFilters) {
@@ -39,9 +40,9 @@ export function useUpdatePatientType() {
     onSuccess: (patient) => {
       queryClient.setQueryData(PATIENT_KEYS.detail(patient.id), patient);
       queryClient.invalidateQueries({ queryKey: PATIENT_KEYS.all });
-      toast.success("Đã cập nhật phân loại bệnh nhân");
+      toast.success(currentMessages().toasts.patientCategoryChanged);
     },
     onError: (error) =>
-      toast.error(errorMessage(error, "Cập nhật phân loại bệnh nhân thất bại")),
+      toast.error(errorMessage(error, currentMessages().toasts.patientCategoryChangeFailed)),
   });
 }

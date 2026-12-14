@@ -3,8 +3,10 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
+import { useT } from "@/i18n/provider";
 
 export function PatientQrCode({ token }: { token: string }) {
+  const t = useT().patientPortal;
   const [source, setSource] = useState<string | null>(null);
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export function PatientQrCode({ token }: { token: string }) {
   return (
     <Image
       src={source}
-      alt="Mã QR check-in phòng khám"
+      alt={t.qrAlt}
       width={208}
       height={208}
       unoptimized

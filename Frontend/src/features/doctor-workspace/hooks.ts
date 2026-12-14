@@ -1,7 +1,8 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ApiError } from "@/lib/api-client";
+import { presentError } from "@/i18n/errors";
+import { currentMessages } from "@/i18n/provider";
 import { toast } from "@/lib/toast-store";
 import { doctorWorkspaceApi } from "./api";
 
@@ -9,7 +10,8 @@ const DUTY_KEY = ["doctor-duty-assignments"] as const;
 const QUEUE_KEY = ["doctor-queue"] as const;
 
 function errorMessage(error: unknown, fallback: string) {
-  return error instanceof ApiError ? error.message : fallback;
+  // 409 here means the visit/room moved on (another action or the scanner won the race).
+  return presentError(error, fallback, undefined, { 409: currentMessages().common.stateChanged });
 }
 
 export function useDoctorDutyAssignments() {
@@ -27,10 +29,10 @@ export function useConfirmDutyRoom() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: DUTY_KEY });
       queryClient.invalidateQueries({ queryKey: QUEUE_KEY });
-      toast.success("Đã xác nhận phòng trực");
+      toast.success(currentMessages().toasts.dutyRoomConfirmed);
     },
     onError: (error) =>
-      toast.error(errorMessage(error, "Không thể xác nhận phòng trực")),
+      toast.error(errorMessage(error, currentMessages().toasts.dutyRoomConfirmFailed)),
   });
 }
 
@@ -49,10 +51,10 @@ export function useStartExam() {
     mutationFn: doctorWorkspaceApi.startExam,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUEUE_KEY });
-      toast.success("Đã bắt đầu khám bệnh");
+      toast.success(currentMessages().toasts.examStarted);
     },
     onError: (error) =>
-      toast.error(errorMessage(error, "Không thể bắt đầu khám")),
+      toast.error(errorMessage(error, currentMessages().toasts.examStartFailed)),
   });
 }
 
@@ -62,9 +64,9 @@ export function useCompleteExam() {
     mutationFn: doctorWorkspaceApi.completeExam,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUEUE_KEY });
-      toast.success("Đã hoàn thành lượt khám");
+      toast.success(currentMessages().toasts.examCompleted);
     },
     onError: (error) =>
-      toast.error(errorMessage(error, "Không thể hoàn thành lượt khám")),
+      toast.error(errorMessage(error, currentMessages().toasts.examCompleteFailed)),
   });
 }

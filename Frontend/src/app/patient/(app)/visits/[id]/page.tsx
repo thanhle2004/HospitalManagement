@@ -8,7 +8,8 @@ import { PatientPageHeader } from "@/features/patient-portal/components/patient-
 import { PatientQrCode } from "@/features/patient-portal/components/qr-code";
 import { PatientState } from "@/features/patient-portal/components/patient-state";
 import { VisitStatusPill } from "@/features/patient-portal/components/visit-card";
-import { formatDateTime, shortVisitId, visitStepStatusLabel } from "@/features/patient-portal/format";
+import { formatDateTime, shortVisitId } from "@/features/patient-portal/format";
+import { useI18n } from "@/i18n/provider";
 import { usePatientVisit } from "@/features/patient-portal/hooks";
 import type { PatientVisitStep, VisitStepStatus } from "@/features/patient-portal/types";
 
@@ -39,6 +40,9 @@ function findCurrentStep(steps: PatientVisitStep[]): PatientVisitStep | undefine
 }
 
 export default function PatientVisitDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { t: all, intl } = useI18n();
+  const t = all.patientPortal.visitDetail;
+  const stepLabel = all.patientPortal.stepStatus;
   const { id } = use(params);
   const [selectedStepId, setSelectedStepId] = useState<number | null>(null);
   const visit = usePatientVisit(id);
@@ -51,12 +55,12 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
     return () => clearInterval(timer);
   }, []);
 
-  if (visit.isLoading) return <PatientState variant="loading" description="Đang cập nhật tiến trình lượt khám." />;
+  if (visit.isLoading) return <PatientState variant="loading" description={t.loading} />;
   if (visit.isError || !visit.data) {
     return (
       <div>
-        <PatientPageHeader title="Chi tiết lượt khám" backHref="/patient/visits" />
-        <PatientState variant="error" title="Không tìm thấy lượt khám" description="Lượt khám không tồn tại hoặc không thuộc hồ sơ của bạn." />
+        <PatientPageHeader title={t.title} backHref="/patient/visits" />
+        <PatientState variant="error" title={t.notFound} description={t.notFoundHint} />
       </div>
     );
   }
@@ -78,19 +82,19 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
     !visit.isError && !lifecycle.isError && typeof navigator !== "undefined" && navigator.onLine;
   return (
     <div>
-      <PatientPageHeader title="Chi tiết lượt khám" description={`Mã lượt ${shortVisitId(visit.data.id)}`} backHref="/patient/visits" />
+      <PatientPageHeader title={t.title} description={t.code(shortVisitId(visit.data.id))} backHref="/patient/visits" />
 
       <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-medium text-slate-500">Dịch vụ</p>
+            <p className="text-xs font-medium text-slate-500">{t.service}</p>
             <h1 className="mt-1 text-lg font-bold leading-6 text-slate-950">{visit.data.flow.name}</h1>
           </div>
           <VisitStatusPill status={visit.data.status} />
         </div>
         <div className="mt-5">
           <div className="mb-2 flex items-center justify-between text-[11px] font-medium text-slate-500">
-            <span>Tiến trình {completedCount}/{orderedSteps.length} bước</span>
+            <span>{t.progress(completedCount, orderedSteps.length)}</span>
             <span>{progress}%</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-slate-100">
@@ -99,22 +103,22 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
         </div>
         <div className="mt-4 flex items-center gap-1.5 text-[11px] text-slate-500">
           <RefreshCw className="size-3.5 text-sky-600" />
-          Tự động cập nhật mỗi 5 giây
+          {t.autoUpdate}
         </div>
       </section>
 
       <VisitLifecycle id={id} />
       {visit.data.status === "SUSPENDED" || visit.data.status === "CANCELLED" ? (
         <section className="mt-5 rounded-3xl border border-orange-200 bg-orange-50 p-5">
-          <h2 className="text-sm font-bold text-orange-950">{visit.data.status === "SUSPENDED" ? "Lượt khám đang tạm dừng" : "Lượt khám đã huỷ"}</h2>
-          <p className="mt-1 text-xs leading-5 text-orange-800">{visit.data.status === "SUSPENDED" ? "Bạn đã quá hạn check-in. Chọn tiếp tục khi được phép hoặc liên hệ điều dưỡng." : "Các bước khám đã hoàn thành được giữ lại trong lịch sử."}</p>
+          <h2 className="text-sm font-bold text-orange-950">{visit.data.status === "SUSPENDED" ? t.suspendedTitle : t.cancelledTitle}</h2>
+          <p className="mt-1 text-xs leading-5 text-orange-800">{visit.data.status === "SUSPENDED" ? t.suspendedBody : t.cancelledBody}</p>
         </section>
       ) : visit.data.status === "COMPLETED" ? (
         <section className="mt-5 flex items-start gap-3 rounded-3xl border border-emerald-200 bg-emerald-50 p-5">
           <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white text-emerald-700 shadow-sm"><CheckCircle2 className="size-5" /></span>
           <div>
-            <h2 className="text-sm font-bold text-emerald-950">Lượt khám đã hoàn tất</h2>
-            <p className="mt-1 text-xs leading-5 text-emerald-800">Hoàn thành lúc {visit.data.completedAt ? formatDateTime(visit.data.completedAt) : "—"}.</p>
+            <h2 className="text-sm font-bold text-emerald-950">{t.completedTitle}</h2>
+            <p className="mt-1 text-xs leading-5 text-emerald-800">{t.completedAt(visit.data.completedAt ? formatDateTime(visit.data.completedAt, intl) : "—")}</p>
           </div>
         </section>
       ) : currentStep ? (
@@ -122,8 +126,8 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
         {activeSteps.length > 1 ? (
           <section className="mt-5">
             <div className="mb-3">
-              <h2 className="text-sm font-bold text-slate-900">Các phòng đang sẵn sàng</h2>
-              <p className="mt-0.5 text-xs text-slate-500">Bạn có thể chọn một trong các phòng đang mở.</p>
+              <h2 className="text-sm font-bold text-slate-900">{t.readyRooms}</h2>
+              <p className="mt-0.5 text-xs text-slate-500">{t.readyRoomsHint}</p>
             </div>
             <div className="flex snap-x gap-2.5 overflow-x-auto pb-1">
               {activeSteps.map((step) => (
@@ -141,8 +145,8 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
                   <p className="text-xs font-semibold text-slate-900">{step.roomType.name}</p>
                   <p className="mt-1 text-[11px] text-slate-500">
                     {step.assignment
-                      ? `Phòng ${step.assignment.room.roomNumber}`
-                      : visitStepStatusLabel[step.status]}
+                      ? t.room(step.assignment.room.roomNumber)
+                      : stepLabel[step.status]}
                   </p>
                 </button>
               ))}
@@ -152,21 +156,21 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
         <section className="mt-5 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-xl shadow-slate-300/60">
           <div className="p-5">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">Bước hiện tại</p>
-              <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold">{visitStepStatusLabel[currentStep.status]}</span>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">{t.currentStep}</p>
+              <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold">{stepLabel[currentStep.status]}</span>
             </div>
             <h2 className="mt-4 text-xl font-bold">{currentStep.roomType.name}</h2>
             {currentStep.assignment ? (
               <div className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-sm">
                 <DoorOpen className="size-4.5 text-sky-300" />
-                <span>Phòng {currentStep.assignment.room.roomNumber} · {currentStep.assignment.room.name}</span>
+                <span>{t.roomLine(currentStep.assignment.room.roomNumber, currentStep.assignment.room.name)}</span>
                 <MapPin className="size-4.5 text-sky-300" />
-                <span className="text-slate-300">Đến đúng phòng và đưa mã QR cho thiết bị check-in.</span>
+                <span className="text-slate-300">{t.goToRoom}</span>
               </div>
             ) : (
               <div className="mt-4 flex items-start gap-2.5 rounded-2xl bg-white/10 p-3 text-xs leading-5 text-slate-200">
                 <Clock3 className="mt-0.5 size-4 shrink-0 text-amber-300" />
-                Hệ thống đang tìm phòng có thời gian chờ phù hợp nhất cho bạn.
+                {t.findingRoom}
               </div>
             )}
           </div>
@@ -176,18 +180,18 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
               <div className="mx-auto w-fit rounded-3xl border border-slate-100 bg-white p-2 shadow-sm">
                 <PatientQrCode key={currentStep.assignment.qrToken} token={currentStep.assignment.qrToken} />
               </div>
-              <p className="mt-3 text-sm font-semibold">Quét mã để check-in</p>
-              {currentStep.assignment.qrExpiresAt ? <p className="mt-1 text-xs text-slate-500">Có hiệu lực đến {formatDateTime(currentStep.assignment.qrExpiresAt)}</p> : null}
+              <p className="mt-3 text-sm font-semibold">{t.scanToCheckIn}</p>
+              {currentStep.assignment.qrExpiresAt ? <p className="mt-1 text-xs text-slate-500">{t.validUntil(formatDateTime(currentStep.assignment.qrExpiresAt, intl))}</p> : null}
             </div>
-          ) : currentStep.status === "ASSIGNED" ? <p role="status" className="bg-white p-4 text-center text-sm text-slate-700">Mã QR chưa khả dụng hoặc đã hết hạn. Giữ kết nối để cập nhật trạng thái.</p> : null}
+          ) : currentStep.status === "ASSIGNED" ? <p role="status" className="bg-white p-4 text-center text-sm text-slate-700">{t.qrUnavailable}</p> : null}
         </section>
         </>
       ) : (
         <section className="mt-5 flex items-start gap-3 rounded-3xl border border-slate-200 bg-white p-5">
           <Clock3 className="mt-0.5 size-5 shrink-0 text-slate-500" />
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Đang chờ cập nhật bước tiếp theo</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500">Vui lòng giữ màn hình này hoặc liên hệ quầy tiếp nhận nếu chờ quá lâu.</p>
+            <h2 className="text-sm font-semibold text-slate-900">{t.waitingNext}</h2>
+            <p className="mt-1 text-xs leading-5 text-slate-500">{t.waitingNextHint}</p>
           </div>
         </section>
       )}
@@ -195,12 +199,12 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
       <section className="mt-7">
         <div className="mb-3 flex items-end justify-between">
           <div>
-            <h2 className="text-sm font-bold text-slate-900">Các bước khám</h2>
-            <p className="mt-0.5 text-xs text-slate-500">Trạng thái toàn bộ quy trình</p>
+            <h2 className="text-sm font-bold text-slate-900">{t.stepsTitle}</h2>
+            <p className="mt-0.5 text-xs text-slate-500">{t.stepsHint}</p>
           </div>
         </div>
         {orderedSteps.length === 0 ? (
-          <PatientState variant="empty" title="Chưa có bước khám" />
+          <PatientState variant="empty" title={t.noSteps} />
         ) : (
           <ol className="space-y-3">
             {orderedSteps.map((step, index) => {
@@ -213,13 +217,13 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-[11px] font-medium text-slate-400">Bước {index + 1}</p>
+                          <p className="text-[11px] font-medium text-slate-400">{t.step(index + 1)}</p>
                           <h3 className="mt-0.5 text-sm font-semibold text-slate-900">{step.roomType.name}</h3>
                         </div>
-                        <span className="shrink-0 text-[11px] font-medium text-slate-500">{visit.data.status === "SUSPENDED" && step.status === "READY" ? "Tạm dừng" : visitStepStatusLabel[step.status]}</span>
+                        <span className="shrink-0 text-[11px] font-medium text-slate-500">{visit.data.status === "SUSPENDED" && step.status === "READY" ? t.paused : stepLabel[step.status]}</span>
                       </div>
-                      {step.assignment ? <p className="mt-2 text-xs text-slate-500">Phòng {step.assignment.room.roomNumber} · {step.assignment.room.name}</p> : null}
-                      {step.isOptional ? <p className="mt-2 text-[10px] font-medium text-amber-700">Bước tuỳ chọn</p> : null}
+                      {step.assignment ? <p className="mt-2 text-xs text-slate-500">{t.roomLine(step.assignment.room.roomNumber, step.assignment.room.name)}</p> : null}
+                      {step.isOptional ? <p className="mt-2 text-[10px] font-medium text-amber-700">{t.optionalStep}</p> : null}
                     </div>
                   </div>
                 </li>
@@ -231,7 +235,7 @@ export default function PatientVisitDetailPage({ params }: { params: Promise<{ i
 
       <section className="mt-5 flex items-start gap-2.5 rounded-2xl bg-slate-100 p-4 text-xs leading-5 text-slate-600">
         <Info className="mt-0.5 size-4 shrink-0 text-slate-500" />
-        Thứ tự thực tế có thể thay đổi để giảm thời gian chờ, nhưng mọi điều kiện y khoa trong quy trình vẫn được giữ nguyên.
+        {t.orderNote}
       </section>
     </div>
   );

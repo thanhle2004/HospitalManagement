@@ -2,7 +2,8 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { simulationApi } from "./api";
-import { ApiError } from "@/lib/api-client";
+import { presentError } from "@/i18n/errors";
+import { currentMessages } from "@/i18n/provider";
 import { toast } from "@/lib/toast-store";
 import { isLiveSnapshot, type BenchmarkAlgorithm, type BenchmarkRequest, type CreateSimulationRunPayload, type SimulationSpeed } from "./types";
 
@@ -11,7 +12,7 @@ const DETAIL_KEY = (id: string) => ["simulation-runs", id] as const;
 const VIOLATIONS_KEY = (id: string) => ["simulation-runs", id, "violations"] as const;
 
 function errorMessage(error: unknown, fallback: string) {
-  return error instanceof ApiError ? error.message : fallback;
+  return presentError(error, fallback);
 }
 
 /** Danh sách run — không cần poll nhanh, danh sách ít thay đổi so với 1 run đang chạy. */
@@ -71,7 +72,7 @@ export function useCreateSimulationRun() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: LIST_KEY });
     },
-    onError: (error) => toast.error(errorMessage(error, "Không tạo được lượt mô phỏng")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.simulationCreateFailed)),
   });
 }
 
@@ -80,7 +81,7 @@ export function useCompareSimulationRuns() {
     mutationFn: (payload: Omit<CreateSimulationRunPayload, "mode">) =>
       simulationApi.compare(payload),
     onError: (error) =>
-      toast.error(errorMessage(error, "So sánh LOCKSTEP/CONCURRENT thất bại")),
+      toast.error(errorMessage(error, currentMessages().toasts.simulationCompareFailed)),
   });
 }
 
@@ -94,42 +95,42 @@ export function useSimulationRunControls(id: string) {
     mutationFn: () => simulationApi.start(id),
     onSuccess: () => {
       invalidate();
-      toast.success("Đã bắt đầu chạy mô phỏng");
+      toast.success(currentMessages().toasts.simulationStarted);
     },
-    onError: (error) => toast.error(errorMessage(error, "Không bắt đầu được")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.simulationStartFailed)),
   });
   const stop = useMutation({
     mutationFn: () => simulationApi.stop(id),
     onSuccess: invalidate,
-    onError: (error) => toast.error(errorMessage(error, "Không dừng được")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.simulationStopFailed)),
   });
   const pause = useMutation({
     mutationFn: () => simulationApi.pause(id),
     onSuccess: invalidate,
-    onError: (error) => toast.error(errorMessage(error, "Không tạm dừng được")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.simulationPauseFailed)),
   });
   const resume = useMutation({
     mutationFn: () => simulationApi.resume(id),
     onSuccess: invalidate,
-    onError: (error) => toast.error(errorMessage(error, "Không tiếp tục được")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.simulationResumeFailed)),
   });
   const step = useMutation({
     mutationFn: () => simulationApi.step(id),
     onSuccess: invalidate,
-    onError: (error) => toast.error(errorMessage(error, "Không thực hiện được bước tiếp theo")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.simulationStepFailed)),
   });
   const setSpeed = useMutation({
     mutationFn: (speed: SimulationSpeed) => simulationApi.setSpeed(id, speed),
     onSuccess: invalidate,
-    onError: (error) => toast.error(errorMessage(error, "Không đổi được tốc độ")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.simulationSpeedFailed)),
   });
   const remove = useMutation({
     mutationFn: () => simulationApi.remove(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: LIST_KEY });
-      toast.success("Đã xoá lượt mô phỏng");
+      toast.success(currentMessages().toasts.simulationDeleted);
     },
-    onError: (error) => toast.error(errorMessage(error, "Không xoá được")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.simulationDeleteFailed)),
   });
 
   return { start, stop, pause, resume, step, setSpeed, remove };

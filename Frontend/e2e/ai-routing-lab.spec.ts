@@ -125,3 +125,27 @@ test('backend transport failure is visible without a false completed state', asy
   await expect(page.getByRole('alert').filter({ hasText: /fetch|network/i })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Paired results/ })).toHaveCount(0);
 });
+
+test('workflow and processing profile options show localized labels and submit unchanged machine values', async ({ page }) => {
+  let submitted: Record<string, unknown> | undefined;
+  page.on('request', request => { if (request.method() === 'POST' && request.url().endsWith('/ai-routing-lab/runs')) submitted = request.postDataJSON(); });
+  await setup(page);
+  const workflow = page.locator('#lab-workflow option');
+  await expect(workflow).toHaveText(['Independent', 'Sequential', 'Partial Dependency']);
+  expect(await workflow.evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(['INDEPENDENT', 'SEQUENTIAL', 'PARTIAL']);
+  const profile = page.locator('#lab-profile option');
+  await expect(profile).toHaveText(['Homogeneous Services', 'Heterogeneous Services']);
+  expect(await profile.evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(['HOMOGENEOUS', 'HETEROGENEOUS']);
+  await page.locator('#lab-workflow').selectOption('SEQUENTIAL');
+  await page.locator('#lab-profile').selectOption('HETEROGENEOUS');
+  await page.getByRole('button', { name: 'Start paired simulation' }).click();
+  await expect.poll(() => submitted).toMatchObject({ workflow: 'SEQUENTIAL', processingProfile: 'HETEROGENEOUS' });
+});
+
+test('Vietnamese workflow and profile labels keep the same machine values', async ({ page }) => {
+  await page.context().addCookies([{ name: 'hm_locale', value: 'vi', url: 'http://localhost:3001' }]);
+  await setup(page);
+  await expect(page.locator('#lab-workflow option')).toHaveText(['Độc lập', 'Tuần tự', 'Phụ thuộc một phần']);
+  await expect(page.locator('#lab-profile option')).toHaveText(['Dịch vụ đồng nhất', 'Dịch vụ không đồng nhất']);
+  expect(await page.locator('#lab-workflow option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(['INDEPENDENT', 'SEQUENTIAL', 'PARTIAL']);
+});

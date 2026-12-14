@@ -3,13 +3,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { roomTypesApi } from "./api";
 import { toast } from "@/lib/toast-store";
-import { ApiError } from "@/lib/api-client";
+import { presentError } from "@/i18n/errors";
+import { currentMessages } from "@/i18n/provider";
 import type { CreateRoomTypePayload, UpdateRoomTypePayload } from "./types";
 
 const QUERY_KEY = ["room-types"];
 
 function errorMessage(err: unknown, fallback: string) {
-  return err instanceof ApiError ? err.message : fallback;
+  return presentError(err, fallback);
 }
 
 export function useRoomTypes() {
@@ -22,9 +23,9 @@ export function useCreateRoomType() {
     mutationFn: (payload: CreateRoomTypePayload) => roomTypesApi.create(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã tạo loại phòng khám");
+      toast.success(currentMessages().toasts.roomTypeCreated);
     },
-    onError: (err) => toast.error(errorMessage(err, "Tạo loại phòng khám thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.roomTypeCreateFailed)),
   });
 }
 
@@ -35,9 +36,9 @@ export function useUpdateRoomType() {
       roomTypesApi.update(id, payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã cập nhật loại phòng khám");
+      toast.success(currentMessages().toasts.roomTypeUpdated);
     },
-    onError: (err) => toast.error(errorMessage(err, "Cập nhật thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.updateFailed)),
   });
 }
 
@@ -47,8 +48,8 @@ export function useDeleteRoomType() {
     mutationFn: (id: number) => roomTypesApi.remove(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã xoá loại phòng khám");
+      toast.success(currentMessages().toasts.roomTypeDeleted);
     },
-    onError: (err) => toast.error(errorMessage(err, "Xoá thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.deleteFailed)),
   });
 }

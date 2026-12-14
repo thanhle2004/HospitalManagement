@@ -11,6 +11,7 @@ import { useRooms } from "@/features/rooms/hooks";
 import { useCreateSimulationRun } from "../hooks";
 import { simulationApi } from "../api";
 import { toast } from "@/lib/toast-store";
+import { useT } from "@/i18n/provider";
 import { buildCreateSimulationRunPayload } from "../presentation";
 import type { SimulationClockPolicy, SimulationSpeed } from "../types";
 
@@ -25,6 +26,7 @@ export function ScenarioFormDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const t = useT().simulation.form;
   const { data: services } = useServices();
   const { data: rooms } = useRooms();
   const createRun = useCreateSimulationRun();
@@ -52,9 +54,9 @@ export function ScenarioFormDialog({
   }
 
   async function handleSubmit() {
-    if (!name.trim()) return toast.error("Cần đặt tên cho lượt mô phỏng");
-    if (!flowId) return toast.error("Cần chọn 1 dịch vụ (Flow)");
-    if (selectedRoomIds.length === 0) return toast.error("Cần chọn ít nhất 1 phòng");
+    if (!name.trim()) return toast.error(t.nameRequired);
+    if (!flowId) return toast.error(t.flowRequired);
+    if (selectedRoomIds.length === 0) return toast.error(t.roomsRequired);
 
     const payload = buildCreateSimulationRunPayload({
       name,
@@ -77,13 +79,13 @@ export function ScenarioFormDialog({
       const { id } = await createRun.mutateAsync(payload);
       createdRunId = id;
       await simulationApi.start(id);
-      toast.success("Đã tạo và bắt đầu lượt mô phỏng");
+      toast.success(t.started);
       onOpenChange(false);
     } catch {
       // useCreateSimulationRun đã tự báo lỗi tạo run. Chỉ báo lỗi start
       // riêng khi request tạo run thực sự đã trả về một id.
       if (createdRunId) {
-        toast.error("Tạo run thành công nhưng không bắt đầu chạy được — thử bấm Bắt đầu ở trang chi tiết");
+        toast.error(t.startFailed);
       }
     } finally {
       setSubmitting(false);
@@ -93,24 +95,24 @@ export function ScenarioFormDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        title="Tạo lượt mô phỏng mới"
-        description="Cấu hình 1 scenario và bắt đầu chạy ngay"
+        title={t.title}
+        description={t.description}
         className="max-h-[85vh] max-w-2xl overflow-y-auto"
       >
         <div className="space-y-4">
           <div>
-            <Label htmlFor="sim-name">Tên</Label>
+            <Label htmlFor="sim-name">{t.name}</Label>
             <Input
               id="sim-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="VD: Burst 10 bệnh nhân"
+              placeholder={t.namePlaceholder}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="sim-seed">Seed</Label>
+              <Label htmlFor="sim-seed">{t.seed}</Label>
               <Input
                 id="sim-seed"
                 type="number"
@@ -119,13 +121,13 @@ export function ScenarioFormDialog({
               />
             </div>
             <div>
-              <Label htmlFor="sim-flow">Dịch vụ (Flow)</Label>
+              <Label htmlFor="sim-flow">{t.flow}</Label>
               <Select
                 id="sim-flow"
                 value={flowId ?? ""}
                 onChange={(e) => setFlowId(e.target.value ? Number(e.target.value) : null)}
               >
-                <option value="">-- Chọn dịch vụ --</option>
+                <option value="">{t.chooseFlow}</option>
                 {(services ?? []).map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
@@ -137,7 +139,7 @@ export function ScenarioFormDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="sim-count">Số bệnh nhân</Label>
+              <Label htmlFor="sim-count">{t.patientCount}</Label>
               <Input
                 id="sim-count"
                 type="number"
@@ -148,21 +150,21 @@ export function ScenarioFormDialog({
               />
             </div>
             <div>
-              <Label htmlFor="sim-arrival">Kiểu tới</Label>
+              <Label htmlFor="sim-arrival">{t.arrival}</Label>
               <Select
                 id="sim-arrival"
                 value={arrivalKind}
                 onChange={(e) => setArrivalKind(e.target.value as "FIXED" | "BURST")}
               >
-                <option value="FIXED">Cách đều (FIXED)</option>
-                <option value="BURST">Cùng lúc (BURST)</option>
+                <option value="FIXED">{t.arrivalFixed}</option>
+                <option value="BURST">{t.arrivalBurst}</option>
               </Select>
             </div>
           </div>
 
           {arrivalKind === "FIXED" && (
             <div>
-              <Label htmlFor="sim-interval">Khoảng cách giữa 2 bệnh nhân (giây)</Label>
+              <Label htmlFor="sim-interval">{t.interval}</Label>
               <Input
                 id="sim-interval"
                 type="number"
@@ -175,7 +177,7 @@ export function ScenarioFormDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="sim-noshow">Tỉ lệ không tới (%)</Label>
+              <Label htmlFor="sim-noshow">{t.noShow}</Label>
               <Input
                 id="sim-noshow"
                 type="number"
@@ -186,7 +188,7 @@ export function ScenarioFormDialog({
               />
             </div>
             <div>
-              <Label htmlFor="sim-service">Override thời gian khám (giây)</Label>
+              <Label htmlFor="sim-service">{t.serviceOverride}</Label>
               <Input
                 id="sim-service"
                 type="number"
@@ -200,12 +202,12 @@ export function ScenarioFormDialog({
 
           <label className="flex items-center gap-2 text-sm text-slate-700">
             <input type="checkbox" checked={useRoomTypeAvgProcessTime} onChange={(e) => setUseRoomTypeAvgProcessTime(e.target.checked)} />
-            Dùng thời gian khám trung bình hiệu lực của phòng (mặc định)
+            {t.useRoomAvg}
           </label>
-          <p className="text-xs text-slate-500">Khi bật, mỗi phòng ưu tiên Room.avgProcessTime rồi fallback RoomType.avgProcessTime; cả hai đều tính bằng giây. Bỏ chọn để dùng override cố định.</p>
+          <p className="text-xs text-slate-500">{t.useRoomAvgHint}</p>
 
           <div>
-            <Label>Phòng tham gia scenario</Label>
+            <Label>{t.rooms}</Label>
             <div className="mt-1 grid max-h-40 grid-cols-2 gap-1 overflow-y-auto rounded-md border border-slate-200 p-2">
               {activeRooms.map((room) => (
                 <label key={room.id} className="flex items-center gap-2 text-sm text-slate-700">
@@ -218,27 +220,27 @@ export function ScenarioFormDialog({
                 </label>
               ))}
               {activeRooms.length === 0 && (
-                <p className="col-span-2 text-sm text-slate-500">Không có phòng ACTIVE nào.</p>
+                <p className="col-span-2 text-sm text-slate-500">{t.noActiveRooms}</p>
               )}
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="sim-clock">Chế độ xem</Label>
+              <Label htmlFor="sim-clock">{t.clock}</Label>
               <Select
                 id="sim-clock"
                 value={clockPolicy}
                 onChange={(e) => setClockPolicy(e.target.value as SimulationClockPolicy)}
               >
-                <option value="PACED">Xem trực tiếp (PACED)</option>
-                <option value="STEP">Từng bước (STEP)</option>
-                <option value="ASAP">Chạy nền lấy số liệu (ASAP)</option>
+                <option value="PACED">{t.clockPaced}</option>
+                <option value="STEP">{t.clockStep}</option>
+                <option value="ASAP">{t.clockAsap}</option>
               </Select>
             </div>
             {clockPolicy === "PACED" && (
               <div>
-                <Label htmlFor="sim-speed">Tốc độ ban đầu</Label>
+                <Label htmlFor="sim-speed">{t.speed}</Label>
                 <Select
                   id="sim-speed"
                   value={speed}
@@ -256,10 +258,10 @@ export function ScenarioFormDialog({
 
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              Huỷ
+              {t.cancel}
             </Button>
             <Button onClick={handleSubmit} isLoading={submitting}>
-              Tạo và bắt đầu
+              {t.submit}
             </Button>
           </div>
         </div>

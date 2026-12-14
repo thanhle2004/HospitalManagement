@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { useT } from "@/i18n/provider";
+import type { Messages } from "@/i18n/messages";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -14,18 +16,20 @@ import { useRoomTypes } from "@/features/room-types/hooks";
 import { useCreateServiceStep, useUpdateServiceStep } from "../hooks";
 import type { ServiceStep } from "../types";
 
-const stepSchema = z.object({
-  code: z
-    .string()
-    .trim()
-    .min(1, "Mã bước không được để trống")
-    .regex(/^[A-Za-z0-9_-]+$/, "Chỉ dùng chữ, số, dấu gạch ngang hoặc gạch dưới"),
-  roomTypeId: z.coerce.number().int().positive("Vui lòng chọn loại phòng"),
-  displayOrder: z.coerce.number().int().min(1, "Thứ tự phải từ 1 trở lên"),
-  isOptional: z.boolean(),
-});
+function buildStepSchema(t: Messages["services"]["stepForm"]) {
+  return z.object({
+    code: z
+      .string()
+      .trim()
+      .min(1, t.codeRequired)
+      .regex(/^[A-Za-z0-9_-]+$/, t.codeFormat),
+    roomTypeId: z.coerce.number().int().positive(t.roomTypeRequired),
+    displayOrder: z.coerce.number().int().min(1, t.orderMin),
+    isOptional: z.boolean(),
+  });
+}
 
-type StepFormValues = z.infer<typeof stepSchema>;
+type StepFormValues = z.infer<ReturnType<typeof buildStepSchema>>;
 
 interface ServiceStepFormDialogProps {
   open: boolean;
@@ -47,6 +51,9 @@ export function ServiceStepFormDialog({
   const updateMutation = useUpdateServiceStep();
   const isEditing = !!step;
   const isPending = createMutation.isPending || updateMutation.isPending;
+  const all = useT();
+  const t = all.services.stepForm;
+  const stepSchema = useMemo(() => buildStepSchema(t), [t]);
 
   const {
     register,
@@ -90,15 +97,15 @@ export function ServiceStepFormDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        title={isEditing ? "Sửa bước khám" : "Thêm bước khám"}
-        description="Mỗi bước đưa bệnh nhân đến một loại phòng trong quy trình dịch vụ."
+        title={isEditing ? t.editTitle : t.createTitle}
+        description={t.description}
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div className="space-y-1.5">
-            <Label htmlFor="step-code">Mã bước</Label>
+            <Label htmlFor="step-code">{t.code}</Label>
             <Input
               id="step-code"
-              placeholder="VD: TIEP_NHAN, XET_NGHIEM"
+              placeholder={t.codePlaceholder}
               autoComplete="off"
               className="uppercase"
               {...register("code")}
@@ -107,7 +114,7 @@ export function ServiceStepFormDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="step-room-type">Loại phòng thực hiện</Label>
+            <Label htmlFor="step-room-type">{t.roomType}</Label>
             <Controller
               control={control}
               name="roomTypeId"
@@ -121,20 +128,20 @@ export function ServiceStepFormDialog({
                     value: String(roomType.id),
                     label: roomType.name,
                   }))}
-                  placeholder="— Chọn loại phòng —"
-                  searchPlaceholder="Lọc nhanh theo tên phòng..."
-                  emptyMessage="Không có loại phòng phù hợp."
+                  placeholder={t.selectRoomType}
+                  searchPlaceholder={t.filterRoomTypes}
+                  emptyMessage={t.noRoomType}
                 />
               )}
             />
             {roomTypes.isError && (
-              <p className="text-xs text-red-600">Không tải được danh sách loại phòng.</p>
+              <p className="text-xs text-red-600">{t.roomTypesFailed}</p>
             )}
             {roomTypes.data?.length === 0 && (
               <p className="text-xs text-amber-700">
-                Chưa có loại phòng. Hãy tạo tại{" "}
+                {t.noRoomTypesBefore}
                 <Link href="/admin/room-types" className="font-medium underline">
-                  Quản lý loại phòng
+                  {t.noRoomTypesLink}
                 </Link>
                 .
               </p>
@@ -145,10 +152,10 @@ export function ServiceStepFormDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="step-order">Thứ tự hiển thị</Label>
+            <Label htmlFor="step-order">{t.order}</Label>
             <Input id="step-order" type="number" min={1} {...register("displayOrder")} />
             <p className="text-xs text-slate-500">
-              Dùng để sắp xếp các bước trên màn hình; điều kiện trước mới quyết định bước có được chạy hay chưa.
+              {t.orderHint}
             </p>
             {errors.displayOrder && (
               <p className="text-xs text-red-600">{errors.displayOrder.message}</p>
@@ -162,9 +169,9 @@ export function ServiceStepFormDialog({
               {...register("isOptional")}
             />
             <span>
-              <span className="block text-sm font-medium text-slate-900">Bước tuỳ chọn</span>
+              <span className="block text-sm font-medium text-slate-900">{t.optional}</span>
               <span className="block text-xs text-slate-500">
-                Quy trình vẫn có thể hoàn tất khi bước này không cần thực hiện.
+                {t.optionalHint}
               </span>
             </span>
           </label>
@@ -176,14 +183,14 @@ export function ServiceStepFormDialog({
               disabled={isPending}
               onClick={() => onOpenChange(false)}
             >
-              Huỷ
+              {all.common.cancel}
             </Button>
             <Button
               type="submit"
               isLoading={isPending}
               disabled={roomTypes.data?.length === 0}
             >
-              {isEditing ? "Lưu thay đổi" : "Thêm bước"}
+              {isEditing ? all.common.saveChanges : t.add}
             </Button>
           </div>
         </form>

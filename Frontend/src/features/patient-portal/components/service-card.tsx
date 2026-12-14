@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, ClipboardList, Stethoscope } from "lucide-react";
+import { useT } from "@/i18n/provider";
 import type { PatientService } from "../types";
 
 export function ServiceCard({ service }: { service: PatientService }) {
+  const t = useT().patientPortal.serviceCard;
   return (
     <Link
       href={`/patient/services/${service.id}`}
@@ -18,11 +22,11 @@ export function ServiceCard({ service }: { service: PatientService }) {
             <ArrowUpRight className="size-4 shrink-0 text-slate-400 transition group-hover:text-sky-600" />
           </div>
           <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-500">
-            {service.description || "Quy trình khám được điều phối phù hợp theo tình trạng phòng."}
+            {service.description || t.defaultDescription}
           </p>
           <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
             <ClipboardList className="size-3.5" />
-            {service.stepCount} bước khám
+            {t.steps(service.stepCount)}
           </span>
         </div>
       </div>

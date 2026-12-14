@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { useT } from "@/i18n/provider";
+import type { Messages } from "@/i18n/messages";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -13,18 +15,20 @@ import { useCreateRoom, useUpdateRoom } from "../hooks";
 import { useRoomTypes } from "@/features/room-types/hooks";
 import type { Room } from "../types";
 
-const schema = z.object({
-  roomNumber: z.string().min(1, "Số phòng không được để trống"),
-  name: z.string().min(1, "Tên phòng không được để trống"),
-  sortOrder: z.coerce.number().int(),
-  roomTypeId: z.coerce.number().int().positive("Vui lòng chọn loại phòng"),
-  avgProcessTime: z.coerce
-    .number()
-    .int()
-    .positive("Phải > 0 (đơn vị: giây)")
-    .nullable(),
-});
-type FormValues = z.infer<typeof schema>;
+function buildSchema(t: Messages["facilities"]["rooms"]) {
+  return z.object({
+    roomNumber: z.string().min(1, t.roomNumberRequired),
+    name: z.string().min(1, t.roomNameRequired),
+    sortOrder: z.coerce.number().int(),
+    roomTypeId: z.coerce.number().int().positive(t.roomTypeRequired),
+    avgProcessTime: z.coerce
+      .number()
+      .int()
+      .positive(t.positiveSeconds)
+      .nullable(),
+  });
+}
+type FormValues = z.infer<ReturnType<typeof buildSchema>>;
 
 interface RoomFormDialogProps {
   open: boolean;
@@ -38,6 +42,9 @@ export function RoomFormDialog({ open, onOpenChange, room }: RoomFormDialogProps
   const createMutation = useCreateRoom();
   const updateMutation = useUpdateRoom();
   const isPending = createMutation.isPending || updateMutation.isPending;
+  const all = useT();
+  const t = all.facilities.rooms;
+  const schema = useMemo(() => buildSchema(t), [t]);
 
   const {
     register,
@@ -68,26 +75,26 @@ export function RoomFormDialog({ open, onOpenChange, room }: RoomFormDialogProps
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent title={isEditing ? "Sửa phòng khám" : "Tạo phòng khám"}>
+      <DialogContent title={isEditing ? t.editTitle : t.createTitle}>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div className="space-y-1.5">
-            <Label htmlFor="roomNumber">Số phòng</Label>
-            <Input id="roomNumber" placeholder="VD: P101" {...register("roomNumber")} />
+            <Label htmlFor="roomNumber">{t.roomNumber}</Label>
+            <Input id="roomNumber" placeholder={t.roomNumberPlaceholder} {...register("roomNumber")} />
             {errors.roomNumber && (
               <p className="text-xs text-red-600">{errors.roomNumber.message}</p>
             )}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="name">Tên phòng</Label>
+            <Label htmlFor="name">{t.roomName}</Label>
             <Input id="name" {...register("name")} />
             {errors.name && <p className="text-xs text-red-600">{errors.name.message}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="roomTypeId">Loại phòng</Label>
+            <Label htmlFor="roomTypeId">{t.roomType}</Label>
             <Select id="roomTypeId" {...register("roomTypeId")} disabled={roomTypes.isLoading}>
-              <option value="">— Chọn loại phòng —</option>
+              <option value="">{t.selectRoomType}</option>
               {roomTypes.data?.map((rt) => (
                 <option key={rt.id} value={rt.id}>
                   {rt.name}
@@ -100,17 +107,17 @@ export function RoomFormDialog({ open, onOpenChange, room }: RoomFormDialogProps
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="sortOrder">Thứ tự hiển thị</Label>
+            <Label htmlFor="sortOrder">{t.sortOrder}</Label>
             <Input id="sortOrder" type="number" {...register("sortOrder")} />
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="avgProcessTime">Thời gian khám override (giây, tuỳ chọn)</Label>
+            <Label htmlFor="avgProcessTime">{t.overrideLabel}</Label>
             <Input
               id="avgProcessTime"
               type="number"
               min={1}
-              placeholder="Để trống để dùng thời gian của loại phòng"
+              placeholder={t.overridePlaceholder}
               {...register("avgProcessTime", {
                 setValueAs: (value) => (value === "" ? null : Number(value)),
               })}
@@ -122,10 +129,10 @@ export function RoomFormDialog({ open, onOpenChange, room }: RoomFormDialogProps
 
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Huỷ
+              {all.common.cancel}
             </Button>
             <Button type="submit" isLoading={isPending}>
-              {isEditing ? "Lưu thay đổi" : "Tạo mới"}
+              {isEditing ? all.common.saveChanges : all.common.createNew}
             </Button>
           </div>
         </form>

@@ -17,10 +17,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useT } from "@/i18n/provider";
 
 export default function PatientTypesPage() {
   const patientTypes = usePatientTypes();
   const deleteMutation = useDeletePatientType();
+  const all = useT();
+  const t = all.catalog.patientTypes;
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<PatientType | undefined>();
@@ -39,12 +42,12 @@ export default function PatientTypesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Loại bệnh nhân</h1>
-          <p className="text-sm text-slate-500">Quản lý các loại bệnh nhân</p>
+          <h1 className="text-xl font-semibold text-slate-900">{t.title}</h1>
+          <p className="text-sm text-slate-500">{t.subtitle}</p>
         </div>
         <Button onClick={openCreate}>
           <Plus className="h-4 w-4" />
-          Tạo mới
+          {all.common.createNew}
         </Button>
       </div>
 
@@ -52,24 +55,24 @@ export default function PatientTypesPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Code</TableHead>
-              <TableHead>Tên</TableHead>
-              <TableHead>Mô tả</TableHead>
-              <TableHead className="w-24 text-right">Hành động</TableHead>
+              <TableHead>{t.code}</TableHead>
+              <TableHead>{t.name}</TableHead>
+              <TableHead>{t.description}</TableHead>
+              <TableHead className="w-24 text-right">{all.common.actions}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {patientTypes.isLoading && (
               <TableRow>
                 <TableCell colSpan={4} className="text-center text-slate-500">
-                  Đang tải...
+                  {all.common.loading}
                 </TableCell>
               </TableRow>
             )}
             {patientTypes.data?.length === 0 && (
               <TableRow>
                 <TableCell colSpan={4} className="text-center text-slate-500">
-                  Chưa có loại bệnh nhân nào
+                  {t.empty}
                 </TableCell>
               </TableRow>
             )}
@@ -82,10 +85,10 @@ export default function PatientTypesPage() {
                 <TableCell>{pt.description ?? "—"}</TableCell>
                 <TableCell>
                   <div className="flex justify-end gap-1">
-                    <Button variant="ghost" size="sm" onClick={() => openEdit(pt)}>
+                    <Button variant="ghost" size="sm" aria-label={all.common.editItem} title={all.common.editItem} onClick={() => openEdit(pt)}>
                       <Pencil className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" size="sm" onClick={() => setDeleteTarget(pt)}>
+                    <Button variant="ghost" size="sm" aria-label={all.common.deleteItem} title={all.common.deleteItem} onClick={() => setDeleteTarget(pt)}>
                       <Trash2 className="h-4 w-4 text-red-600" />
                     </Button>
                   </div>
@@ -101,8 +104,8 @@ export default function PatientTypesPage() {
       <ConfirmDialog
         open={!!deleteTarget}
         onOpenChange={(open) => !open && setDeleteTarget(null)}
-        title="Xoá loại bệnh nhân?"
-        description={`"${deleteTarget?.name}" sẽ bị xoá (soft-delete). Lưu ý: nếu đây là loại "STANDARD" mặc định, Patient đăng ký không chọn loại cụ thể sẽ lỗi cho tới khi có loại STANDARD khác.`}
+        title={t.deleteTitle}
+        description={t.deleteDescription(deleteTarget?.name ?? "")}
         isLoading={deleteMutation.isPending}
         onConfirm={() => {
           if (!deleteTarget) return;

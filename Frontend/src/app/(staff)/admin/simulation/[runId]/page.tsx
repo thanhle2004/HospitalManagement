@@ -14,6 +14,7 @@ import { HospitalBoard } from "@/features/simulation/components/hospital-board";
 import { PatientServiceMatrix } from "@/features/simulation/components/patient-service-matrix";
 import type { RoomBoardEntry } from "@/features/simulation/components/room-card";
 import type { MetricsSnapshot } from "@/features/simulation/types";
+import { useT } from "@/i18n/provider";
 
 const EMPTY_METRICS: MetricsSnapshot = {
   simTimeMs: 0,
@@ -33,13 +34,14 @@ const EMPTY_METRICS: MetricsSnapshot = {
 };
 
 export default function SimulationRunDetailPage() {
+  const t = useT().simulation.run;
   const params = useParams<{ runId: string }>();
   const runId = params.runId;
   const { data: detail, isLoading } = useSimulationRun(runId);
   const { data: allRooms } = useRooms();
 
   if (isLoading || !detail) {
-    return <div className="p-6 text-sm text-slate-500">Đang tải...</div>;
+    return <div className="p-6 text-sm text-slate-500">{t.loading}</div>;
   }
 
   const live = isLiveSnapshot(detail);
@@ -65,6 +67,7 @@ export default function SimulationRunDetailPage() {
         <Link
           href="/admin/simulation"
           className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+          aria-label={t.back}
         >
           <ArrowLeft className="h-4 w-4" />
         </Link>
@@ -80,7 +83,7 @@ export default function SimulationRunDetailPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Bảng điều khiển bệnh viện</CardTitle>
+          <CardTitle>{t.boardTitle}</CardTitle>
         </CardHeader>
         <CardContent>
           <HospitalBoard rooms={boardRooms} perRoom={metrics.perRoom} roomState={detail.roomState} />
@@ -89,8 +92,8 @@ export default function SimulationRunDetailPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Ma trận dịch vụ bệnh nhân</CardTitle>
-          <p className="text-xs text-slate-500">Mỗi bệnh nhân một dòng; màu sắc thể hiện tiến độ và phòng hiện tại của từng bước khám.</p>
+          <CardTitle>{t.matrixTitle}</CardTitle>
+          <p className="text-xs text-slate-500">{t.matrixHint}</p>
         </CardHeader>
         <CardContent>
           <PatientServiceMatrix locations={detail.patientLocations ?? []} />

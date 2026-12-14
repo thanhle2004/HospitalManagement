@@ -37,3 +37,9 @@ test("simulation patient UUID can be presented as a stable sequential label", ()
     "Bệnh nhân 7",
   );
 });
+
+test("simulation labels accept the localized unit and patient prefix", () => {
+  assert.equal(formatEstimatedWaitingSeconds(270, "s"), "270 s");
+  assert.equal(formatSimulationPatientName("Bệnh nhân mô phỏng P0007", "Patient"), "Patient 7");
+  assert.equal(formatSimulationPatientName("Walk-in", "Patient"), "Walk-in");
+});

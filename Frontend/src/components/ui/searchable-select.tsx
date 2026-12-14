@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronsUpDown, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n/provider";
 
 export interface SearchableSelectOption {
   value: string;
@@ -31,12 +32,16 @@ export function SearchableSelect({
   value = "",
   onChange,
   options,
-  placeholder = "Chọn một mục",
-  searchPlaceholder = "Nhập để tìm...",
-  emptyMessage = "Không tìm thấy kết quả.",
+  placeholder: placeholderProp,
+  searchPlaceholder: searchPlaceholderProp,
+  emptyMessage: emptyMessageProp,
   disabled = false,
   className,
 }: SearchableSelectProps) {
+  const t = useT();
+  const placeholder = placeholderProp ?? t.common.selectPlaceholder;
+  const searchPlaceholder = searchPlaceholderProp ?? t.common.typeToSearch;
+  const emptyMessage = emptyMessageProp ?? t.common.noResults;
   const generatedId = useId();
   const listboxId = `${id ?? generatedId}-listbox`;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -121,7 +126,7 @@ export function SearchableSelect({
                 type="button"
                 onClick={() => setQuery("")}
                 className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-                aria-label="Xoá nội dung tìm kiếm"
+                aria-label={t.common.clearSearch}
               >
                 <X className="h-3.5 w-3.5" />
               </button>

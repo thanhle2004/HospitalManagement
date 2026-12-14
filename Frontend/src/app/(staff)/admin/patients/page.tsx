@@ -18,21 +18,18 @@ import {
 import { usePatientTypes } from "@/features/patient-types/hooks";
 import { PatientDetailDialog } from "@/features/patients/components/patient-detail-dialog";
 import { usePatients } from "@/features/patients/hooks";
+import { useI18n } from "@/i18n/provider";
 
 const PAGE_SIZE = 20;
 
-const GENDER_LABEL = {
-  MALE: "Nam",
-  FEMALE: "Nữ",
-  OTHER: "Khác",
-} as const;
-
-function formatDate(value: string) {
-  return new Date(value).toLocaleDateString("vi-VN");
+function formatDate(value: string, intl: string) {
+  return new Date(value).toLocaleDateString(intl);
 }
 
 export default function PatientsPage() {
   const patientTypes = usePatientTypes();
+  const { t: all, intl } = useI18n();
+  const t = all.patients;
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [patientTypeId, setPatientTypeId] = useState("");
@@ -64,10 +61,8 @@ export default function PatientsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold text-slate-900">Danh sách bệnh nhân</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Tra cứu hồ sơ và quản lý phân loại bệnh nhân.
-        </p>
+        <h1 className="text-xl font-semibold text-slate-900">{t.title}</h1>
+        <p className="mt-1 text-sm text-slate-500">{t.subtitle}</p>
       </div>
 
       <Card>
@@ -78,7 +73,7 @@ export default function PatientsPage() {
             </div>
             <div>
               <p className="text-xs text-slate-500">
-                {hasFilters ? "Kết quả phù hợp" : "Tổng hồ sơ bệnh nhân"}
+                {hasFilters ? t.matching : t.total}
               </p>
               <p className="text-2xl font-semibold text-slate-900">
                 {patients.isLoading ? "…" : patients.data?.total ?? 0}
@@ -86,7 +81,7 @@ export default function PatientsPage() {
             </div>
           </div>
           <p className="max-w-md text-xs leading-5 text-slate-500">
-            Thông tin định danh chỉ được dùng cho mục đích vận hành và không xuất hiện ngoài khu vực quản trị.
+            {t.privacyNote}
           </p>
         </CardContent>
       </Card>
@@ -101,20 +96,20 @@ export default function PatientsPage() {
             <Input
               value={searchInput}
               onChange={(event) => setSearchInput(event.target.value)}
-              placeholder="Tên, số điện thoại, email hoặc số giấy tờ..."
-              aria-label="Tìm bệnh nhân"
+              placeholder={t.searchPlaceholder}
+              aria-label={t.searchLabel}
               className="pl-9"
             />
           </div>
           <Select
             value={patientTypeId}
-            aria-label="Lọc theo phân loại bệnh nhân"
+            aria-label={t.filterLabel}
             onChange={(event) => {
               setPatientTypeId(event.target.value);
               setPage(1);
             }}
           >
-            <option value="">Tất cả phân loại</option>
+            <option value="">{t.allCategories}</option>
             {patientTypes.data?.map((type) => (
               <option key={type.id} value={type.id}>
                 {type.name}
@@ -123,12 +118,12 @@ export default function PatientsPage() {
           </Select>
           <div className="flex gap-2">
             <Button type="submit" className="flex-1 lg:flex-none">
-              Tìm kiếm
+              {t.search}
             </Button>
             {hasFilters && (
               <Button type="button" variant="outline" onClick={clearFilters}>
                 <X className="h-4 w-4" />
-                Xoá lọc
+                {t.clearFilters}
               </Button>
             )}
           </div>
@@ -137,35 +132,35 @@ export default function PatientsPage() {
         {patients.isError ? (
           <div className="flex min-h-56 flex-col items-center justify-center gap-3 p-6 text-center">
             <CircleAlert className="h-8 w-8 text-red-600" />
-            <p className="text-sm font-medium text-slate-900">Không tải được danh sách bệnh nhân</p>
+            <p className="text-sm font-medium text-slate-900">{t.loadFailed}</p>
             <Button variant="outline" size="sm" onClick={() => patients.refetch()}>
-              Thử lại
+              {all.common.retry}
             </Button>
           </div>
         ) : (
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Bệnh nhân</TableHead>
-                <TableHead>Liên hệ</TableHead>
-                <TableHead>Giới tính</TableHead>
-                <TableHead>Phân loại</TableHead>
-                <TableHead>Ngày tạo</TableHead>
-                <TableHead className="w-24 text-right">Chi tiết</TableHead>
+                <TableHead>{t.patient}</TableHead>
+                <TableHead>{t.contact}</TableHead>
+                <TableHead>{t.gender}</TableHead>
+                <TableHead>{t.category}</TableHead>
+                <TableHead>{t.createdAt}</TableHead>
+                <TableHead className="w-24 text-right">{t.details}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {patients.isLoading && (
                 <TableRow>
                   <TableCell colSpan={6} className="h-32 text-center text-slate-500">
-                    Đang tải bệnh nhân...
+                    {t.loading}
                   </TableCell>
                 </TableRow>
               )}
               {!patients.isLoading && patients.data?.items.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={6} className="h-40 text-center text-slate-500">
-                    {hasFilters ? "Không có bệnh nhân phù hợp bộ lọc" : "Chưa có hồ sơ bệnh nhân"}
+                    {hasFilters ? t.noMatch : t.empty}
                   </TableCell>
                 </TableRow>
               )}
@@ -179,24 +174,24 @@ export default function PatientsPage() {
                   </TableCell>
                   <TableCell>
                     <p>{patient.phone}</p>
-                    <p className="mt-0.5 text-xs text-slate-500">{patient.email || "Chưa có email"}</p>
+                    <p className="mt-0.5 text-xs text-slate-500">{patient.email || t.noEmail}</p>
                   </TableCell>
                   <TableCell>
-                    {patient.gender ? GENDER_LABEL[patient.gender] : "Chưa cập nhật"}
+                    {patient.gender ? t.genders[patient.gender] : t.notUpdated}
                   </TableCell>
                   <TableCell>
                     <Badge variant={patient.patientType.code === "STANDARD" ? "default" : "info"}>
                       {patient.patientType.name}
                     </Badge>
                   </TableCell>
-                  <TableCell>{formatDate(patient.createdAt)}</TableCell>
+                  <TableCell>{formatDate(patient.createdAt, intl)}</TableCell>
                   <TableCell>
                     <div className="flex justify-end">
                       <Button
                         variant="ghost"
                         size="sm"
-                        aria-label={`Xem hồ sơ ${patient.fullName}`}
-                        title={`Xem hồ sơ ${patient.fullName}`}
+                        aria-label={t.viewRecord(patient.fullName)}
+                        title={t.viewRecord(patient.fullName)}
                         onClick={() => setSelectedPatientId(patient.id)}
                       >
                         <Eye className="h-4 w-4" />
@@ -212,7 +207,7 @@ export default function PatientsPage() {
         {!patients.isError && (patients.data?.total ?? 0) > 0 && (
           <div className="flex flex-col gap-3 border-t border-slate-200 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
             <p className="text-slate-500">
-              Trang {page}/{totalPages} · {patients.data?.total ?? 0} hồ sơ
+              {t.pageSummary(page, totalPages, patients.data?.total ?? 0)}
             </p>
             <div className="flex gap-2">
               <Button
@@ -222,7 +217,7 @@ export default function PatientsPage() {
                 onClick={() => setPage((current) => current - 1)}
               >
                 <ChevronLeft className="h-4 w-4" />
-                Trang trước
+                {t.previousPage}
               </Button>
               <Button
                 variant="outline"
@@ -230,7 +225,7 @@ export default function PatientsPage() {
                 disabled={page >= totalPages || patients.isFetching}
                 onClick={() => setPage((current) => current + 1)}
               >
-                Trang sau
+                {t.nextPage}
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>

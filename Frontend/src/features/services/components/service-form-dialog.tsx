@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { useT } from "@/i18n/provider";
+import type { Messages } from "@/i18n/messages";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -12,17 +14,19 @@ import { Textarea } from "@/components/ui/textarea";
 import { useCreateService, useUpdateService } from "../hooks";
 import type { ClinicService } from "../types";
 
-const serviceSchema = z.object({
-  code: z
-    .string()
-    .trim()
-    .min(1, "Mã dịch vụ không được để trống")
-    .regex(/^[A-Za-z0-9_-]+$/, "Chỉ dùng chữ, số, dấu gạch ngang hoặc gạch dưới"),
-  name: z.string().trim().min(1, "Tên dịch vụ không được để trống"),
-  description: z.string(),
-});
+function buildServiceSchema(t: Messages["services"]["form"]) {
+  return z.object({
+    code: z
+      .string()
+      .trim()
+      .min(1, t.codeRequired)
+      .regex(/^[A-Za-z0-9_-]+$/, t.codeFormat),
+    name: z.string().trim().min(1, t.nameRequired),
+    description: z.string(),
+  });
+}
 
-type ServiceFormValues = z.infer<typeof serviceSchema>;
+type ServiceFormValues = z.infer<ReturnType<typeof buildServiceSchema>>;
 
 interface ServiceFormDialogProps {
   open: boolean;
@@ -41,6 +45,9 @@ export function ServiceFormDialog({
   const createMutation = useCreateService();
   const updateMutation = useUpdateService();
   const isPending = createMutation.isPending || updateMutation.isPending;
+  const all = useT();
+  const t = all.services.form;
+  const serviceSchema = useMemo(() => buildServiceSchema(t), [t]);
 
   const {
     register,
@@ -84,38 +91,38 @@ export function ServiceFormDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        title={isEditing ? "Sửa dịch vụ khám" : "Tạo dịch vụ khám"}
-        description="Dịch vụ là một quy trình khám gồm một hoặc nhiều bước tại các loại phòng."
+        title={isEditing ? t.editTitle : t.createTitle}
+        description={t.description}
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div className="space-y-1.5">
-            <Label htmlFor="service-code">Mã dịch vụ</Label>
+            <Label htmlFor="service-code">{t.code}</Label>
             <Input
               id="service-code"
-              placeholder="VD: KHAM_TONG_QUAT"
+              placeholder={t.codePlaceholder}
               autoComplete="off"
               className="uppercase"
               {...register("code")}
             />
-            <p className="text-xs text-slate-500">Mã duy nhất, dùng để nhận diện trong hệ thống.</p>
+            <p className="text-xs text-slate-500">{t.codeHint}</p>
             {errors.code && <p className="text-xs text-red-600">{errors.code.message}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="service-name">Tên dịch vụ</Label>
+            <Label htmlFor="service-name">{t.name}</Label>
             <Input
               id="service-name"
-              placeholder="VD: Khám sức khoẻ tổng quát"
+              placeholder={t.namePlaceholder}
               {...register("name")}
             />
             {errors.name && <p className="text-xs text-red-600">{errors.name.message}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="service-description">Mô tả (tuỳ chọn)</Label>
+            <Label htmlFor="service-description">{all.common.descriptionOptional}</Label>
             <Textarea
               id="service-description"
-              placeholder="Mô tả ngắn để nhân viên dễ chọn đúng dịch vụ..."
+              placeholder={t.descriptionPlaceholder}
               {...register("description")}
             />
           </div>
@@ -127,10 +134,10 @@ export function ServiceFormDialog({
               disabled={isPending}
               onClick={() => onOpenChange(false)}
             >
-              Huỷ
+              {all.common.cancel}
             </Button>
             <Button type="submit" isLoading={isPending}>
-              {isEditing ? "Lưu thay đổi" : "Tạo và thiết kế"}
+              {isEditing ? all.common.saveChanges : t.createAndDesign}
             </Button>
           </div>
         </form>

@@ -3,14 +3,14 @@
  * Never add patient HTML, Next RSC payloads, APIs or generated QR images here.
  */
 const CACHE_PREFIX = "smart-hospital-patient-static-";
-const CACHE = `${CACHE_PREFIX}v1`;
-const OFFLINE = "/patient-pwa/v1/offline.html";
+const CACHE = `${CACHE_PREFIX}v2`;
+const OFFLINE = "/patient-pwa/v2/offline.html";
 const STATIC_ASSETS = [
   OFFLINE,
-  "/patient-pwa/v1/icon-192.png",
-  "/patient-pwa/v1/icon-512.png",
-  "/patient-pwa/v1/maskable-512.png",
-  "/patient-pwa/v1/apple-touch-icon.png",
+  "/patient-pwa/v2/icon-192.png",
+  "/patient-pwa/v2/icon-512.png",
+  "/patient-pwa/v2/maskable-512.png",
+  "/patient-pwa/v2/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -53,7 +53,7 @@ self.addEventListener("fetch", (event) => {
       return await fetch(request, { cache: "no-store" });
     } catch {
       return (await (await caches.open(CACHE)).match(OFFLINE)) ?? new Response(
-        "Smart Hospital: cần kết nối mạng. Vui lòng kết nối lại và tải lại trang.",
+        "Smart Hospital: network connection required. Please reconnect and reload the page. / Cần kết nối mạng. Vui lòng kết nối lại và tải lại trang.",
         { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } },
       );
     }

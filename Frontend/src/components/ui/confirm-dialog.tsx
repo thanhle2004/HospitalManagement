@@ -2,6 +2,7 @@
 
 import { Dialog, DialogContent } from "./dialog";
 import { Button } from "./button";
+import { useT } from "@/i18n/provider";
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -19,20 +20,21 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   description,
-  confirmLabel = "Xác nhận",
+  confirmLabel,
   variant = "destructive",
   isLoading,
   onConfirm,
 }: ConfirmDialogProps) {
+  const t = useT();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent title={title} description={description}>
         <div className="flex justify-end gap-2 pt-2">
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isLoading}>
-            Huỷ
+            {t.common.cancel}
           </Button>
           <Button variant={variant} onClick={onConfirm} isLoading={isLoading}>
-            {confirmLabel}
+            {confirmLabel ?? t.common.confirm}
           </Button>
         </div>
       </DialogContent>

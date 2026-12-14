@@ -46,14 +46,15 @@ export function buildCreateSimulationRunPayload(
   };
 }
 
-/** ETA from the simulation room-state API is already expressed in seconds. */
-export function formatEstimatedWaitingSeconds(seconds: number): string {
-  return `${Math.max(0, Math.round(seconds))} giây`;
+/** ETA from the simulation room-state API is already expressed in seconds.
+ * `unit` is the localized seconds label (Vietnamese by default). */
+export function formatEstimatedWaitingSeconds(seconds: number, unit = "giây"): string {
+  return `${Math.max(0, Math.round(seconds))} ${unit}`;
 }
 
 /** Synthetic names end in P0001, P0002...; keep UUIDs as technical keys
  * while presenting a compact, stable label to operators. */
-export function formatSimulationPatientName(patientName: string): string {
+export function formatSimulationPatientName(patientName: string, prefix = "Bệnh nhân"): string {
   const match = patientName.match(/P0*(\d+)$/i);
-  return match ? `Bệnh nhân ${Number(match[1])}` : patientName;
+  return match ? `${prefix} ${Number(match[1])}` : patientName;
 }

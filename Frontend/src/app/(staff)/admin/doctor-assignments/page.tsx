@@ -21,9 +21,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useI18n } from "@/i18n/provider";
 
-function formatDateTime(iso: string) {
-  return new Date(iso).toLocaleString("vi-VN", {
+function formatDateTime(iso: string, intl: string) {
+  return new Date(iso).toLocaleString(intl, {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -44,6 +45,8 @@ export default function DoctorAssignmentsPage() {
   const assignments = useDoctorAssignments();
   const endShift = useEndDoctorShift();
   const deleteMutation = useDeleteDoctorAssignment();
+  const { t: all, intl } = useI18n();
+  const t = all.assignments;
 
   const [formOpen, setFormOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<DoctorAssignment | null>(null);
@@ -58,17 +61,15 @@ export default function DoctorAssignmentsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Phân phòng trực</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Admin xếp phòng trước; bác sĩ xác nhận đúng phòng khi bắt đầu ca.
-          </p>
+          <h1 className="text-xl font-semibold text-slate-900">{t.title}</h1>
+          <p className="mt-1 text-sm text-slate-500">{t.subtitle}</p>
         </div>
         <Button
           className="bg-sky-700 hover:bg-sky-800 focus-visible:ring-sky-700"
           onClick={() => setFormOpen(true)}
         >
           <Plus className="h-4 w-4" />
-          Phân phòng cho bác sĩ
+          {t.assign}
         </Button>
       </div>
 
@@ -79,7 +80,7 @@ export default function DoctorAssignmentsPage() {
               <UsersRound className="h-5 w-5 text-sky-700" />
             </div>
             <div>
-              <p className="text-xs text-slate-500">Đang trong ca</p>
+              <p className="text-xs text-slate-500">{t.onShift}</p>
               <p className="text-xl font-semibold text-slate-900">{activeAssignments.length}</p>
             </div>
           </div>
@@ -90,7 +91,7 @@ export default function DoctorAssignmentsPage() {
               <CheckCircle2 className="h-5 w-5 text-green-700" />
             </div>
             <div>
-              <p className="text-xs text-slate-500">Đã xác nhận phòng</p>
+              <p className="text-xs text-slate-500">{t.roomConfirmed}</p>
               <p className="text-xl font-semibold text-slate-900">{confirmedCount}</p>
             </div>
           </div>
@@ -101,7 +102,7 @@ export default function DoctorAssignmentsPage() {
               <CalendarDays className="h-5 w-5 text-amber-700" />
             </div>
             <div>
-              <p className="text-xs text-slate-500">Ca sắp tới</p>
+              <p className="text-xs text-slate-500">{t.upcoming}</p>
               <p className="text-xl font-semibold text-slate-900">{upcomingCount}</p>
             </div>
           </div>
@@ -112,27 +113,27 @@ export default function DoctorAssignmentsPage() {
         <Table className="min-w-[940px]">
           <TableHeader>
             <TableRow>
-              <TableHead>Bác sĩ</TableHead>
-              <TableHead>Phòng</TableHead>
-              <TableHead>Bắt đầu</TableHead>
-              <TableHead>Kết thúc</TableHead>
-              <TableHead>Trạng thái</TableHead>
-              <TableHead>Xác nhận phòng</TableHead>
-              <TableHead className="w-24 text-right">Hành động</TableHead>
+              <TableHead>{t.doctor}</TableHead>
+              <TableHead>{t.room}</TableHead>
+              <TableHead>{t.start}</TableHead>
+              <TableHead>{t.end}</TableHead>
+              <TableHead>{t.status}</TableHead>
+              <TableHead>{t.roomConfirmation}</TableHead>
+              <TableHead className="w-24 text-right">{t.actions}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {assignments.isLoading && (
               <TableRow>
                 <TableCell colSpan={7} className="text-center text-slate-500">
-                  Đang tải...
+                  {all.common.loading}
                 </TableCell>
               </TableRow>
             )}
             {assignments.data?.length === 0 && (
               <TableRow>
                 <TableCell colSpan={7} className="text-center text-slate-500">
-                  Chưa có ca trực nào
+                  {t.empty}
                 </TableCell>
               </TableRow>
             )}
@@ -146,34 +147,30 @@ export default function DoctorAssignmentsPage() {
                   <TableCell>
                     {a.room.roomNumber} — {a.room.name}
                   </TableCell>
-                  <TableCell className="text-xs">{formatDateTime(a.startTime)}</TableCell>
+                  <TableCell className="text-xs">{formatDateTime(a.startTime, intl)}</TableCell>
                   <TableCell className="text-xs">
-                    {a.endTime ? formatDateTime(a.endTime) : "Chưa xác định"}
+                    {a.endTime ? formatDateTime(a.endTime, intl) : t.openEnded}
                   </TableCell>
                   <TableCell>
                     <Badge
                       variant={state === "active" ? "success" : state === "upcoming" ? "info" : "default"}
                     >
-                      {state === "active"
-                        ? "Đang trực"
-                        : state === "upcoming"
-                          ? "Sắp tới"
-                          : "Đã kết thúc"}
+                      {t.state[state]}
                     </Badge>
                   </TableCell>
                   <TableCell>
                     {a.roomConfirmedAt ? (
                       <div className="flex items-center gap-1.5 text-xs font-medium text-green-700">
                         <CheckCircle2 className="h-4 w-4" />
-                        {formatDateTime(a.roomConfirmedAt)}
+                        {formatDateTime(a.roomConfirmedAt, intl)}
                       </div>
                     ) : state === "active" ? (
                       <div className="flex items-center gap-1.5 text-xs font-medium text-amber-700">
                         <Clock3 className="h-4 w-4" />
-                        Chờ bác sĩ xác nhận
+                        {t.waitingDoctor}
                       </div>
                     ) : (
-                      <span className="text-xs text-slate-400">Chưa xác nhận</span>
+                      <span className="text-xs text-slate-400">{t.notConfirmed}</span>
                     )}
                   </TableCell>
                   <TableCell>
@@ -182,8 +179,8 @@ export default function DoctorAssignmentsPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          title="Kết thúc ca sớm"
-                          aria-label={`Kết thúc ca của ${a.doctor.fullName ?? a.doctor.email}`}
+                          title={t.endEarly}
+                          aria-label={t.endShiftOf(a.doctor.fullName ?? a.doctor.email)}
                           onClick={() => endShift.mutate(a.id)}
                           disabled={endShift.isPending}
                         >
@@ -193,7 +190,7 @@ export default function DoctorAssignmentsPage() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        aria-label={`Xoá ca của ${a.doctor.fullName ?? a.doctor.email}`}
+                        aria-label={t.deleteShiftOf(a.doctor.fullName ?? a.doctor.email)}
                         onClick={() => setDeleteTarget(a)}
                       >
                         <Trash2 className="h-4 w-4 text-red-600" />
@@ -212,8 +209,8 @@ export default function DoctorAssignmentsPage() {
       <ConfirmDialog
         open={!!deleteTarget}
         onOpenChange={(open) => !open && setDeleteTarget(null)}
-        title="Xoá ca trực?"
-        description="Dùng khi tạo nhầm. Nếu ca đã diễn ra thật, nên dùng 'Kết thúc ca sớm' thay vì xoá để giữ lịch sử."
+        title={t.deleteTitle}
+        description={t.deleteDescription}
         isLoading={deleteMutation.isPending}
         onConfirm={() => {
           if (!deleteTarget) return;

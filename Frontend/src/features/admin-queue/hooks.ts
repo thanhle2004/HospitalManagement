@@ -2,13 +2,14 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { adminQueueApi } from "./api";
-import { ApiError } from "@/lib/api-client";
+import { presentError } from "@/i18n/errors";
+import { currentMessages } from "@/i18n/provider";
 import { toast } from "@/lib/toast-store";
 
 const QUERY_KEY = ["admin-queue"] as const;
 
 function errorMessage(error: unknown, fallback: string) {
-  return error instanceof ApiError ? error.message : fallback;
+  return presentError(error, fallback, undefined, { 409: currentMessages().common.stateChanged });
 }
 
 export function useAdminQueueOverview() {
@@ -25,9 +26,9 @@ export function useMoveQueueEntryToFront() {
     mutationFn: (queueEntryId: number) => adminQueueApi.moveToFront(queueEntryId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã đưa bệnh nhân lên đầu hàng đợi");
+      toast.success(currentMessages().toasts.queuePrioritized);
     },
-    onError: (error) => toast.error(errorMessage(error, "Không thể đổi thứ tự hàng đợi")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.queueReorderFailed)),
   });
 }
 
@@ -43,8 +44,8 @@ export function useMoveQueueEntryAfter() {
     }) => adminQueueApi.moveAfter(queueEntryId, targetQueueEntryId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã cập nhật thứ tự hàng đợi");
+      toast.success(currentMessages().toasts.queueReordered);
     },
-    onError: (error) => toast.error(errorMessage(error, "Không thể đổi thứ tự hàng đợi")),
+    onError: (error) => toast.error(errorMessage(error, currentMessages().toasts.queueReorderFailed)),
   });
 }

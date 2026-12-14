@@ -8,6 +8,7 @@
  */
 
 import { useAuthStore } from "@/features/auth/store";
+import { currentMessages } from "@/i18n/provider";
 
 export class ApiError extends Error {
   constructor(
@@ -53,7 +54,7 @@ export async function envelopeFetch<T>(
   try {
     body = response.status === 204 ? { success: true, statusCode: 204 } : await response.json();
   } catch {
-    throw new ApiError(response.status, "Không đọc được phản hồi từ server");
+    throw new ApiError(response.status, currentMessages().common.unreadableResponse);
   }
 
   if (!response.ok || !body.success) {
@@ -63,7 +64,7 @@ export async function envelopeFetch<T>(
     ) {
       useAuthStore.getState().clearAuth();
     }
-    throw new ApiError(body.statusCode ?? response.status, toMessage(body.message, "Có lỗi xảy ra"), body.code);
+    throw new ApiError(body.statusCode ?? response.status, toMessage(body.message, currentMessages().common.requestFailed), body.code);
   }
 
   return body.data as T;

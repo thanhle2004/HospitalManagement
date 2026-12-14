@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { useT } from "@/i18n/provider";
+import type { Messages } from "@/i18n/messages";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -10,13 +12,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useCreateDoctor } from "../hooks";
 
-const schema = z.object({
-  email: z.string().min(1, "Vui lòng nhập email").email("Email không hợp lệ"),
-  password: z.string().min(8, "Mật khẩu tối thiểu 8 ký tự"),
-  fullName: z.string().min(1, "Họ tên không được để trống"),
-  phone: z.string().optional(),
-});
-type FormValues = z.infer<typeof schema>;
+function buildSchema(t: Messages["doctors"]["form"]) {
+  return z.object({
+    email: z.string().min(1, t.emailRequired).email(t.emailInvalid),
+    password: z.string().min(8, t.passwordMin),
+    fullName: z.string().min(1, t.fullNameRequired),
+    phone: z.string().optional(),
+  });
+}
+type FormValues = z.infer<ReturnType<typeof buildSchema>>;
 
 interface DoctorFormDialogProps {
   open: boolean;
@@ -25,6 +29,9 @@ interface DoctorFormDialogProps {
 
 export function DoctorFormDialog({ open, onOpenChange }: DoctorFormDialogProps) {
   const createMutation = useCreateDoctor();
+  const all = useT();
+  const t = all.doctors.form;
+  const schema = useMemo(() => buildSchema(t), [t]);
 
   const {
     register,
@@ -44,39 +51,39 @@ export function DoctorFormDialog({ open, onOpenChange }: DoctorFormDialogProps) 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        title="Tạo tài khoản Doctor"
-        description="Doctor đăng nhập bằng email + mật khẩu này, nên đổi lại sau lần đăng nhập đầu."
+        title={t.title}
+        description={t.description}
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div className="space-y-1.5">
-            <Label htmlFor="fullName">Họ tên</Label>
+            <Label htmlFor="fullName">{t.fullName}</Label>
             <Input id="fullName" {...register("fullName")} />
             {errors.fullName && <p className="text-xs text-red-600">{errors.fullName.message}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">{t.email}</Label>
             <Input id="email" type="email" {...register("email")} />
             {errors.email && <p className="text-xs text-red-600">{errors.email.message}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="password">Mật khẩu tạm thời</Label>
+            <Label htmlFor="password">{t.tempPassword}</Label>
             <Input id="password" type="text" {...register("password")} />
             {errors.password && <p className="text-xs text-red-600">{errors.password.message}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="phone">Số điện thoại (tuỳ chọn)</Label>
+            <Label htmlFor="phone">{t.phoneOptional}</Label>
             <Input id="phone" {...register("phone")} />
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Huỷ
+              {all.common.cancel}
             </Button>
             <Button type="submit" isLoading={createMutation.isPending}>
-              Tạo tài khoản
+              {all.doctors.createAccount}
             </Button>
           </div>
         </form>

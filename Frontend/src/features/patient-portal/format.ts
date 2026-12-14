@@ -1,31 +1,10 @@
-import type { VisitStatus, VisitStepStatus } from "./types";
-
-export const visitStatusLabel: Record<VisitStatus, string> = {
-  SUSPENDED: "Tạm dừng — quá hạn check-in",
-  CREATED: "Đã tạo",
-  WAITING: "Đang chờ",
-  IN_PROGRESS: "Đang khám",
-  COMPLETED: "Hoàn tất",
-  CANCELLED: "Đã huỷ",
-};
-
-export const visitStepStatusLabel: Record<VisitStepStatus, string> = {
-  LOCKED: "Chưa mở",
-  READY: "Đang điều phối",
-  ASSIGNED: "Đã có phòng",
-  CHECKED_IN: "Đã check-in",
-  IN_PROGRESS: "Đang khám",
-  COMPLETED: "Hoàn tất",
-  SKIPPED: "Đã bỏ qua",
-  CANCELLED: "Đã huỷ",
-};
-
 export function shortVisitId(id: string): string {
   return id.split("-")[0]?.toUpperCase() ?? id;
 }
 
-export function formatDateTime(value: string): string {
-  return new Intl.DateTimeFormat("vi-VN", {
+/** `intl` is the BCP 47 tag of the active UI locale (see `useI18n().intl`). */
+export function formatDateTime(value: string, intl: string): string {
+  return new Intl.DateTimeFormat(intl, {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -34,8 +13,8 @@ export function formatDateTime(value: string): string {
   }).format(new Date(value));
 }
 
-export function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("vi-VN", {
+export function formatDate(value: string, intl: string): string {
+  return new Intl.DateTimeFormat(intl, {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

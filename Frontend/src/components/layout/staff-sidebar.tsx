@@ -19,48 +19,53 @@ import {
   // Lucide icons bổ sung cho các nhóm
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n/provider";
+import type { Messages } from "@/i18n/messages";
+
+type NavKey = keyof Messages["shell"]["nav"];
 
 // Định nghĩa cấu trúc item mới bao gồm nhóm (section)
 const NAV_ITEMS = [
-  { section: "TỔNG QUAN", items: [
-    { href: "/admin", label: "Dashboard", icon: LayoutDashboard, built: true },
+  { section: "overview", items: [
+    { href: "/admin", label: "dashboard", icon: LayoutDashboard, built: true },
   ]},
-  { section: "QUẢN LÝ BÁC SĨ", items: [
-    { href: "/admin/doctors", label: "Bác sĩ", icon: UserSquare2, built: true },
-    { href: "/admin/doctor-assignments", label: "Lịch trình & ca trực", icon: CalendarDays, built: true },
+  { section: "doctors", items: [
+    { href: "/admin/doctors", label: "doctorList", icon: UserSquare2, built: true },
+    { href: "/admin/doctor-assignments", label: "doctorAssignments", icon: CalendarDays, built: true },
   ]},
-  { section: "CƠ SỞ VẬT CHẤT", items: [
-    { href: "/admin/room-types", label: "Loại phòng khám", icon: ShieldCheck, built: true },
-    { href: "/admin/rooms", label: "Phòng khám vật lý", icon: LayoutGrid, built: true },
-    { href: "/admin/devices", label: "Thiết bị QR", icon: QrCode, built: true },
+  { section: "facilities", items: [
+    { href: "/admin/room-types", label: "roomTypes", icon: ShieldCheck, built: true },
+    { href: "/admin/rooms", label: "rooms", icon: LayoutGrid, built: true },
+    { href: "/admin/devices", label: "devices", icon: QrCode, built: true },
   ]},
-  { section: "DỊCH VỤ", items: [
-    { href: "/admin/services", label: "Dịch vụ khám", icon: ListChecks, built: true },
+  { section: "services", items: [
+    { href: "/admin/services", label: "serviceList", icon: ListChecks, built: true },
   ]},
-  { section: "QUẢN LÝ BỆNH NHÂN", items: [
-    { href: "/admin/patient-types", label: "Phân loại bệnh nhân", icon: UserCog2, built: true },
-    { href: "/admin/patients", label: "Danh sách bệnh nhân", icon: Users, built: true },
+  { section: "patients", items: [
+    { href: "/admin/patient-types", label: "patientTypes", icon: UserCog2, built: true },
+    { href: "/admin/patients", label: "patientList", icon: Users, built: true },
   ]},
-  { section: "HỆ THỐNG", items: [
-    { href: "/admin/roles", label: "Vai trò & quyền", icon: Shield, built: true },
-    { href: "/admin/queue", label: "Giám sát hàng đợi", icon: ListOrdered, built: true },
-    { href: "/admin/activity-logs", label: "Nhật ký hoạt động", icon: Activity, built: true },
-    { href: "/admin/simulation", label: "Mô phỏng luồng bệnh nhân", icon: FlaskConical, built: true },
-    { href: "/admin/ai-routing-lab", label: "AI Routing Lab", icon: FlaskConical, built: true },
+  { section: "system", items: [
+    { href: "/admin/roles", label: "roles", icon: Shield, built: true },
+    { href: "/admin/queue", label: "queue", icon: ListOrdered, built: true },
+    { href: "/admin/activity-logs", label: "activityLogs", icon: Activity, built: true },
+    { href: "/admin/simulation", label: "simulation", icon: FlaskConical, built: true },
+    { href: "/admin/ai-routing-lab", label: "aiRoutingLab", icon: FlaskConical, built: true },
   ]},
-] as const;
+] as const satisfies readonly { section: NavKey; items: readonly { href: string; label: NavKey; icon: unknown; built: boolean }[] }[];
 
 export function StaffSidebar() {
   const pathname = usePathname();
+  const t = useT();
 
   return (
     <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white md:flex">
-      <nav className="flex-1 space-y-6 p-4">
+      <nav aria-label={t.shell.nav.mainNavigation} className="flex-1 space-y-6 p-4">
         {NAV_ITEMS.map(({ section, items }) => (
           <div key={section} className="space-y-1.5">
             {/* Tiêu đề nhóm */}
             <h3 className="px-3 text-xs font-bold uppercase tracking-wider text-slate-500">
-              {section}
+              {t.shell.nav[section]}
             </h3>
             
             {/* Các item trong nhóm */}
@@ -75,7 +80,7 @@ export function StaffSidebar() {
                   key={href}
                   href={built ? href : "#"}
                   aria-disabled={!built}
-                  title={built ? undefined : "Sẽ có ở phase sau"}
+                  title={built ? undefined : t.shell.nav.comingLater}
                   className={cn(
                     "flex items-center gap-3.5 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors",
                     // Style Active mới: nền xanh nhạt, chữ xanh đậm
@@ -90,7 +95,7 @@ export function StaffSidebar() {
                   }}
                 >
                   <Icon className={cn("h-5 w-5", isActive ? "text-sky-700" : "text-slate-500")} />
-                  {label}
+                  {t.shell.nav[label]}
                 </Link>
               );
             })}

@@ -8,7 +8,7 @@
     "start": "next start -p 3001",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:unit": "node --experimental-strip-types --test tests/simulation-seconds.test.ts tests/staff-workspace.test.ts tests/origin-policy.test.ts",
+    "test:unit": "node --experimental-strip-types --test tests/simulation-seconds.test.ts tests/staff-workspace.test.ts tests/origin-policy.test.ts tests/i18n-config.test.ts",
     "test:e2e": "playwright test",
     "test:pwa": "node --test tests/patient-pwa.test.mjs",
     "test:pwa:browser": "playwright test --config playwright.pwa.config.ts",

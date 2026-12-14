@@ -50,7 +50,7 @@ test('cache contains only five explicit public assets, fetched without credentia
   await sw.lifecycle('install');
   const entries = [...sw.stores.values()][0];
   assert.equal(entries.size, 5);
-  for (const path of entries.keys()) assert.match(path, /^\/patient-pwa\/v1\/(offline\.html|[a-z0-9-]+\.png)$/);
+  for (const path of entries.keys()) assert.match(path, /^\/patient-pwa\/v2\/(offline\.html|[a-z0-9-]+\.png)$/);
   for (const { options } of sw.fetched) {
     assert.equal(options.credentials, 'omit');
     assert.equal(options.redirect, 'error');
@@ -87,8 +87,9 @@ test('patient navigations are network-only; offline fallback never contains pati
 test('activation removes only outdated caches owned by this patient worker', async () => {
   const sw = worker();
   await sw.caches.open('smart-hospital-patient-static-v0');
+  await sw.caches.open('smart-hospital-patient-static-v1');
   await sw.caches.open('unrelated-app');
   await sw.lifecycle('install');
   await sw.lifecycle('activate');
-  assert.deepEqual(await sw.caches.keys(), ['unrelated-app', 'smart-hospital-patient-static-v1']);
+  assert.deepEqual(await sw.caches.keys(), ['unrelated-app', 'smart-hospital-patient-static-v2']);
 });

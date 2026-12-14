@@ -1,3 +1,6 @@
+"use client";
+
+import { useI18n } from "@/i18n/provider";
 import type { SimulationPatientLocation } from "../types";
 import { formatSimulationPatientName } from "../presentation";
 
@@ -12,17 +15,6 @@ const STATUS_STYLES: Record<string, string> = {
   CANCELLED: "border-rose-200 bg-rose-50 text-rose-700",
 };
 
-const STATUS_LABELS: Record<string, string> = {
-  LOCKED: "Chưa mở",
-  READY: "Sẵn sàng",
-  ASSIGNED: "Đã xếp phòng",
-  CHECKED_IN: "Đã check-in",
-  IN_PROGRESS: "Đang khám",
-  COMPLETED: "Hoàn tất",
-  SKIPPED: "Bỏ qua",
-  CANCELLED: "Đã huỷ",
-};
-
 interface PatientRow {
   patientId: string;
   patientName: string;
@@ -31,8 +23,12 @@ interface PatientRow {
 }
 
 export function PatientServiceMatrix({ locations }: { locations: SimulationPatientLocation[] }) {
+  const { t: all, intl } = useI18n();
+  const t = all.simulation.matrix;
+  const STATUS_LABELS: Record<string, string> = t.statuses;
+  const patientName = (name: string) => formatSimulationPatientName(name, all.simulation.patientPrefix);
   if (locations.length === 0) {
-    return <p className="text-sm text-slate-500">Chưa có dữ liệu bệnh nhân.</p>;
+    return <p className="text-sm text-slate-500">{t.empty}</p>;
   }
 
   const columns = Array.from(
@@ -57,9 +53,9 @@ export function PatientServiceMatrix({ locations }: { locations: SimulationPatie
       return patients;
     }, new Map<string, PatientRow>()).values(),
   ).sort((left, right) =>
-    formatSimulationPatientName(left.patientName).localeCompare(
-      formatSimulationPatientName(right.patientName),
-      "vi",
+    patientName(left.patientName).localeCompare(
+      patientName(right.patientName),
+      intl,
       { numeric: true },
     ),
   );
@@ -80,11 +76,11 @@ export function PatientServiceMatrix({ locations }: { locations: SimulationPatie
           <thead>
             <tr className="bg-slate-50 text-slate-600">
               <th className="sticky left-0 z-20 min-w-36 border-b border-r border-slate-200 bg-slate-50 px-3 py-2.5 text-left font-semibold">
-                Bệnh nhân
+                {t.patient}
               </th>
               {columns.map(([displayOrder, stepName]) => (
                 <th key={displayOrder} className="min-w-36 border-b border-r border-slate-200 px-3 py-2.5 text-center font-semibold last:border-r-0">
-                  <span className="block text-[10px] font-medium uppercase tracking-wide text-slate-400">Bước {displayOrder}</span>
+                  <span className="block text-[10px] font-medium uppercase tracking-wide text-slate-400">{t.step(displayOrder)}</span>
                   {stepName}
                 </th>
               ))}
@@ -94,7 +90,7 @@ export function PatientServiceMatrix({ locations }: { locations: SimulationPatie
             {rows.map((patient) => (
               <tr key={patient.patientId} className="group">
                 <th className="sticky left-0 z-10 border-b border-r border-slate-200 bg-white px-3 py-2 text-left font-semibold text-slate-800 group-last:border-b-0">
-                  {formatSimulationPatientName(patient.patientName)}
+                  {patientName(patient.patientName)}
                 </th>
                 {columns.map(([displayOrder]) => {
                   const cell = patient.cells.get(displayOrder);
@@ -106,7 +102,7 @@ export function PatientServiceMatrix({ locations }: { locations: SimulationPatie
                     <td key={displayOrder} className="border-b border-r border-slate-100 p-1.5 text-center last:border-r-0">
                       <div className={`rounded-md border px-2 py-2 ${style}`} title={`${STATUS_LABELS[cell.status] ?? cell.status}${cell.currentRoom ? ` · ${cell.currentRoom}` : ""}`}>
                         <span className="block font-semibold">{STATUS_LABELS[cell.status] ?? cell.status}</span>
-                        <span className="mt-0.5 block text-[10px] opacity-80">{cell.currentRoom ?? "Chưa có phòng"}</span>
+                        <span className="mt-0.5 block text-[10px] opacity-80">{cell.currentRoom ?? t.noRoom}</span>
                       </div>
                     </td>
                   );

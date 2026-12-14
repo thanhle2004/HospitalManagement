@@ -22,15 +22,8 @@ import {
   useMoveQueueEntryToFront,
 } from "@/features/admin-queue/hooks";
 import type { AdminQueueEntry, AssignmentStatus } from "@/features/admin-queue/types";
-
-const STATUS_LABEL: Record<AssignmentStatus, string> = {
-  WAITING: "Đang chờ",
-  CHECKED_IN: "Đã check-in",
-  IN_PROGRESS: "Đang khám",
-  COMPLETED: "Hoàn thành",
-  CANCELLED: "Đã huỷ",
-  EXPIRED: "Quá hạn check-in",
-};
+import { useT } from "@/i18n/provider";
+import type { Messages } from "@/i18n/messages";
 
 const STATUS_BADGE: Record<
   AssignmentStatus,
@@ -54,15 +47,17 @@ type ReorderRequest =
   | { mode: "front"; entry: AdminQueueEntry }
   | { mode: "after"; entry: AdminQueueEntry; target: AdminQueueEntry };
 
-function waitingTime(checkedInAt: string | null) {
-  if (!checkedInAt) return "Chưa ghi nhận check-in";
+function waitingTime(checkedInAt: string | null, t: Messages["queue"]) {
+  if (!checkedInAt) return t.noCheckIn;
   const minutes = Math.max(0, Math.floor((Date.now() - new Date(checkedInAt).getTime()) / 60_000));
-  if (minutes < 60) return `Chờ ${minutes} phút`;
-  return `Chờ ${Math.floor(minutes / 60)} giờ ${minutes % 60} phút`;
+  if (minutes < 60) return t.waitedMinutes(minutes);
+  return t.waitedHours(Math.floor(minutes / 60), minutes % 60);
 }
 
 export default function AdminQueuePage() {
   const queue = useAdminQueueOverview();
+  const all = useT();
+  const t = all.queue;
   const moveToFront = useMoveQueueEntryToFront();
   const moveAfter = useMoveQueueEntryAfter();
   const [selectedTargets, setSelectedTargets] = useState<Record<number, string>>({});
@@ -126,19 +121,17 @@ export default function AdminQueuePage() {
 
   const confirmationDescription =
     reorderRequest?.mode === "front"
-      ? `Đưa “${reorderRequest.entry.patient.fullName}” lên đầu danh sách chờ của phòng ${reorderRequest.entry.room.roomNumber}?`
+      ? t.confirmFront(reorderRequest.entry.patient.fullName, reorderRequest.entry.room.roomNumber)
       : reorderRequest?.mode === "after"
-        ? `Đặt “${reorderRequest.entry.patient.fullName}” ngay sau “${reorderRequest.target.patient.fullName}” tại phòng ${reorderRequest.entry.room.roomNumber}?`
+        ? t.confirmAfter(reorderRequest.entry.patient.fullName, reorderRequest.target.patient.fullName, reorderRequest.entry.room.roomNumber)
         : "";
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Giám sát hàng đợi</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Theo dõi toàn viện và điều chỉnh thứ tự trong trường hợp đặc biệt.
-          </p>
+          <h1 className="text-xl font-semibold text-slate-900">{t.title}</h1>
+          <p className="mt-1 text-sm text-slate-500">{t.subtitle}</p>
         </div>
         <Button
           variant="outline"
@@ -147,7 +140,7 @@ export default function AdminQueuePage() {
           onClick={() => queue.refetch()}
         >
           <RefreshCw className="h-4 w-4" />
-          Làm mới
+          {t.refresh}
         </Button>
       </div>
 
@@ -158,7 +151,7 @@ export default function AdminQueuePage() {
               <DoorOpen className="h-5 w-5 text-slate-700" />
             </div>
             <div>
-              <p className="text-xs text-slate-500">Phòng có hàng đợi</p>
+              <p className="text-xs text-slate-500">{t.roomsWithQueue}</p>
               <p className="text-xl font-semibold text-slate-900">{queue.isLoading ? "…" : roomGroups.length}</p>
             </div>
           </CardContent>
@@ -169,7 +162,7 @@ export default function AdminQueuePage() {
               <UsersRound className="h-5 w-5 text-amber-700" />
             </div>
             <div>
-              <p className="text-xs text-slate-500">Đang chờ</p>
+              <p className="text-xs text-slate-500">{t.waiting}</p>
               <p className="text-xl font-semibold text-slate-900">{queue.isLoading ? "…" : waitingCount}</p>
             </div>
           </CardContent>
@@ -180,7 +173,7 @@ export default function AdminQueuePage() {
               <Activity className="h-5 w-5 text-green-700" />
             </div>
             <div>
-              <p className="text-xs text-slate-500">Đang được khám</p>
+              <p className="text-xs text-slate-500">{t.inExam}</p>
               <p className="text-xl font-semibold text-slate-900">{queue.isLoading ? "…" : inProgressCount}</p>
             </div>
           </CardContent>
@@ -192,16 +185,16 @@ export default function AdminQueuePage() {
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
         </span>
-        Tự động cập nhật mỗi 5 giây
+        {t.autoRefresh}
       </div>
 
       {queue.isError && (
         <Card>
           <CardContent className="flex min-h-56 flex-col items-center justify-center gap-3 p-6 text-center">
             <CircleAlert className="h-8 w-8 text-red-600" />
-            <p className="text-sm font-medium text-slate-900">Không tải được hàng đợi toàn viện</p>
+            <p className="text-sm font-medium text-slate-900">{t.loadFailed}</p>
             <Button variant="outline" size="sm" onClick={() => queue.refetch()}>
-              Thử lại
+              {all.common.retry}
             </Button>
           </CardContent>
         </Card>
@@ -211,8 +204,8 @@ export default function AdminQueuePage() {
         <Card>
           <CardContent className="flex min-h-56 flex-col items-center justify-center p-6 text-center">
             <UsersRound className="h-9 w-9 text-slate-300" />
-            <p className="mt-3 text-sm font-medium text-slate-800">Hiện không có bệnh nhân trong hàng đợi</p>
-            <p className="mt-1 text-xs text-slate-500">Danh sách sẽ tự cập nhật khi có bệnh nhân check-in.</p>
+            <p className="mt-3 text-sm font-medium text-slate-800">{t.emptyTitle}</p>
+            <p className="mt-1 text-xs text-slate-500">{t.emptyHint}</p>
           </CardContent>
         </Card>
       )}
@@ -220,7 +213,7 @@ export default function AdminQueuePage() {
       {queue.isLoading && (
         <Card>
           <CardContent className="flex min-h-56 items-center justify-center p-6 text-sm text-slate-500">
-            Đang tải hàng đợi...
+            {t.loading}
           </CardContent>
         </Card>
       )}
@@ -235,7 +228,7 @@ export default function AdminQueuePage() {
                 </CardTitle>
                 <p className="mt-1 text-xs text-slate-500">{group.roomType.name}</p>
               </div>
-              <Badge variant="info">{group.entries.length} bệnh nhân</Badge>
+              <Badge variant="info">{t.patients(group.entries.length)}</Badge>
             </CardHeader>
             <CardContent className="divide-y divide-slate-100 p-0">
               {group.entries.map((entry, index) => {
@@ -254,15 +247,15 @@ export default function AdminQueuePage() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="font-medium text-slate-900">{entry.patient.fullName}</p>
-                          <Badge variant={STATUS_BADGE[entry.status]}>{STATUS_LABEL[entry.status]}</Badge>
-                          {entry.source === "MANUAL_ADMIN" && <Badge variant="warning">Đã điều chỉnh</Badge>}
+                          <Badge variant={STATUS_BADGE[entry.status]}>{all.status.assignment[entry.status]}</Badge>
+                          {entry.source === "MANUAL_ADMIN" && <Badge variant="warning">{t.adjusted}</Badge>}
                         </div>
                         <p className="mt-1 text-xs text-slate-500">
                           {entry.patient.phone} · {entry.roomType.name}
                         </p>
                         <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate-500">
                           <Clock3 className="h-3.5 w-3.5" />
-                          {waitingTime(entry.checkedInAt)}
+                          {waitingTime(entry.checkedInAt, t)}
                         </p>
                       </div>
                     </div>
@@ -276,11 +269,11 @@ export default function AdminQueuePage() {
                           onClick={() => setReorderRequest({ mode: "front", entry })}
                         >
                           <ArrowUpToLine className="h-4 w-4" />
-                          Lên đầu
+                          {t.toFront}
                         </Button>
                         <div className="min-w-0 flex-1">
                           <Select
-                            aria-label={`Chọn vị trí mới cho ${entry.patient.fullName}`}
+                            aria-label={t.newPosition(entry.patient.fullName)}
                             value={targetId}
                             disabled={isReordering}
                             className="h-8 text-xs"
@@ -291,7 +284,7 @@ export default function AdminQueuePage() {
                               }))
                             }
                           >
-                            <option value="">Đặt ngay sau...</option>
+                            <option value="">{t.placeAfter}</option>
                             {group.entries
                               .filter((candidate) => candidate.queueEntryId !== entry.queueEntryId)
                               .map((candidate) => (
@@ -310,7 +303,7 @@ export default function AdminQueuePage() {
                           }
                         >
                           <ArrowDownToLine className="h-4 w-4" />
-                          Di chuyển
+                          {t.move}
                         </Button>
                       </div>
                     )}
@@ -325,9 +318,9 @@ export default function AdminQueuePage() {
       <ConfirmDialog
         open={!!reorderRequest}
         onOpenChange={(nextOpen) => !nextOpen && setReorderRequest(null)}
-        title="Xác nhận đổi thứ tự hàng đợi"
+        title={t.confirmTitle}
         description={confirmationDescription}
-        confirmLabel="Đổi thứ tự"
+        confirmLabel={t.confirmLabel}
         variant="default"
         isLoading={isReordering}
         onConfirm={confirmReorder}

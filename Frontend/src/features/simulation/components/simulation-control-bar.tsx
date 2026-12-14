@@ -1,4 +1,7 @@
+"use client";
+
 import { Play, Pause, Square, SkipForward, RotateCw } from "lucide-react";
+import { useT } from "@/i18n/provider";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import type { SimulationRunStatus, SimulationSpeed } from "../types";
@@ -15,6 +18,7 @@ export function SimulationControlBar({
   status: SimulationRunStatus;
   clockPolicy: "ASAP" | "PACED" | "STEP";
 }) {
+  const t = useT().simulation.controls;
   const controls = useSimulationRunControls(runId);
 
   const notStarted = status === "PENDING";
@@ -31,7 +35,7 @@ export function SimulationControlBar({
           onClick={() => controls.start.mutate()}
           isLoading={controls.start.isPending}
         >
-          <Play className="h-4 w-4" /> Bắt đầu
+          <Play className="h-4 w-4" /> {t.start}
         </Button>
       )}
 
@@ -42,7 +46,7 @@ export function SimulationControlBar({
           onClick={() => controls.pause.mutate()}
           isLoading={controls.pause.isPending}
         >
-          <Pause className="h-4 w-4" /> Tạm dừng
+          <Pause className="h-4 w-4" /> {t.pause}
         </Button>
       )}
 
@@ -52,7 +56,7 @@ export function SimulationControlBar({
           onClick={() => controls.resume.mutate()}
           isLoading={controls.resume.isPending}
         >
-          <Play className="h-4 w-4" /> Tiếp tục
+          <Play className="h-4 w-4" /> {t.resume}
         </Button>
       )}
 
@@ -63,7 +67,7 @@ export function SimulationControlBar({
           onClick={() => controls.step.mutate()}
           isLoading={controls.step.isPending}
         >
-          <SkipForward className="h-4 w-4" /> Bước tiếp theo
+          <SkipForward className="h-4 w-4" /> {t.step}
         </Button>
       )}
 
@@ -74,7 +78,7 @@ export function SimulationControlBar({
           onClick={() => controls.stop.mutate()}
           isLoading={controls.stop.isPending}
         >
-          <Square className="h-4 w-4" /> Dừng hẳn
+          <Square className="h-4 w-4" /> {t.stop}
         </Button>
       )}
 
@@ -98,8 +102,7 @@ export function SimulationControlBar({
 
       {isFinished && (
         <p className="text-sm text-slate-500">
-          Lượt chạy đã kết thúc —{" "}
-          {status === "COMPLETED" ? "hoàn tất" : status === "STOPPED" ? "đã dừng" : "thất bại"}.
+          {t.finished(t.outcomes[status === "COMPLETED" ? "COMPLETED" : status === "STOPPED" ? "STOPPED" : "FAILED"])}
         </p>
       )}
     </div>

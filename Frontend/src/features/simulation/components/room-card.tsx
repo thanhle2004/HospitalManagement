@@ -1,4 +1,7 @@
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useT } from "@/i18n/provider";
 import { Badge } from "@/components/ui/badge";
 import type { RoomMetrics, SimulationRoomState } from "../types";
 import { formatEstimatedWaitingSeconds, formatSimulationPatientName } from "../presentation";
@@ -18,6 +21,9 @@ function utilisationVariant(pct: number): "success" | "warning" | "destructive" 
 }
 
 export function RoomCard({ room, metrics, state }: { room: RoomBoardEntry; metrics: RoomMetrics | undefined; state?: SimulationRoomState }) {
+  const sim = useT().simulation;
+  const t = sim.room;
+  const patientName = (name: string) => formatSimulationPatientName(name, sim.patientPrefix);
   const m = metrics ?? {
     waitingTimeMs: { count: 0, mean: 0, median: 0, p95: 0, max: 0 },
     serviceTimeMs: { count: 0, mean: 0, median: 0, p95: 0, max: 0 },
@@ -33,51 +39,51 @@ export function RoomCard({ room, metrics, state }: { room: RoomBoardEntry; metri
           <p className="text-xs text-slate-500">{state?.roomType ?? room.roomType}</p>
         </div>
         <Badge variant={utilisationVariant(m.utilisationPct)}>
-          {state?.roomStatus === "ACTIVE" ? (state.currentPatient ? "IN SERVICE" : "AVAILABLE") : state?.roomStatus ?? "UNKNOWN"}
+          {state?.roomStatus === "ACTIVE" ? (state.currentPatient ? t.inService : t.available) : state?.roomStatus ?? t.unknown}
         </Badge>
       </CardHeader>
       <CardContent className="space-y-3 p-3 text-xs">
         <div className="grid grid-cols-2 gap-2">
-          <div><p className="text-slate-500">Đang khám</p><p className="font-medium text-slate-900">{state?.examiningCount ?? 0}</p></div>
-          <div><p className="text-slate-500">Đang chờ</p><p className="font-medium text-slate-900">{state?.waitingCount ?? 0}</p></div>
-          <div><p className="text-slate-500">Thời gian TB</p><p className="font-medium text-slate-900">{state ? `${state.avgProcessTimeSeconds} giây` : "—"}</p></div>
-          <div><p className="text-slate-500">ETA chờ</p><p className="font-medium text-slate-900">{formatEstimatedWaitingSeconds(state?.estimatedWaitingSeconds ?? 0)}</p></div>
+          <div><p className="text-slate-500">{t.examining}</p><p className="font-medium text-slate-900">{state?.examiningCount ?? 0}</p></div>
+          <div><p className="text-slate-500">{t.waiting}</p><p className="font-medium text-slate-900">{state?.waitingCount ?? 0}</p></div>
+          <div><p className="text-slate-500">{t.avgTime}</p><p className="font-medium text-slate-900">{state ? `${state.avgProcessTimeSeconds} ${sim.secondsUnit}` : "—"}</p></div>
+          <div><p className="text-slate-500">{t.eta}</p><p className="font-medium text-slate-900">{formatEstimatedWaitingSeconds(state?.estimatedWaitingSeconds ?? 0, sim.secondsUnit)}</p></div>
         </div>
         <div className="border-t border-slate-100 pt-2">
-          <p className="text-slate-500">Hiện tại</p>
+          <p className="text-slate-500">{t.current}</p>
           {state?.currentPatient ? (
             <p className="font-medium text-slate-900">
-              {formatSimulationPatientName(state.currentPatient.patientName)} · {state.currentPatient.currentStep} · {state.currentPatient.status}
+              {patientName(state.currentPatient.patientName)} · {state.currentPatient.currentStep} · {state.currentPatient.status}
             </p>
-          ) : <p className="text-slate-400">Không có bệnh nhân</p>}
+          ) : <p className="text-slate-400">{t.noPatient}</p>}
         </div>
         <div className="border-t border-slate-100 pt-2">
-          <p className="text-slate-500">Hàng đợi</p>
+          <p className="text-slate-500">{t.queue}</p>
           {state?.queue.length ? (
             <ol className="list-inside list-decimal text-slate-700">
-              {state.queue.map((patient) => <li key={patient.visitStepId}>{formatSimulationPatientName(patient.patientName)} · {patient.currentStep}</li>)}
+              {state.queue.map((patient) => <li key={patient.visitStepId}>{patientName(patient.patientName)} · {patient.currentStep}</li>)}
             </ol>
-          ) : <p className="text-slate-400">Trống</p>}
+          ) : <p className="text-slate-400">{t.empty}</p>}
         </div>
         <div className="grid grid-cols-2 gap-2 border-t border-slate-100 pt-2">
         <div>
-          <p className="text-slate-500">Đã phục vụ</p>
+          <p className="text-slate-500">{t.served}</p>
           <p className="font-medium text-slate-900">{m.patientsServed}</p>
         </div>
         <div>
-          <p className="text-slate-500">Chờ trung bình</p>
+          <p className="text-slate-500">{t.avgWait}</p>
           <p className="font-medium text-slate-900">
             {m.waitingTimeMs.count > 0 ? `${Math.round(m.waitingTimeMs.mean / 1000)}s` : "—"}
           </p>
         </div>
         <div>
-          <p className="text-slate-500">Khám trung bình</p>
+          <p className="text-slate-500">{t.avgService}</p>
           <p className="font-medium text-slate-900">
             {m.serviceTimeMs.count > 0 ? `${Math.round(m.serviceTimeMs.mean / 1000)}s` : "—"}
           </p>
         </div>
         <div>
-          <p className="text-slate-500">P95 chờ</p>
+          <p className="text-slate-500">{t.p95Wait}</p>
           <p className="font-medium text-slate-900">
             {m.waitingTimeMs.count > 0 ? `${Math.round(m.waitingTimeMs.p95 / 1000)}s` : "—"}
           </p>

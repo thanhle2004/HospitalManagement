@@ -3,13 +3,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { devicesApi } from "./api";
 import { toast } from "@/lib/toast-store";
-import { ApiError } from "@/lib/api-client";
+import { presentError } from "@/i18n/errors";
+import { currentMessages } from "@/i18n/provider";
 import type { CreateDevicePayload, DeviceStatus, UpdateDevicePayload } from "./types";
 
 const QUERY_KEY = ["devices"];
 
 function errorMessage(err: unknown, fallback: string) {
-  return err instanceof ApiError ? err.message : fallback;
+  return presentError(err, fallback);
 }
 
 export function useDevices() {
@@ -24,7 +25,7 @@ export function useCreateDevice() {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
       // Không toast ở đây — UI phải hiện dialog secret trước, xem device-secret-dialog.tsx
     },
-    onError: (err) => toast.error(errorMessage(err, "Tạo thiết bị thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.deviceCreateFailed)),
   });
 }
 
@@ -35,9 +36,9 @@ export function useUpdateDevice() {
       devicesApi.update(id, payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã cập nhật thiết bị");
+      toast.success(currentMessages().toasts.deviceUpdated);
     },
-    onError: (err) => toast.error(errorMessage(err, "Cập nhật thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.updateFailed)),
   });
 }
 
@@ -48,9 +49,9 @@ export function useUpdateDeviceStatus() {
       devicesApi.updateStatus(id, status),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã đổi trạng thái thiết bị");
+      toast.success(currentMessages().toasts.deviceStatusChanged);
     },
-    onError: (err) => toast.error(errorMessage(err, "Đổi trạng thái thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.statusChangeFailed)),
   });
 }
 
@@ -62,6 +63,6 @@ export function useRegenerateDeviceSecret() {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
       // Không toast — dialog secret tự hiển thị kết quả
     },
-    onError: (err) => toast.error(errorMessage(err, "Cấp secret mới thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.deviceSecretFailed)),
   });
 }

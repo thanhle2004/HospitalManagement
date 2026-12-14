@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock3, Stethoscope } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatDateTime, shortVisitId, visitStatusLabel } from "../format";
+import { useI18n, useT } from "@/i18n/provider";
+import { formatDateTime, shortVisitId } from "../format";
 import type { PatientVisit, VisitStatus } from "../types";
 
 const statusStyles: Record<VisitStatus, string> = {
@@ -14,14 +17,17 @@ const statusStyles: Record<VisitStatus, string> = {
 };
 
 export function VisitStatusPill({ status }: { status: VisitStatus }) {
+  const t = useT().patientPortal;
   return (
     <span className={cn("inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold", statusStyles[status])}>
-      {visitStatusLabel[status]}
+      {t.visitStatus[status]}
     </span>
   );
 }
 
 export function VisitCard({ visit, highlighted = false }: { visit: PatientVisit; highlighted?: boolean }) {
+  const { t: all, intl } = useI18n();
+  const t = all.patientPortal;
   const ActiveIcon = visit.status === "COMPLETED" ? CheckCircle2 : visit.status === "IN_PROGRESS" ? Stethoscope : Clock3;
 
   return (
@@ -38,7 +44,7 @@ export function VisitCard({ visit, highlighted = false }: { visit: PatientVisit;
         </span>
         {highlighted ? (
           <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white">
-            {visitStatusLabel[visit.status]}
+            {t.visitStatus[visit.status]}
           </span>
         ) : (
           <VisitStatusPill status={visit.status} />
@@ -48,11 +54,11 @@ export function VisitCard({ visit, highlighted = false }: { visit: PatientVisit;
         {visit.flow.name}
       </p>
       <div className={cn("mt-1.5 flex items-center justify-between gap-3 text-xs", highlighted ? "text-sky-50" : "text-slate-500")}>
-        <span>Mã lượt: {shortVisitId(visit.id)}</span>
-        <span>{formatDateTime(visit.createdAt)}</span>
+        <span>{t.visitCard.code(shortVisitId(visit.id))}</span>
+        <span>{formatDateTime(visit.createdAt, intl)}</span>
       </div>
       <div className={cn("mt-4 flex items-center justify-between border-t pt-3 text-xs font-semibold", highlighted ? "border-white/20 text-white" : "border-slate-100 text-sky-700")}>
-        Xem tiến trình
+        {t.visitCard.viewProgress}
         <ArrowRight className="size-4" />
       </div>
     </Link>

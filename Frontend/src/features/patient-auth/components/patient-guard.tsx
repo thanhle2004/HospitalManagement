@@ -4,9 +4,11 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { HeartPulse } from "lucide-react";
 import { usePatientSessionBootstrap } from "../hooks";
+import { useT } from "@/i18n/provider";
 import { usePatientAuthStore } from "../store";
 
 export function PatientGuard({ children }: { children: React.ReactNode }) {
+  const t = useT().patientPortal.shell;
   const router = useRouter();
   usePatientSessionBootstrap();
   const isInitialized = usePatientAuthStore((state) => state.isInitialized);
@@ -23,7 +25,7 @@ export function PatientGuard({ children }: { children: React.ReactNode }) {
           <span className="grid size-12 place-items-center rounded-2xl bg-white shadow-sm">
             <HeartPulse className="size-6 animate-pulse" />
           </span>
-          Đang mở hồ sơ của bạn...
+          {t.openingProfile}
         </div>
       </div>
     );

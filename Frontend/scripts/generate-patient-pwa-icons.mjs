@@ -3,7 +3,7 @@
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 
-const directory = 'public/patient-pwa/v1';
+const directory = 'public/patient-pwa/v2';
 await mkdir(directory, { recursive: true });
 for (const [name, size, markSize] of [
   ['icon-192.png', 192, 148],

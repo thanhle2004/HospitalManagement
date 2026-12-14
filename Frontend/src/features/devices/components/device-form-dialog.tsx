@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { useT } from "@/i18n/provider";
+import type { Messages } from "@/i18n/messages";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -13,12 +15,14 @@ import { useCreateDevice, useUpdateDevice } from "../hooks";
 import { useRooms } from "@/features/rooms/hooks";
 import type { Device, DeviceWithSecret } from "../types";
 
-const schema = z.object({
-  code: z.string().min(1, "Code không được để trống"),
-  name: z.string().min(1, "Tên thiết bị không được để trống"),
-  roomId: z.coerce.number().int().positive("Vui lòng chọn phòng"),
-});
-type FormValues = z.infer<typeof schema>;
+function buildSchema(t: Messages["facilities"]["devices"]) {
+  return z.object({
+    code: z.string().min(1, t.codeRequired),
+    name: z.string().min(1, t.nameRequired),
+    roomId: z.coerce.number().int().positive(t.roomRequired),
+  });
+}
+type FormValues = z.infer<ReturnType<typeof buildSchema>>;
 
 interface DeviceFormDialogProps {
   open: boolean;
@@ -34,6 +38,9 @@ export function DeviceFormDialog({ open, onOpenChange, device, onCreated }: Devi
   const createMutation = useCreateDevice();
   const updateMutation = useUpdateDevice();
   const isPending = createMutation.isPending || updateMutation.isPending;
+  const all = useT();
+  const t = all.facilities.devices;
+  const schema = useMemo(() => buildSchema(t), [t]);
 
   const {
     register,
@@ -72,32 +79,32 @@ export function DeviceFormDialog({ open, onOpenChange, device, onCreated }: Devi
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent title={isEditing ? "Sửa thiết bị" : "Đăng ký thiết bị mới"}>
+      <DialogContent title={isEditing ? t.editTitle : t.createTitle}>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div className="space-y-1.5">
-            <Label htmlFor="code">Code</Label>
+            <Label htmlFor="code">{t.code}</Label>
             <Input
               id="code"
-              placeholder="VD: SCANNER-P101"
+              placeholder={t.codePlaceholder}
               disabled={isEditing}
               {...register("code")}
             />
             {errors.code && <p className="text-xs text-red-600">{errors.code.message}</p>}
             {isEditing && (
-              <p className="text-xs text-slate-400">Không thể đổi code sau khi tạo</p>
+              <p className="text-xs text-slate-400">{t.codeLocked}</p>
             )}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="name">Tên thiết bị</Label>
+            <Label htmlFor="name">{t.deviceName}</Label>
             <Input id="name" {...register("name")} />
             {errors.name && <p className="text-xs text-red-600">{errors.name.message}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="roomId">Phòng lắp đặt</Label>
+            <Label htmlFor="roomId">{t.installedRoom}</Label>
             <Select id="roomId" {...register("roomId")} disabled={rooms.isLoading}>
-              <option value="">— Chọn phòng —</option>
+              <option value="">{t.selectRoom}</option>
               {rooms.data?.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.roomNumber} — {r.name}
@@ -109,10 +116,10 @@ export function DeviceFormDialog({ open, onOpenChange, device, onCreated }: Devi
 
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Huỷ
+              {all.common.cancel}
             </Button>
             <Button type="submit" isLoading={isPending}>
-              {isEditing ? "Lưu thay đổi" : "Tạo mới"}
+              {isEditing ? all.common.saveChanges : all.common.createNew}
             </Button>
           </div>
         </form>

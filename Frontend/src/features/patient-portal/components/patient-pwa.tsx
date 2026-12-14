@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Download, Smartphone, WifiOff, X } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { currentMessages, useT } from "@/i18n/provider";
 
 interface InstallEvent extends Event {
   prompt(): Promise<void>;
@@ -54,6 +55,7 @@ function dismissalSnapshot() {
 }
 
 export function PatientPwa({ children }: { children: React.ReactNode }) {
+  const t = useT().patientPortal.pwa;
   const environment = useSyncExternalStore(subscribeEnvironment, environmentSnapshot, () => "browser");
   const online = useSyncExternalStore(subscribeNetwork, () => navigator.onLine, () => true);
   const persistedDismissal = useSyncExternalStore(subscribeDismissal, dismissalSnapshot, () => false);
@@ -73,7 +75,7 @@ export function PatientPwa({ children }: { children: React.ReactNode }) {
       updateViaCache: "none",
     }).catch(() => {
       // Registration failure must never prevent online care or authentication.
-      console.warn("Smart Hospital: không thể bật trang thông báo ngoại tuyến.");
+      console.warn(currentMessages().patientPortal.pwa.offlineWarning);
     });
   }, []);
 
@@ -121,36 +123,36 @@ export function PatientPwa({ children }: { children: React.ReactNode }) {
         <section className="flex min-h-dvh items-center justify-center bg-slate-50 px-6 py-[max(2rem,env(safe-area-inset-top))] text-center" role="alert">
           <div className="max-w-sm">
             <WifiOff className="mx-auto mb-4 size-10 text-sky-700" />
-            <h1 className="text-xl font-bold text-slate-900">Cần kết nối mạng</h1>
-            <p className="my-4 text-sm leading-6 text-slate-600">Vui lòng kết nối Internet để cập nhật lượt khám. Không thể đăng ký, check-in hoặc xử lý lượt khám khi ngoại tuyến.</p>
-            <a href="/patient/login" className="inline-block rounded-xl bg-sky-700 px-5 py-3 text-sm font-semibold text-white">Thử kết nối lại</a>
+            <h1 className="text-xl font-bold text-slate-900">{t.offlineTitle}</h1>
+            <p className="my-4 text-sm leading-6 text-slate-600">{t.offlineBody}</p>
+            <a href="/patient/login" className="inline-block rounded-xl bg-sky-700 px-5 py-3 text-sm font-semibold text-white">{t.reconnect}</a>
           </div>
         </section>
       ) : null}
       <div hidden={!online} inert={!online}>
         {showInstall ? (
-          <aside aria-label="Cài đặt Smart Hospital" className="border-b border-sky-100 bg-sky-50 px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] text-sky-900">
+          <aside aria-label={t.installLabel} className="border-b border-sky-100 bg-sky-50 px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] text-sky-900">
             <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
               <button type="button" onClick={() => void install()} className="flex min-h-10 items-center gap-2 text-left text-xs font-semibold">
-                <Download className="size-4 shrink-0" />Thêm Smart Hospital vào màn hình chính
+                <Download className="size-4 shrink-0" />{t.install}
               </button>
-              <button type="button" onClick={dismiss} aria-label="Ẩn gợi ý cài đặt" className="grid size-10 shrink-0 place-items-center rounded-lg hover:bg-sky-100"><X className="size-4" /></button>
+              <button type="button" onClick={dismiss} aria-label={t.hideInstall} className="grid size-10 shrink-0 place-items-center rounded-lg hover:bg-sky-100"><X className="size-4" /></button>
             </div>
-            {installError ? <p role="status" className="mx-auto max-w-xl pb-2 text-xs">Không thể mở hộp thoại cài đặt. Bạn có thể dùng menu trình duyệt để thêm vào màn hình chính.</p> : null}
+            {installError ? <p role="status" className="mx-auto max-w-xl pb-2 text-xs">{t.installError}</p> : null}
           </aside>
         ) : null}
         {children}
       </div>
       <Dialog open={instructionsOpen && online && environment !== "standalone"} onOpenChange={setInstructionsOpen}>
-        <DialogContent title="Thêm Smart Hospital" description="Mở nhanh từ màn hình chính của bạn." className="max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] overflow-y-auto rounded-2xl">
+        <DialogContent title={t.dialogTitle} description={t.dialogDescription} className="max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] overflow-y-auto rounded-2xl">
           <Smartphone className="mb-3 size-8 text-sky-700" />
-          {environment === "ios-other" ? <p className="mb-3 text-sm text-slate-600">Mở trang này trong Safari để thực hiện các bước sau.</p> : null}
+          {environment === "ios-other" ? <p className="mb-3 text-sm text-slate-600">{t.iosOther}</p> : null}
           {environment.startsWith("ios") ? (
-            <p className="text-sm leading-7 text-slate-700">Trong Safari, nhấn <strong>Chia sẻ</strong> → <strong>Thêm vào Màn hình chính</strong> → <strong>Thêm</strong>. Nếu có tùy chọn <strong>Mở dưới dạng ứng dụng web</strong>, hãy bật tùy chọn đó.</p>
+            <p className="text-sm leading-7 text-slate-700">{t.iosBefore}<strong>{t.iosShare}</strong> → <strong>{t.iosAdd}</strong> → <strong>{t.iosConfirm}</strong>{t.iosWebAppBefore}<strong>{t.iosWebApp}</strong>{t.iosWebAppAfter}</p>
           ) : (
-            <p className="text-sm leading-7 text-slate-700">Mở menu trình duyệt và chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong> nếu có.</p>
+            <p className="text-sm leading-7 text-slate-700">{t.browserBefore}<strong>{t.browserInstall}</strong>{t.browserOr}<strong>{t.browserAdd}</strong>{t.browserAfter}</p>
           )}
-          <button type="button" onClick={dismiss} className="mt-5 w-full rounded-xl bg-sky-700 px-4 py-3 text-sm font-semibold text-white">Đã hiểu</button>
+          <button type="button" onClick={dismiss} className="mt-5 w-full rounded-xl bg-sky-700 px-4 py-3 text-sm font-semibold text-white">{t.understood}</button>
         </DialogContent>
       </Dialog>
     </>

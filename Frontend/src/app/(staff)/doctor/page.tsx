@@ -26,9 +26,13 @@ import {
   useStartExam,
 } from "@/features/doctor-workspace/hooks";
 import type { DoctorQueueEntry } from "@/features/doctor-workspace/types";
+import { useI18n } from "@/i18n/provider";
+import type { Messages } from "@/i18n/messages";
 
-function formatDateTime(value: string) {
-  return new Date(value).toLocaleString("vi-VN", {
+type T = Messages["doctorWorkspace"];
+
+function formatDateTime(value: string, intl: string) {
+  return new Date(value).toLocaleString(intl, {
     weekday: "short",
     day: "2-digit",
     month: "2-digit",
@@ -37,29 +41,31 @@ function formatDateTime(value: string) {
   });
 }
 
-function formatTime(value: string) {
-  return new Date(value).toLocaleTimeString("vi-VN", {
+function formatTime(value: string, intl: string) {
+  return new Date(value).toLocaleTimeString(intl, {
     hour: "2-digit",
     minute: "2-digit",
   });
 }
 
-function waitingTime(value: string | null, now: number) {
-  if (!value) return "Vừa check-in";
+function waitingTime(value: string | null, now: number, t: T) {
+  if (!value) return t.justCheckedIn;
   const minutes = Math.max(
     0,
     Math.floor((now - new Date(value).getTime()) / 60_000),
   );
-  if (minutes < 60) return `Đã chờ ${minutes} phút`;
-  return `Đã chờ ${Math.floor(minutes / 60)} giờ ${minutes % 60} phút`;
+  if (minutes < 60) return t.waitedMinutes(minutes);
+  return t.waitedHours(Math.floor(minutes / 60), minutes % 60);
 }
 
-function patientCode(entry: DoctorQueueEntry) {
-  return `BN-${entry.patient.id.slice(0, 6).toUpperCase()}`;
+function patientCode(entry: DoctorQueueEntry, t: T) {
+  return `${t.patientCodePrefix}-${entry.patient.id.slice(0, 6).toUpperCase()}`;
 }
 
 export default function DoctorWorkspacePage() {
   const user = useAuthStore((state) => state.user);
+  const { t: all, intl } = useI18n();
+  const t = all.doctorWorkspace;
   const dutyAssignments = useDoctorDutyAssignments();
   const confirmRoom = useConfirmDutyRoom();
   const startExam = useStartExam();
@@ -90,7 +96,7 @@ export default function DoctorWorkspacePage() {
     return (
       <Card>
         <CardContent className="flex min-h-80 items-center justify-center p-6 text-sm text-slate-500">
-          Đang kiểm tra lịch trực của bác sĩ...
+          {t.checkingSchedule}
         </CardContent>
       </Card>
     );
@@ -101,10 +107,10 @@ export default function DoctorWorkspacePage() {
       <Card>
         <CardContent className="flex min-h-80 flex-col items-center justify-center gap-3 p-6 text-center">
           <CircleAlert className="h-9 w-9 text-red-600" />
-          <p className="font-medium text-slate-900">Không tải được lịch trực</p>
+          <p className="font-medium text-slate-900">{t.scheduleFailed}</p>
           <Button variant="outline" onClick={() => dutyAssignments.refetch()}>
             <RefreshCw className="h-4 w-4" />
-            Thử lại
+            {all.common.retry}
           </Button>
         </CardContent>
       </Card>
@@ -115,9 +121,9 @@ export default function DoctorWorkspacePage() {
     return (
       <div className="space-y-5">
         <div>
-          <p className="text-sm font-medium text-sky-700">Khu vực bác sĩ</p>
+          <p className="text-sm font-medium text-sky-700">{t.area}</p>
           <h1 className="mt-1 text-2xl font-bold text-slate-950">
-            Xin chào, {user?.profile?.fullName ?? user?.email}
+            {t.hello(user?.profile?.fullName ?? user?.email ?? "")}
           </h1>
         </div>
         <Card className="overflow-hidden">
@@ -127,18 +133,18 @@ export default function DoctorWorkspacePage() {
               <CalendarClock className="h-9 w-9 text-sky-700" />
             </div>
             <h2 className="mt-4 text-lg font-semibold text-slate-900">
-              Hiện chưa đến ca trực
+              {t.notOnDuty}
             </h2>
             {upcomingAssignments[0] ? (
               <div className="mt-3 rounded-xl bg-slate-50 px-5 py-4 text-sm text-slate-600">
                 <p className="font-medium text-slate-900">
-                  Ca tiếp theo: Phòng {upcomingAssignments[0].room.roomNumber}
+                  {t.nextShift(upcomingAssignments[0].room.roomNumber)}
                 </p>
-                <p className="mt-1">{formatDateTime(upcomingAssignments[0].startTime)}</p>
+                <p className="mt-1">{formatDateTime(upcomingAssignments[0].startTime, intl)}</p>
               </div>
             ) : (
               <p className="mt-2 max-w-md text-sm text-slate-500">
-                Admin chưa phân phòng trực. Hàng đợi sẽ được mở khi ca trực bắt đầu.
+                {t.noAssignment}
               </p>
             )}
           </CardContent>
@@ -151,12 +157,12 @@ export default function DoctorWorkspacePage() {
     return (
       <div className="mx-auto max-w-3xl space-y-5">
         <div>
-          <p className="text-sm font-medium text-sky-700">Xác nhận ca trực</p>
+          <p className="text-sm font-medium text-sky-700">{t.confirmShift}</p>
           <h1 className="mt-1 text-2xl font-bold text-slate-950">
-            Chào bác sĩ {user?.profile?.fullName ?? user?.email}
+            {t.greeting(user?.profile?.fullName ?? user?.email ?? "")}
           </h1>
           <p className="mt-2 text-sm text-slate-500">
-            Vui lòng đối chiếu biển phòng trước khi bắt đầu tiếp nhận bệnh nhân.
+            {t.checkSign}
           </p>
         </div>
 
@@ -164,10 +170,10 @@ export default function DoctorWorkspacePage() {
           <div className="bg-sky-700 px-5 py-4 text-white sm:px-7">
             <div className="flex items-center gap-2 text-sm font-medium text-sky-100">
               <MapPin className="h-4 w-4" />
-              Phòng trực được Admin phân công
+              {t.assignedRoom}
             </div>
             <p className="mt-2 text-3xl font-bold sm:text-4xl">
-              Phòng {activeAssignment.room.roomNumber}
+              {t.room(activeAssignment.room.roomNumber)}
             </p>
             <p className="mt-1 text-sm text-sky-100">{activeAssignment.room.name}</p>
           </div>
@@ -175,20 +181,20 @@ export default function DoctorWorkspacePage() {
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                  Bắt đầu ca
+                  {t.shiftStart}
                 </p>
                 <p className="mt-1 font-semibold text-slate-900">
-                  {formatDateTime(activeAssignment.startTime)}
+                  {formatDateTime(activeAssignment.startTime, intl)}
                 </p>
               </div>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                  Kết thúc dự kiến
+                  {t.expectedEnd}
                 </p>
                 <p className="mt-1 font-semibold text-slate-900">
                   {activeAssignment.endTime
-                    ? formatDateTime(activeAssignment.endTime)
-                    : "Chưa xác định"}
+                    ? formatDateTime(activeAssignment.endTime, intl)
+                    : t.notSet}
                 </p>
               </div>
             </div>
@@ -196,9 +202,8 @@ export default function DoctorWorkspacePage() {
             <div className="flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
               <CircleAlert className="mt-0.5 h-5 w-5 shrink-0" />
               <p>
-                Khi bấm xác nhận, bác sĩ xác nhận mình đang có mặt tại đúng phòng
-                <strong> {activeAssignment.room.roomNumber}</strong>. Hệ thống sẽ mở hàng đợi
-                của phòng này.
+                {t.confirmBefore}
+                <strong> {activeAssignment.room.roomNumber}</strong>{t.confirmAfter}
               </p>
             </div>
 
@@ -209,7 +214,7 @@ export default function DoctorWorkspacePage() {
               onClick={() => confirmRoom.mutate(activeAssignment.id)}
             >
               <CheckCircle2 className="h-5 w-5" />
-              Tôi đang ở đúng phòng {activeAssignment.room.roomNumber}
+              {t.confirmButton(activeAssignment.room.roomNumber)}
             </Button>
           </CardContent>
         </Card>
@@ -223,12 +228,12 @@ export default function DoctorWorkspacePage() {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-bold text-slate-950">
-              Phòng {activeAssignment.room.roomNumber}
+              {t.room(activeAssignment.room.roomNumber)}
             </h1>
-            <Badge variant="success">Đã xác nhận có mặt</Badge>
+            <Badge variant="success">{t.presenceConfirmed}</Badge>
           </div>
           <p className="mt-1 text-sm text-slate-500">
-            {activeAssignment.room.name} · Ca bắt đầu lúc {formatTime(activeAssignment.startTime)}
+            {t.shiftStartedAt(activeAssignment.room.name, formatTime(activeAssignment.startTime, intl))}
           </p>
         </div>
         <Button
@@ -238,7 +243,7 @@ export default function DoctorWorkspacePage() {
           onClick={() => queue.refetch()}
         >
           <RefreshCw className="h-4 w-4" />
-          Làm mới
+          {t.refresh}
         </Button>
       </div>
 
@@ -249,7 +254,7 @@ export default function DoctorWorkspacePage() {
               <DoorOpen className="h-5 w-5 text-sky-700" />
             </div>
             <div>
-              <p className="text-xs text-slate-500">Phòng trực</p>
+              <p className="text-xs text-slate-500">{t.dutyRoom}</p>
               <p className="font-semibold text-slate-900">
                 {activeAssignment.room.roomNumber}
               </p>
@@ -262,8 +267,8 @@ export default function DoctorWorkspacePage() {
               <UsersRound className="h-5 w-5 text-amber-700" />
             </div>
             <div>
-              <p className="text-xs text-slate-500">Đang chờ</p>
-              <p className="font-semibold text-slate-900">{waitingEntries.length} bệnh nhân</p>
+              <p className="text-xs text-slate-500">{t.waiting}</p>
+              <p className="font-semibold text-slate-900">{t.patients(waitingEntries.length)}</p>
             </div>
           </CardContent>
         </Card>
@@ -273,9 +278,9 @@ export default function DoctorWorkspacePage() {
               <Activity className="h-5 w-5 text-green-700" />
             </div>
             <div>
-              <p className="text-xs text-slate-500">Trạng thái</p>
+              <p className="text-xs text-slate-500">{t.status}</p>
               <p className="font-semibold text-slate-900">
-                {currentExam ? "Đang khám" : "Sẵn sàng"}
+                {currentExam ? t.examining : t.ready}
               </p>
             </div>
           </CardContent>
@@ -287,10 +292,10 @@ export default function DoctorWorkspacePage() {
           <CardContent className="flex items-center justify-between gap-4 p-5">
             <div className="flex items-center gap-3 text-sm text-red-700">
               <CircleAlert className="h-5 w-5" />
-              Không tải được hàng đợi của phòng trực.
+              {t.queueFailed}
             </div>
             <Button variant="outline" size="sm" onClick={() => queue.refetch()}>
-              Thử lại
+              {all.common.retry}
             </Button>
           </CardContent>
         </Card>
@@ -302,10 +307,10 @@ export default function DoctorWorkspacePage() {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-sky-700">
-                  {currentExam ? "Đang khám" : "Bệnh nhân tiếp theo"}
+                  {currentExam ? t.examining : t.nextPatient}
                 </p>
                 <CardTitle className="mt-1 text-lg">
-                  {currentExam?.patient.fullName ?? nextPatient?.patient.fullName ?? "Chưa có bệnh nhân"}
+                  {currentExam?.patient.fullName ?? nextPatient?.patient.fullName ?? t.noPatient}
                 </CardTitle>
               </div>
               <div className="rounded-full bg-white p-3 shadow-sm">
@@ -315,34 +320,35 @@ export default function DoctorWorkspacePage() {
           </CardHeader>
           <CardContent className="p-5">
             {queue.isLoading ? (
-              <p className="py-10 text-center text-sm text-slate-500">Đang tải hàng đợi...</p>
+              <p className="py-10 text-center text-sm text-slate-500">{t.loadingQueue}</p>
             ) : currentExam || nextPatient ? (
               <>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="rounded-xl bg-slate-50 p-4">
-                    <p className="text-xs text-slate-500">Mã bệnh nhân</p>
+                    <p className="text-xs text-slate-500">{t.patientCode}</p>
                     <p className="mt-1 font-semibold text-slate-900">
-                      {patientCode(currentExam ?? nextPatient!)}
+                      {patientCode(currentExam ?? nextPatient!, t)}
                     </p>
                   </div>
                   <div className="rounded-xl bg-slate-50 p-4">
-                    <p className="text-xs text-slate-500">Dịch vụ / phòng chuyên môn</p>
+                    <p className="text-xs text-slate-500">{t.serviceRoom}</p>
                     <p className="mt-1 font-semibold text-slate-900">
                       {(currentExam ?? nextPatient)?.roomType.name}
                     </p>
                   </div>
                   <div className="rounded-xl bg-slate-50 p-4">
-                    <p className="text-xs text-slate-500">Số điện thoại</p>
+                    <p className="text-xs text-slate-500">{t.phone}</p>
                     <p className="mt-1 font-semibold text-slate-900">
                       {(currentExam ?? nextPatient)?.patient.phone}
                     </p>
                   </div>
                   <div className="rounded-xl bg-slate-50 p-4">
-                    <p className="text-xs text-slate-500">Thời gian chờ</p>
+                    <p className="text-xs text-slate-500">{t.waitTime}</p>
                     <p className="mt-1 font-semibold text-slate-900">
                       {waitingTime(
                         (currentExam ?? nextPatient)?.checkedInAt ?? null,
                         queue.dataUpdatedAt || now,
+                        t,
                       )}
                     </p>
                   </div>
@@ -356,7 +362,7 @@ export default function DoctorWorkspacePage() {
                     onClick={() => completeExam.mutate(currentExam.visitAssignmentId)}
                   >
                     <CheckCircle2 className="h-5 w-5" />
-                    Hoàn thành lượt khám
+                    {t.completeExam}
                   </Button>
                 ) : (
                   <Button
@@ -366,17 +372,15 @@ export default function DoctorWorkspacePage() {
                     onClick={() => nextPatient && startExam.mutate(nextPatient.visitAssignmentId)}
                   >
                     <Play className="h-5 w-5" />
-                    Bắt đầu khám
+                    {t.startExam}
                   </Button>
                 )}
               </>
             ) : (
               <div className="flex min-h-52 flex-col items-center justify-center text-center">
                 <UserRound className="h-9 w-9 text-slate-300" />
-                <p className="mt-3 font-medium text-slate-800">Chưa có bệnh nhân chờ khám</p>
-                <p className="mt-1 text-sm text-slate-500">
-                  Danh sách sẽ tự cập nhật khi bệnh nhân check-in.
-                </p>
+                <p className="mt-3 font-medium text-slate-800">{t.noWaiting}</p>
+                <p className="mt-1 text-sm text-slate-500">{t.noWaitingHint}</p>
               </div>
             )}
           </CardContent>
@@ -385,14 +389,14 @@ export default function DoctorWorkspacePage() {
         <Card className="overflow-hidden">
           <CardHeader className="flex-row items-center justify-between border-b border-slate-100 p-5">
             <div>
-              <CardTitle className="text-base">Hàng đợi của phòng</CardTitle>
-              <p className="mt-1 text-xs text-slate-500">Tự động cập nhật mỗi 5 giây</p>
+              <CardTitle className="text-base">{t.roomQueue}</CardTitle>
+              <p className="mt-1 text-xs text-slate-500">{t.autoRefresh}</p>
             </div>
-            <Badge variant="info">{waitingEntries.length} đang chờ</Badge>
+            <Badge variant="info">{t.waitingCount(waitingEntries.length)}</Badge>
           </CardHeader>
           <CardContent className="max-h-[520px] divide-y divide-slate-100 overflow-y-auto p-0">
             {waitingEntries.length === 0 && (
-              <p className="p-8 text-center text-sm text-slate-500">Hàng đợi đang trống</p>
+              <p className="p-8 text-center text-sm text-slate-500">{t.emptyQueue}</p>
             )}
             {waitingEntries.map((entry, index) => (
               <div key={entry.queueEntryId} className="flex items-center gap-3 p-4">
@@ -403,11 +407,11 @@ export default function DoctorWorkspacePage() {
                   <p className="truncate font-medium text-slate-900">{entry.patient.fullName}</p>
                   <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
                     <Clock3 className="h-3.5 w-3.5" />
-                    {waitingTime(entry.checkedInAt, queue.dataUpdatedAt || now)}
+                    {waitingTime(entry.checkedInAt, queue.dataUpdatedAt || now, t)}
                   </p>
                 </div>
                 <Badge variant={entry.status === "CHECKED_IN" ? "info" : "default"}>
-                  {entry.status === "CHECKED_IN" ? "Sẵn sàng" : "Đang chờ"}
+                  {entry.status === "CHECKED_IN" ? t.ready : t.waiting}
                 </Badge>
               </div>
             ))}

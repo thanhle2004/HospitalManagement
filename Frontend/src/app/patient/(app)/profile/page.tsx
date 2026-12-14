@@ -7,32 +7,33 @@ import { usePatientLogout } from "@/features/patient-auth/hooks";
 import { usePatientAuthStore } from "@/features/patient-auth/store";
 import { PatientPageHeader } from "@/features/patient-portal/components/patient-page-header";
 import { formatDate } from "@/features/patient-portal/format";
+import { useI18n } from "@/i18n/provider";
 
-const genderLabel = { MALE: "Nam", FEMALE: "Nữ", OTHER: "Khác" } as const;
-
-function ProfileRow({ icon: Icon, label, value }: { icon: typeof Phone; label: string; value: string | null }) {
+function ProfileRow({ icon: Icon, label, value, fallback }: { icon: typeof Phone; label: string; value: string | null; fallback: string }) {
   return (
     <div className="flex items-center gap-3 border-b border-slate-100 py-3.5 last:border-0">
       <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600"><Icon className="size-4" /></span>
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-medium text-slate-500">{label}</p>
-        <p className="mt-0.5 truncate text-sm font-medium text-slate-900">{value || "Chưa cập nhật"}</p>
+        <p className="mt-0.5 truncate text-sm font-medium text-slate-900">{value || fallback}</p>
       </div>
     </div>
   );
 }
 
 export default function PatientProfilePage() {
+  const { t: all, intl } = useI18n();
+  const t = all.patientPortal.profile;
   const patient = usePatientAuthStore((state) => state.patient);
   const logout = usePatientLogout();
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const initial = patient?.fullName.trim().charAt(0).toUpperCase() || "B";
+  const initial = patient?.fullName.trim().charAt(0).toUpperCase() || "?";
 
   if (!patient) return null;
 
   return (
     <div>
-      <PatientPageHeader title="Hồ sơ cá nhân" description="Thông tin dùng trong quá trình tiếp nhận và khám bệnh." />
+      <PatientPageHeader title={t.title} description={t.description} />
 
       <section className="rounded-3xl bg-gradient-to-br from-sky-600 to-sky-700 p-5 text-white shadow-lg shadow-sky-200/60">
         <div className="flex items-center gap-4">
@@ -40,25 +41,25 @@ export default function PatientProfilePage() {
           <div className="min-w-0">
             <h1 className="truncate text-xl font-bold">{patient.fullName}</h1>
             <p className="mt-1 text-sm text-sky-50">{patient.patientType.name}</p>
-            <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold"><ShieldCheck className="size-3" />Hồ sơ đã xác thực</span>
+            <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold"><ShieldCheck className="size-3" />{t.verified}</span>
           </div>
         </div>
       </section>
 
       <section className="mt-5 rounded-3xl border border-slate-200/80 bg-white px-4 shadow-sm">
-        <ProfileRow icon={Phone} label="Số điện thoại" value={patient.phone} />
-        <ProfileRow icon={Mail} label="Email" value={patient.email} />
-        <ProfileRow icon={CalendarDays} label="Ngày sinh" value={patient.birthday ? formatDate(patient.birthday) : null} />
-        <ProfileRow icon={UserRound} label="Giới tính" value={patient.gender ? genderLabel[patient.gender] : null} />
-        <ProfileRow icon={MapPin} label="Địa chỉ" value={patient.address} />
+        <ProfileRow icon={Phone} label={t.phone} value={patient.phone} fallback={t.notUpdated} />
+        <ProfileRow icon={Mail} label={t.email} value={patient.email} fallback={t.notUpdated} />
+        <ProfileRow icon={CalendarDays} label={t.birthday} value={patient.birthday ? formatDate(patient.birthday, intl) : null} fallback={t.notUpdated} />
+        <ProfileRow icon={UserRound} label={t.gender} value={patient.gender ? t.genders[patient.gender] : null} fallback={t.notUpdated} />
+        <ProfileRow icon={MapPin} label={t.address} value={patient.address} fallback={t.notUpdated} />
       </section>
 
       <section className="mt-5 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm">
         <div className="flex items-start gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-sky-50 text-sky-700"><ShieldCheck className="size-5" /></span>
           <div className="flex-1">
-            <h2 className="text-sm font-semibold text-slate-900">Quyền riêng tư và bảo mật</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500">Hồ sơ chỉ được dùng cho tiếp nhận, điều phối và chăm sóc sức khoẻ của bạn.</p>
+            <h2 className="text-sm font-semibold text-slate-900">{t.privacyTitle}</h2>
+            <p className="mt-1 text-xs leading-5 text-slate-500">{t.privacyBody}</p>
           </div>
           <ChevronRight className="mt-2 size-4 text-slate-300" />
         </div>
@@ -70,15 +71,15 @@ export default function PatientProfilePage() {
         className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-red-200 bg-white text-sm font-semibold text-red-600 shadow-sm"
       >
         <LogOut className="size-4.5" />
-        Đăng xuất
+        {t.signOut}
       </button>
 
       <ConfirmDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title="Đăng xuất khỏi thiết bị?"
-        description="Bạn sẽ cần xác thực lại bằng mã OTP khi đăng nhập lần sau."
-        confirmLabel="Đăng xuất"
+        title={t.signOutTitle}
+        description={t.signOutDescription}
+        confirmLabel={t.signOut}
         isLoading={logout.isPending}
         onConfirm={() => logout.mutate()}
       />

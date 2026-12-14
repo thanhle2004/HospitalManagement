@@ -1,4 +1,7 @@
+"use client";
+
 import { AlertCircle, Inbox, LoaderCircle } from "lucide-react";
+import { useT } from "@/i18n/provider";
 
 interface PatientStateProps {
   variant: "loading" | "error" | "empty";
@@ -8,8 +11,8 @@ interface PatientStateProps {
 
 export function PatientState({ variant, title, description }: PatientStateProps) {
   const Icon = variant === "loading" ? LoaderCircle : variant === "error" ? AlertCircle : Inbox;
-  const defaultTitle =
-    variant === "loading" ? "Đang tải dữ liệu" : variant === "error" ? "Không thể tải dữ liệu" : "Chưa có dữ liệu";
+  const t = useT().patientPortal.state;
+  const defaultTitle = t[variant];
 
   return (
     <div className="flex min-h-52 flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-white p-6 text-center">

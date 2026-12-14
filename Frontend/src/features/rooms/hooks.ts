@@ -3,13 +3,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { roomsApi } from "./api";
 import { toast } from "@/lib/toast-store";
-import { ApiError } from "@/lib/api-client";
+import { presentError } from "@/i18n/errors";
+import { currentMessages } from "@/i18n/provider";
 import type { CreateRoomPayload, RoomStatus, UpdateRoomPayload } from "./types";
 
 const QUERY_KEY = ["rooms"];
 
 function errorMessage(err: unknown, fallback: string) {
-  return err instanceof ApiError ? err.message : fallback;
+  return presentError(err, fallback);
 }
 
 export function useRooms() {
@@ -22,9 +23,9 @@ export function useCreateRoom() {
     mutationFn: (payload: CreateRoomPayload) => roomsApi.create(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã tạo phòng khám");
+      toast.success(currentMessages().toasts.roomCreated);
     },
-    onError: (err) => toast.error(errorMessage(err, "Tạo phòng khám thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.roomCreateFailed)),
   });
 }
 
@@ -35,9 +36,9 @@ export function useUpdateRoom() {
       roomsApi.update(id, payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã cập nhật phòng khám");
+      toast.success(currentMessages().toasts.roomUpdated);
     },
-    onError: (err) => toast.error(errorMessage(err, "Cập nhật thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.updateFailed)),
   });
 }
 
@@ -48,8 +49,8 @@ export function useUpdateRoomStatus() {
       roomsApi.updateStatus(id, status),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã đổi trạng thái phòng");
+      toast.success(currentMessages().toasts.roomStatusChanged);
     },
-    onError: (err) => toast.error(errorMessage(err, "Đổi trạng thái thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.statusChangeFailed)),
   });
 }

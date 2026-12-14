@@ -3,7 +3,8 @@ import { BrowserQRCodeReader, type IScannerControls } from "@zxing/browser";
 // Own the stream before decoding so cleanup also covers a pending video play.
 export async function startCamera(video: HTMLVideoElement, onToken: (token: string) => void, signal: AbortSignal) {
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-    throw new Error("Camera cần HTTPS được tin cậy. Hãy mở địa chỉ HTTPS của bản demo.");
+    // The UI localizes this case by its name; the message is for logs only.
+    throw Object.assign(new Error("Camera requires a trusted HTTPS origin."), { name: "InsecureContextError" });
   }
   const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" } } });
   let controls: IScannerControls | undefined;

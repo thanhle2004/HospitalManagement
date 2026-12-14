@@ -3,13 +3,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { doctorsApi } from "./api";
 import { toast } from "@/lib/toast-store";
-import { ApiError } from "@/lib/api-client";
+import { presentError } from "@/i18n/errors";
+import { currentMessages } from "@/i18n/provider";
 import type { CreateDoctorPayload } from "./types";
 
 const QUERY_KEY = ["doctors"];
 
 function errorMessage(err: unknown, fallback: string) {
-  return err instanceof ApiError ? err.message : fallback;
+  return presentError(err, fallback);
 }
 
 export function useDoctors() {
@@ -22,9 +23,9 @@ export function useCreateDoctor() {
     mutationFn: (payload: CreateDoctorPayload) => doctorsApi.create(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã tạo tài khoản Doctor");
+      toast.success(currentMessages().toasts.doctorCreated);
     },
-    onError: (err) => toast.error(errorMessage(err, "Tạo tài khoản thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.accountCreateFailed)),
   });
 }
 
@@ -34,9 +35,9 @@ export function useLockDoctor() {
     mutationFn: (id: string) => doctorsApi.lock(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã khoá tài khoản");
+      toast.success(currentMessages().toasts.accountLocked);
     },
-    onError: (err) => toast.error(errorMessage(err, "Khoá tài khoản thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.accountLockFailed)),
   });
 }
 
@@ -46,8 +47,8 @@ export function useUnlockDoctor() {
     mutationFn: (id: string) => doctorsApi.unlock(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-      toast.success("Đã mở khoá tài khoản");
+      toast.success(currentMessages().toasts.accountUnlocked);
     },
-    onError: (err) => toast.error(errorMessage(err, "Mở khoá tài khoản thất bại")),
+    onError: (err) => toast.error(errorMessage(err, currentMessages().toasts.accountUnlockFailed)),
   });
 }

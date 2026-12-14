@@ -9,8 +9,9 @@ function manifest(): MetadataRoute.Manifest {
     id: "/patient",
     name: "Smart Hospital",
     short_name: "Smart Hospital",
-    description: "Đăng ký và theo dõi lượt khám tại Smart Hospital",
-    lang: "vi",
+    // Static file: English matches the default UI locale; the app itself follows the hm_locale cookie.
+    description: "Register for and follow your hospital visits at Smart Hospital",
+    lang: "en",
     start_url: "/patient/login",
     scope: "/patient",
     display: "standalone",
@@ -18,9 +19,9 @@ function manifest(): MetadataRoute.Manifest {
     theme_color: "#0369a1",
     background_color: "#f8fafc",
     icons: [
-      { src: "/patient-pwa/v1/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/patient-pwa/v1/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/patient-pwa/v1/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/patient-pwa/v2/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/patient-pwa/v2/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/patient-pwa/v2/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

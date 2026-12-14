@@ -6,6 +6,7 @@ import { useAuthStore } from "@/features/auth/store";
 import type { StaffWorkspace } from "@/features/auth/types";
 import { useSessionBootstrap } from "@/features/auth/hooks";
 import { workspacePathFor } from "@/features/auth/workspace";
+import { useT } from "@/i18n/provider";
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -19,6 +20,7 @@ interface AuthGuardProps {
  */
 export function AuthGuard({ children, allowWorkspace }: AuthGuardProps) {
   const router = useRouter();
+  const t = useT();
   useSessionBootstrap();
   const isInitialized = useAuthStore((s) => s.isInitialized);
   const user = useAuthStore((s) => s.user);
@@ -44,7 +46,7 @@ export function AuthGuard({ children, allowWorkspace }: AuthGuardProps) {
   if (!isAuthorized) {
     return (
       <div className="flex min-h-screen items-center justify-center text-sm text-slate-500">
-        Đang tải...
+        {t.common.loading}
       </div>
     );
   }

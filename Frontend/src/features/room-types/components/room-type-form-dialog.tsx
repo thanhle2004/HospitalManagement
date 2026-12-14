@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { useT } from "@/i18n/provider";
+import type { Messages } from "@/i18n/messages";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -12,12 +14,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { useCreateRoomType, useUpdateRoomType } from "../hooks";
 import type { RoomType } from "../types";
 
-const schema = z.object({
-  name: z.string().min(1, "Tên không được để trống"),
-  description: z.string().optional(),
-  avgProcessTime: z.coerce.number().int().positive("Phải > 0 (đơn vị: giây)"),
-});
-type FormValues = z.infer<typeof schema>;
+function buildSchema(t: Messages) {
+  return z.object({
+    name: z.string().min(1, t.common.nameRequired),
+    description: z.string().optional(),
+    avgProcessTime: z.coerce.number().int().positive(t.catalog.roomTypes.positiveSeconds),
+  });
+}
+type FormValues = z.infer<ReturnType<typeof buildSchema>>;
 
 interface RoomTypeFormDialogProps {
   open: boolean;
@@ -31,6 +35,9 @@ export function RoomTypeFormDialog({ open, onOpenChange, roomType }: RoomTypeFor
   const createMutation = useCreateRoomType();
   const updateMutation = useUpdateRoomType();
   const isPending = createMutation.isPending || updateMutation.isPending;
+  const all = useT();
+  const t = all.catalog.roomTypes;
+  const schema = useMemo(() => buildSchema(all), [all]);
 
   const {
     register,
@@ -60,18 +67,18 @@ export function RoomTypeFormDialog({ open, onOpenChange, roomType }: RoomTypeFor
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        title={isEditing ? "Sửa loại phòng khám" : "Tạo loại phòng khám"}
-        description="Ví dụ: Khám Nội, Khám Mắt, Xét nghiệm..."
+        title={isEditing ? t.editTitle : t.createTitle}
+        description={t.formHint}
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div className="space-y-1.5">
-            <Label htmlFor="name">Tên loại phòng</Label>
+            <Label htmlFor="name">{t.nameLabel}</Label>
             <Input id="name" {...register("name")} />
             {errors.name && <p className="text-xs text-red-600">{errors.name.message}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="avgProcessTime">Thời gian khám trung bình (giây)</Label>
+            <Label htmlFor="avgProcessTime">{t.avgTimeLabel}</Label>
             <Input id="avgProcessTime" type="number" min={1} {...register("avgProcessTime")} />
             {errors.avgProcessTime && (
               <p className="text-xs text-red-600">{errors.avgProcessTime.message}</p>
@@ -79,16 +86,16 @@ export function RoomTypeFormDialog({ open, onOpenChange, roomType }: RoomTypeFor
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="description">Mô tả (tuỳ chọn)</Label>
+            <Label htmlFor="description">{all.common.descriptionOptional}</Label>
             <Textarea id="description" {...register("description")} />
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Huỷ
+              {all.common.cancel}
             </Button>
             <Button type="submit" isLoading={isPending}>
-              {isEditing ? "Lưu thay đổi" : "Tạo mới"}
+              {isEditing ? all.common.saveChanges : all.common.createNew}
             </Button>
           </div>
         </form>

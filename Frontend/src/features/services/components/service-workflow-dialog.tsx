@@ -26,6 +26,7 @@ import {
 import type { ClinicService, ServiceStep } from "../types";
 import { ServiceStepFormDialog } from "./service-step-form-dialog";
 import { ServiceWorkflowPreview } from "./service-workflow-preview";
+import { useT } from "@/i18n/provider";
 
 type WorkflowView = "preview" | "edit";
 
@@ -44,6 +45,8 @@ export function ServiceWorkflowDialog({
   const createDependency = useCreateServiceDependency();
   const deleteDependency = useDeleteServiceDependency();
   const deleteStep = useDeleteServiceStep();
+  const all = useT();
+  const t = all.services.workflowDialog;
 
   const [stepFormOpen, setStepFormOpen] = useState(false);
   const [editingStep, setEditingStep] = useState<ServiceStep>();
@@ -98,13 +101,13 @@ export function ServiceWorkflowDialog({
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent
           className="max-h-[92vh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto"
-          title={`Quy trình dịch vụ · ${service.name}`}
-          description={`${service.code} — kéo trực tiếp trên sơ đồ để tạo hoặc xoá ràng buộc.`}
+          title={t.title(service.name)}
+          description={t.description(service.code)}
         >
           {detail.isLoading && (
             <div className="flex min-h-64 items-center justify-center gap-2 text-sm text-slate-500">
               <Loader2 className="h-5 w-5 animate-spin" />
-              Đang tải quy trình...
+              {t.loading}
             </div>
           )}
 
@@ -112,11 +115,11 @@ export function ServiceWorkflowDialog({
             <div className="flex min-h-64 flex-col items-center justify-center gap-3 rounded-lg border border-red-200 bg-red-50 p-6 text-center">
               <CircleAlert className="h-8 w-8 text-red-600" />
               <div>
-                <p className="text-sm font-medium text-red-800">Không tải được quy trình dịch vụ</p>
-                <p className="mt-1 text-xs text-red-700">Vui lòng thử lại hoặc kiểm tra kết nối.</p>
+                <p className="text-sm font-medium text-red-800">{t.loadFailed}</p>
+                <p className="mt-1 text-xs text-red-700">{all.services.checkConnection}</p>
               </div>
               <Button variant="outline" size="sm" onClick={() => detail.refetch()}>
-                Thử lại
+                {all.common.retry}
               </Button>
             </div>
           )}
@@ -124,7 +127,7 @@ export function ServiceWorkflowDialog({
           {detail.data && (
             <div className="space-y-5">
               <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-2 sm:flex-row sm:items-center">
-                <div className="flex rounded-lg bg-white p-1 shadow-sm" role="group" aria-label="Chế độ xem quy trình">
+                <div className="flex rounded-lg bg-white p-1 shadow-sm" role="group" aria-label={t.viewMode}>
                   <button
                     type="button"
                     onClick={() => setView("preview")}
@@ -136,7 +139,7 @@ export function ServiceWorkflowDialog({
                     aria-pressed={view === "preview"}
                   >
                     <Eye className="h-4 w-4" />
-                    Sơ đồ quy trình
+                    {t.diagram}
                   </button>
                   <button
                     type="button"
@@ -149,18 +152,18 @@ export function ServiceWorkflowDialog({
                     aria-pressed={view === "edit"}
                   >
                     <Settings2 className="h-4 w-4" />
-                    Quản lý bước/phòng
+                    {t.manage}
                   </button>
                 </div>
 
                 <div className="flex flex-wrap gap-2 px-2 pb-1 sm:pb-0">
                   <Button size="sm" onClick={openCreateStep}>
                     <Plus className="h-4 w-4" />
-                    Thêm phòng
+                    {t.addRoom}
                   </Button>
-                  <Badge variant="info">{steps.length} bước</Badge>
+                  <Badge variant="info">{t.steps(steps.length)}</Badge>
                   <Badge variant="default">
-                    {steps.reduce((total, step) => total + step.dependsOn.length, 0)} ràng buộc
+                    {t.dependencies(steps.reduce((total, step) => total + step.dependsOn.length, 0))}
                   </Badge>
                 </div>
               </div>
@@ -180,14 +183,12 @@ export function ServiceWorkflowDialog({
               <section className="space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-sm font-semibold text-slate-900">Các bước khám</h2>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Thứ tự giúp dễ theo dõi; điều kiện trước kiểm soát khi nào một bước được mở.
-                    </p>
+                    <h2 className="text-sm font-semibold text-slate-900">{t.stepsTitle}</h2>
+                    <p className="mt-1 text-xs text-slate-500">{t.stepsHint}</p>
                   </div>
                   <Button size="sm" onClick={openCreateStep}>
                     <Plus className="h-4 w-4" />
-                    Thêm bước
+                    {t.addStep}
                   </Button>
                 </div>
 
@@ -199,10 +200,10 @@ export function ServiceWorkflowDialog({
                   >
                     <GitBranch className="h-9 w-9 text-slate-400" />
                     <span className="mt-3 text-sm font-medium text-slate-800">
-                      Quy trình chưa có bước khám
+                      {t.emptyTitle}
                     </span>
                     <span className="mt-1 max-w-sm text-xs text-slate-500">
-                      Bắt đầu bằng cách chọn loại phòng đầu tiên mà bệnh nhân cần đến.
+                      {t.emptyHint}
                     </span>
                   </button>
                 ) : (
@@ -226,12 +227,12 @@ export function ServiceWorkflowDialog({
                                   </h3>
                                   <Badge variant="info">{step.roomType.name}</Badge>
                                   <Badge variant={step.isOptional ? "warning" : "success"}>
-                                    {step.isOptional ? "Tuỳ chọn" : "Bắt buộc"}
+                                    {step.isOptional ? t.optional : t.required}
                                   </Badge>
                                 </div>
 
                                 <div className="mt-3">
-                                  <p className="text-xs font-medium text-slate-500">Chỉ mở sau khi</p>
+                                  <p className="text-xs font-medium text-slate-500">{t.opensAfter}</p>
                                   {prerequisites.length > 0 ? (
                                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                                       {prerequisites.map((requiredStep) => (
@@ -243,8 +244,8 @@ export function ServiceWorkflowDialog({
                                           <button
                                             type="button"
                                             className="rounded p-0.5 text-slate-400 hover:bg-slate-200 hover:text-red-600 disabled:opacity-50"
-                                            title={`Gỡ điều kiện ${requiredStep.code}`}
-                                            aria-label={`Gỡ điều kiện ${requiredStep.code}`}
+                                            title={t.removePrerequisite(requiredStep.code)}
+                                            aria-label={t.removePrerequisite(requiredStep.code)}
                                             disabled={deleteDependency.isPending}
                                             onClick={() =>
                                               deleteDependency.mutate({
@@ -261,7 +262,7 @@ export function ServiceWorkflowDialog({
                                     </div>
                                   ) : (
                                     <p className="mt-1 text-xs text-slate-500">
-                                      Không có điều kiện — có thể bắt đầu ngay.
+                                      {t.noPrerequisite}
                                     </p>
                                   )}
                                 </div>
@@ -271,8 +272,8 @@ export function ServiceWorkflowDialog({
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  title={`Sửa bước ${step.code}`}
-                                  aria-label={`Sửa bước ${step.code}`}
+                                  title={t.editStep(step.code)}
+                                  aria-label={t.editStep(step.code)}
                                   onClick={() => openEditStep(step)}
                                 >
                                   <Pencil className="h-4 w-4" />
@@ -280,8 +281,8 @@ export function ServiceWorkflowDialog({
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  title={`Xoá bước ${step.code}`}
-                                  aria-label={`Xoá bước ${step.code}`}
+                                  title={t.deleteStep(step.code)}
+                                  aria-label={t.deleteStep(step.code)}
                                   onClick={() => setDeleteTarget(step)}
                                 >
                                   <Trash2 className="h-4 w-4 text-red-600" />
@@ -304,27 +305,27 @@ export function ServiceWorkflowDialog({
               <aside className="space-y-4">
                 <div className="rounded-xl border border-sky-200 bg-sky-50 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-sky-800">
-                    Tóm tắt quy trình
+                    {t.summary}
                   </p>
                   <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
                     <div>
-                      <dt className="text-xs text-sky-700">Tổng số bước</dt>
+                      <dt className="text-xs text-sky-700">{t.totalSteps}</dt>
                       <dd className="mt-0.5 font-semibold text-sky-950">{steps.length}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-sky-700">Bước tuỳ chọn</dt>
+                      <dt className="text-xs text-sky-700">{t.optionalSteps}</dt>
                       <dd className="mt-0.5 font-semibold text-sky-950">
                         {steps.filter((step) => step.isOptional).length}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-sky-700">Điều kiện trước</dt>
+                      <dt className="text-xs text-sky-700">{t.prerequisites}</dt>
                       <dd className="mt-0.5 font-semibold text-sky-950">
                         {steps.reduce((total, step) => total + step.dependsOn.length, 0)}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-sky-700">Loại phòng</dt>
+                      <dt className="text-xs text-sky-700">{t.roomTypes}</dt>
                       <dd className="mt-0.5 font-semibold text-sky-950">
                         {new Set(steps.map((step) => step.roomType.id)).size}
                       </dd>
@@ -350,9 +351,9 @@ export function ServiceWorkflowDialog({
       <ConfirmDialog
         open={!!deleteTarget}
         onOpenChange={(nextOpen) => !nextOpen && setDeleteTarget(null)}
-        title="Xoá bước khám?"
-        description={`Bước “${deleteTarget?.code ?? ""}” và mọi điều kiện liên quan sẽ bị xoá khỏi quy trình.`}
-        confirmLabel="Xoá bước"
+        title={t.deleteTitle}
+        description={t.deleteDescription(deleteTarget?.code ?? "")}
+        confirmLabel={t.deleteConfirm}
         isLoading={deleteStep.isPending}
         onConfirm={() => {
           if (!deleteTarget) return;
