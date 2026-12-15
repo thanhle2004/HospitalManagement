@@ -1,4 +1,5 @@
 "use client";
+import { normalizeSearch, useTableFilter } from "@/components/ui/use-table-filter";
 
 import { FormEvent, useState } from "react";
 import { Lock, Plus, RefreshCw, ShieldPlus, Unlock, UserCog, X } from "lucide-react";
@@ -15,10 +16,6 @@ import { useT } from "@/i18n/provider";
 
 const STAFF_ROLES: StaffRoleCode[] = ["ADMIN", "DOCTOR", "NURSE", "RECEPTIONIST", "LAB_TECHNICIAN", "PHARMACIST", "CASHIER"];
 
-function normalizeSearch(value: string) {
-  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-}
-
 export default function RolesPage() {
   const roles = useRoles();
   const all = useT();
@@ -26,6 +23,12 @@ export default function RolesPage() {
   const permissions = usePermissions();
   const createRole = useCreateRole();
   const staff = useStaffRoles();
+  const roleTable = useTableFilter(roles.data?.items,
+    (role) => [role.code, role.name, ...role.permissions].join(" "),
+    (role) => role.name, t.searchRoles, t.sortRoles);
+  const staffTable = useTableFilter(staff.data?.items,
+    (member) => [member.fullName, member.email, ...member.roles].join(" "),
+    (member) => member.fullName || member.email, t.searchStaff, t.sortStaff);
   const assignRole = useAssignRole();
   const revokeRole = useRevokeRole();
   const createStaff = useCreateStaff();
@@ -80,12 +83,14 @@ export default function RolesPage() {
         </Card>
       ) : (
         <Card className="overflow-hidden">
-          <Table>
+          {roleTable.controls}
+          <Table key={roleTable.key} containerClassName="max-h-[clamp(14rem,42dvh,26rem)] overflow-y-auto rounded-none border-0 border-t">
             <TableHeader><TableRow><TableHead>{t.code}</TableHead><TableHead>{t.name}</TableHead><TableHead>{t.permissions}</TableHead><TableHead>{t.staffCount}</TableHead></TableRow></TableHeader>
             <TableBody>
               {roles.isLoading && <TableRow><TableCell colSpan={4} className="py-8 text-center text-slate-500">{all.common.loading}</TableCell></TableRow>}
               {roles.data?.items.length === 0 && <TableRow><TableCell colSpan={4} className="py-8 text-center text-slate-500">{t.noRoles}</TableCell></TableRow>}
-              {roles.data?.items.map((role) => (
+              {!!roles.data?.items.length && !roleTable.rows.length && <TableRow><TableCell colSpan={4} className="py-8 text-center text-slate-500">{t.noResults}</TableCell></TableRow>}
+              {roleTable.rows.map((role) => (
                 <TableRow key={role.id}>
                   <TableCell><Badge variant={role.isSystem ? "info" : "default"}>{role.code}</Badge></TableCell>
                   <TableCell><div className="font-medium text-slate-900">{role.name}</div><div className="text-xs text-slate-500">{role.description ?? "—"}</div></TableCell>
@@ -105,12 +110,14 @@ export default function RolesPage() {
         <Card className="p-8 text-center"><p className="mb-4 text-sm text-red-600">{t.staffLoadFailed}</p><Button variant="outline" onClick={() => staff.refetch()}><RefreshCw className="h-4 w-4" />{all.common.retry}</Button></Card>
       ) : (
         <Card className="overflow-hidden">
-          <Table>
+          {staffTable.controls}
+          <Table key={staffTable.key} containerClassName="max-h-[clamp(14rem,42dvh,26rem)] overflow-y-auto rounded-none border-0 border-t">
             <TableHeader><TableRow><TableHead>{t.member}</TableHead><TableHead>{t.status}</TableHead><TableHead>{t.rolesColumn}</TableHead><TableHead className="text-right">{all.common.actions}</TableHead></TableRow></TableHeader>
             <TableBody>
               {staff.isLoading && <TableRow><TableCell colSpan={4} className="py-8 text-center text-slate-500">{all.common.loading}</TableCell></TableRow>}
               {staff.data?.items.length === 0 && <TableRow><TableCell colSpan={4} className="py-8 text-center text-slate-500">{t.noStaff}</TableCell></TableRow>}
-              {staff.data?.items.map((member) => (
+              {!!staff.data?.items.length && !staffTable.rows.length && <TableRow><TableCell colSpan={4} className="py-8 text-center text-slate-500">{t.noResults}</TableCell></TableRow>}
+              {staffTable.rows.map((member) => (
                 <TableRow key={member.id}>
                   <TableCell><div className="font-medium text-slate-900">{member.fullName ?? t.noProfile}</div><div className="text-xs text-slate-500">{member.email}</div></TableCell>
                   <TableCell><Badge variant={member.status === "ACTIVE" ? "success" : member.status === "LOCKED" ? "destructive" : "default"}>{t.statusLabels[member.status] ?? member.status}</Badge></TableCell>

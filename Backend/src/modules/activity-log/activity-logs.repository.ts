@@ -24,14 +24,15 @@ export class ActivityLogsRepository {
   }
 
   findAll(
-    filter: ActivityLogFilter,
+    filter: ActivityLogFilter & { sort?: 'asc' | 'desc' },
     skip: number,
     take: number,
     db: Db = this.prisma,
   ): Promise<ActivityLog[]> {
+    const { sort = 'desc', ...where } = filter;
     return db.activityLog.findMany({
-      where: filter,
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      where,
+      orderBy: [{ createdAt: sort }, { id: sort }],
       skip,
       take,
     });

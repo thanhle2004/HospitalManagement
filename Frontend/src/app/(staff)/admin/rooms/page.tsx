@@ -1,4 +1,6 @@
 "use client";
+import { useStaffSearch } from "@/components/layout/staff-search";
+import { useTableFilter } from "@/components/ui/use-table-filter";
 
 import { useState } from "react";
 import { Plus, Pencil } from "lucide-react";
@@ -28,6 +30,11 @@ const STATUS_BADGE: Record<RoomStatus, "success" | "default" | "warning"> = {
 
 
 export default function RoomsPage() {
+  const selection = useStaffSearch("rooms");
+  return <RoomsList key={selection?.revision ?? 0} initialSearch={selection?.term ?? ""} />;
+}
+
+function RoomsList({ initialSearch }: { initialSearch: string }) {
   const rooms = useRooms();
   const updateStatus = useUpdateRoomStatus();
   const all = useT();
@@ -45,6 +52,13 @@ export default function RoomsPage() {
     setFormOpen(true);
   };
 
+  const list = useTableFilter(
+    rooms.data, (x) => [x.roomNumber, x.name, x.roomType.name].join(" "),
+    (x) => x.roomNumber,
+    all.common.search + " · " + [t.roomNumber, t.roomName, t.roomType].join(", "),
+    t.roomNumber + " (A–Z)", "", undefined, initialSearch,
+  );
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -59,7 +73,8 @@ export default function RoomsPage() {
       </div>
 
       <Card className="overflow-hidden">
-        <Table>
+        {list.controls}
+        <Table key={list.key}>
           <TableHeader>
             <TableRow>
               <TableHead>{t.roomNumber}</TableHead>
@@ -85,7 +100,10 @@ export default function RoomsPage() {
                 </TableCell>
               </TableRow>
             )}
-            {rooms.data?.map((room) => (
+            {!!rooms.data?.length && !list.rows.length && (
+              <TableRow><TableCell colSpan={6} className="py-8 text-center text-slate-500">{all.common.noResults}</TableCell></TableRow>
+            )}
+            {list.rows.map((room) => (
               <TableRow key={room.id}>
                 <TableCell className="font-medium text-slate-900">{room.roomNumber}</TableCell>
                 <TableCell>{room.name}</TableCell>

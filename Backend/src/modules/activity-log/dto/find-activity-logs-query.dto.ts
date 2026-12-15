@@ -8,6 +8,7 @@ export const FindActivityLogsQuerySchema = z.object({
   userId: z.string().uuid().optional(),
   from: z.coerce.date().optional(),
   to: z.coerce.date().optional(),
+  sort: z.enum(['asc', 'desc']).optional(),
   page: z.coerce.number().int().positive().default(1),
   limit: z.coerce.number().int().positive().max(100).default(20),
 }).strict().refine(({ from, to }) => !from || !to || from <= to, {

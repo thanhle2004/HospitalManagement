@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { LogOut, Bell, Search, CircleUserRound } from "lucide-react";
+import { LogOut, Bell, CircleUserRound } from "lucide-react";
 import { useAuthStore } from "@/features/auth/store";
 import { useLogout } from "@/features/auth/hooks";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { StaffSearch } from "./staff-search";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -48,15 +48,7 @@ export function StaffHeader({ showSearch = true }: { showSearch?: boolean }) {
 
       {/* 2. Giữa: Thanh tìm kiếm */}
       <div className={showSearch ? "hidden flex-1 px-8 lg:block xl:px-12" : "hidden"}>
-        <div className="relative w-full max-w-xl">
-          <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-          <Input
-            type="search"
-            placeholder={t.shell.searchPlaceholder}
-            aria-label={t.shell.searchPlaceholder}
-            className="w-full rounded-full bg-slate-100 pl-10 pr-4 text-sm focus-visible:ring-sky-500"
-          />
-        </div>
+        {showSearch && <StaffSearch />}
       </div>
 
       {/* 3. Góc phải: Thông báo và User Menu */}

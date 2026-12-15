@@ -71,9 +71,9 @@ export function PatientServiceMatrix({ locations }: { locations: SimulationPatie
         ))}
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200">
+      <div className="max-h-[60dvh] overflow-auto rounded-lg border border-slate-200">
         <table className="min-w-full border-separate border-spacing-0 text-xs">
-          <thead>
+          <thead className="sticky top-0 z-10 bg-slate-50">
             <tr className="bg-slate-50 text-slate-600">
               <th className="sticky left-0 z-20 min-w-36 border-b border-r border-slate-200 bg-slate-50 px-3 py-2.5 text-left font-semibold">
                 {t.patient}

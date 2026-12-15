@@ -1,4 +1,5 @@
 "use client";
+import { useStaffSearch } from "@/components/layout/staff-search";
 
 import { FormEvent, useState } from "react";
 import { ChevronLeft, ChevronRight, CircleAlert, Eye, Search, UsersRound, X } from "lucide-react";
@@ -27,12 +28,18 @@ function formatDate(value: string, intl: string) {
 }
 
 export default function PatientsPage() {
+  const selection = useStaffSearch("patients");
+  return <PatientsList key={selection?.revision ?? 0} initialSearch={selection?.term ?? ""} />;
+}
+
+function PatientsList({ initialSearch }: { initialSearch: string }) {
   const patientTypes = usePatientTypes();
   const { t: all, intl } = useI18n();
   const t = all.patients;
-  const [searchInput, setSearchInput] = useState("");
-  const [search, setSearch] = useState("");
+  const [searchInput, setSearchInput] = useState(initialSearch);
+  const [search, setSearch] = useState(initialSearch);
   const [patientTypeId, setPatientTypeId] = useState("");
+  const [sort, setSort] = useState<"asc" | "desc" | "">("");
   const [page, setPage] = useState(1);
   const [selectedPatientId, setSelectedPatientId] = useState<string | null>(null);
 
@@ -40,6 +47,7 @@ export default function PatientsPage() {
     search: search || undefined,
     patientTypeId: patientTypeId ? Number(patientTypeId) : undefined,
     page,
+    sort: sort || undefined,
     limit: PAGE_SIZE,
   });
   const totalPages = Math.max(1, Math.ceil((patients.data?.total ?? 0) / PAGE_SIZE));
@@ -128,6 +136,18 @@ export default function PatientsPage() {
             )}
           </div>
         </form>
+        <div className="flex items-center justify-end gap-2 px-4 py-2 text-sm text-slate-600">
+          <label htmlFor="list-sort">{t.patient}</label>
+          <select id="list-sort" className="h-9 rounded-md border border-slate-300 bg-white px-2"
+            value={sort} onChange={(event) => {
+              setSort(event.target.value as typeof sort);
+              setPage(1);
+            }}>
+            <option value="">{all.common.newest}</option>
+            <option value="asc">A → Z</option>
+            <option value="desc">Z → A</option>
+          </select>
+        </div>
 
         {patients.isError ? (
           <div className="flex min-h-56 flex-col items-center justify-center gap-3 p-6 text-center">
@@ -138,7 +158,7 @@ export default function PatientsPage() {
             </Button>
           </div>
         ) : (
-          <Table>
+          <Table key={JSON.stringify([page, sort, search, patientTypeId])}>
             <TableHeader>
               <TableRow>
                 <TableHead>{t.patient}</TableHead>

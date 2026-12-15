@@ -1,4 +1,5 @@
 "use client";
+import { useTableFilter } from "@/components/ui/use-table-filter";
 
 import { useState } from "react";
 import { Plus, Pencil, Trash2 } from "lucide-react";
@@ -38,6 +39,13 @@ export default function PatientTypesPage() {
     setFormOpen(true);
   };
 
+  const list = useTableFilter(
+    patientTypes.data, (x) => [x.code, x.name, x.description].join(" "),
+    (x) => x.name,
+    all.common.search + " · " + [t.code, t.name, t.description].join(", "),
+    t.name + " (A–Z)", "",
+  );
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -52,7 +60,8 @@ export default function PatientTypesPage() {
       </div>
 
       <Card className="overflow-hidden">
-        <Table>
+        {list.controls}
+        <Table key={list.key}>
           <TableHeader>
             <TableRow>
               <TableHead>{t.code}</TableHead>
@@ -76,7 +85,10 @@ export default function PatientTypesPage() {
                 </TableCell>
               </TableRow>
             )}
-            {patientTypes.data?.map((pt) => (
+            {!!patientTypes.data?.length && !list.rows.length && (
+              <TableRow><TableCell colSpan={4} className="py-8 text-center text-slate-500">{all.common.noResults}</TableCell></TableRow>
+            )}
+            {list.rows.map((pt) => (
               <TableRow key={pt.id}>
                 <TableCell>
                   <Badge variant={pt.code === "STANDARD" ? "info" : "default"}>{pt.code}</Badge>

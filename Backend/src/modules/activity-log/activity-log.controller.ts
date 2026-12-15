@@ -22,6 +22,7 @@ export class ActivityLogController {
   @ApiQuery({ name: 'userId', required: false, schema: { type: 'string', format: 'uuid' } })
   @ApiQuery({ name: 'from', required: false, schema: { type: 'string', format: 'date-time' } })
   @ApiQuery({ name: 'to', required: false, schema: { type: 'string', format: 'date-time' } })
+  @ApiQuery({ name: 'sort', required: false, enum: ['asc', 'desc'], description: 'Order by creation time' })
   @ApiQuery({ name: 'page', required: false, type: Number, example: 1 })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'number', example: 20, maximum: 100 } })
   @ApiOkResponse({ type: PaginatedActivityLogEnvelopeDto })

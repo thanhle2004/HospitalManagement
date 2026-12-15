@@ -22,6 +22,7 @@ export interface PaginatedActivityLogs {
 }
 
 export interface ActivityLogFilters {
+  sort?: "asc" | "desc";
   entity?: string;
   entityId?: string;
   userId?: string;

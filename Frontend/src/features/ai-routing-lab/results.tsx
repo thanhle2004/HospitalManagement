@@ -38,7 +38,7 @@ export function Results({ results, pairedRuntimeMs, initializationMs }: { result
 
     })}</div>
 
-    <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{[t.columns.metric, 'SYSTEM', research.policyId, t.columns.absolute, t.columns.change].map(x => <th key={x} className="p-3">{x}</th>)}</tr></thead><tbody>{rows.map(row => {
+    <div className="max-h-[60dvh] overflow-auto"><table className="w-full text-left text-sm"><thead className="sticky top-0 z-10 bg-slate-50"><tr>{[t.columns.metric, 'SYSTEM', research.policyId, t.columns.absolute, t.columns.change].map(x => <th key={x} className="p-3">{x}</th>)}</tr></thead><tbody>{rows.map(row => {
 
       const b = row.get(baseline), r = row.get(research), delta = b === null || r === null ? null : r - b;
 

@@ -19,6 +19,7 @@ export interface Patient {
 }
 
 export interface PatientFilters {
+  sort?: "asc" | "desc";
   search?: string;
   patientTypeId?: number;
   page: number;

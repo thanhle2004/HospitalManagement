@@ -29,7 +29,7 @@ export class PatientsRepository {
   }
 
   findAllForAdmin(
-    filter: AdminPatientFilter,
+    filter: AdminPatientFilter & { sort?: 'asc' | 'desc' },
     skip: number,
     take: number,
     db: Db = this.prisma,
@@ -47,7 +47,9 @@ export class PatientsRepository {
           : undefined,
       },
       include: { patientType: true },
-      orderBy: { createdAt: 'desc' },
+      orderBy: filter.sort
+        ? [{ fullName: filter.sort }, { id: filter.sort }]
+        : [{ createdAt: 'desc' }, { id: 'desc' }],
       skip,
       take,
     });

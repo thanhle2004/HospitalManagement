@@ -1,4 +1,6 @@
 "use client";
+import { useStaffSearch } from "@/components/layout/staff-search";
+import { useTableFilter } from "@/components/ui/use-table-filter";
 
 import { useState } from "react";
 import { Plus, Lock, Unlock } from "lucide-react";
@@ -26,6 +28,11 @@ const STATUS_BADGE: Record<StaffUser["status"], "success" | "destructive" | "def
 };
 
 export default function DoctorsPage() {
+  const selection = useStaffSearch("doctors");
+  return <DoctorsList key={selection?.revision ?? 0} initialSearch={selection?.term ?? ""} />;
+}
+
+function DoctorsList({ initialSearch }: { initialSearch: string }) {
   const doctors = useDoctors();
   const lockMutation = useLockDoctor();
   const unlockMutation = useUnlockDoctor();
@@ -34,6 +41,13 @@ export default function DoctorsPage() {
 
   const [formOpen, setFormOpen] = useState(false);
   const [lockTarget, setLockTarget] = useState<StaffUser | null>(null);
+
+  const list = useTableFilter(
+    doctors.data, (x) => [x.profile?.fullName, x.email, x.profile?.phone].join(" "),
+    (x) => x.profile?.fullName ?? x.email,
+    all.common.search + " · " + [t.fullName, t.email, t.phone].join(", "),
+    t.fullName + " (A–Z)", "", undefined, initialSearch,
+  );
 
   return (
     <div className="space-y-6">
@@ -49,7 +63,8 @@ export default function DoctorsPage() {
       </div>
 
       <Card className="overflow-hidden">
-        <Table>
+        {list.controls}
+        <Table key={list.key}>
           <TableHeader>
             <TableRow>
               <TableHead>{t.fullName}</TableHead>
@@ -75,7 +90,10 @@ export default function DoctorsPage() {
                 </TableCell>
               </TableRow>
             )}
-            {doctors.data?.map((doctor) => (
+            {!!doctors.data?.length && !list.rows.length && (
+              <TableRow><TableCell colSpan={6} className="py-8 text-center text-slate-500">{all.common.noResults}</TableCell></TableRow>
+            )}
+            {list.rows.map((doctor) => (
               <TableRow key={doctor.id}>
                 <TableCell className="font-medium text-slate-900">
                   {doctor.profile?.fullName ?? "—"}

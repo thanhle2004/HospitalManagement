@@ -1,4 +1,5 @@
 "use client";
+import { useTableFilter } from "@/components/ui/use-table-filter";
 
 import { useState } from "react";
 import { CalendarDays, CheckCircle2, Clock3, Plus, Square, Trash2, UsersRound } from "lucide-react";
@@ -57,6 +58,13 @@ export default function DoctorAssignmentsPage() {
     assignments.data?.filter((item) => assignmentState(item, now) === "upcoming").length ?? 0;
   const confirmedCount = activeAssignments.filter((item) => item.roomConfirmedAt).length;
 
+  const list = useTableFilter(
+    assignments.data, (x) => [x.doctor.fullName, x.doctor.email, x.room.name, x.room.roomNumber].join(" "),
+    (x) => x.doctor.fullName ?? x.doctor.email,
+    all.common.search + " · " + [t.doctor, t.room].join(", "),
+    t.doctor + " (A–Z)", "",
+  );
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
@@ -110,7 +118,8 @@ export default function DoctorAssignmentsPage() {
       </div>
 
       <Card className="overflow-hidden">
-        <Table className="min-w-[940px]">
+        {list.controls}
+        <Table key={list.key} className="min-w-[940px]">
           <TableHeader>
             <TableRow>
               <TableHead>{t.doctor}</TableHead>
@@ -137,7 +146,10 @@ export default function DoctorAssignmentsPage() {
                 </TableCell>
               </TableRow>
             )}
-            {assignments.data?.map((a) => {
+            {!!assignments.data?.length && !list.rows.length && (
+              <TableRow><TableCell colSpan={7} className="py-8 text-center text-slate-500">{all.common.noResults}</TableCell></TableRow>
+            )}
+            {list.rows.map((a) => {
               const state = assignmentState(a, now);
               return (
                 <TableRow key={a.id}>

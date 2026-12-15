@@ -1,4 +1,5 @@
 "use client";
+import { useTableFilter } from "@/components/ui/use-table-filter";
 
 import { useState } from "react";
 import { Plus, Pencil, KeyRound } from "lucide-react";
@@ -41,6 +42,13 @@ export default function DevicesPage() {
     setFormOpen(true);
   };
 
+  const list = useTableFilter(
+    devices.data, (x) => [x.code, x.name, x.room.roomNumber, x.room.name].join(" "),
+    (x) => x.name,
+    all.common.search + " · " + [t.code, t.name, t.room].join(", "),
+    t.name + " (A–Z)", "",
+  );
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -55,7 +63,8 @@ export default function DevicesPage() {
       </div>
 
       <Card className="overflow-hidden">
-        <Table>
+        {list.controls}
+        <Table key={list.key}>
           <TableHeader>
             <TableRow>
               <TableHead>{t.code}</TableHead>
@@ -81,7 +90,10 @@ export default function DevicesPage() {
                 </TableCell>
               </TableRow>
             )}
-            {devices.data?.map((device) => (
+            {!!devices.data?.length && !list.rows.length && (
+              <TableRow><TableCell colSpan={6} className="py-8 text-center text-slate-500">{all.common.noResults}</TableCell></TableRow>
+            )}
+            {list.rows.map((device) => (
               <TableRow key={device.id}>
                 <TableCell className="font-medium text-slate-900">{device.code}</TableCell>
                 <TableCell>{device.name}</TableCell>

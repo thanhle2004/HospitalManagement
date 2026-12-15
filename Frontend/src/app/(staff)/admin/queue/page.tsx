@@ -1,4 +1,5 @@
 "use client";
+import { useTableFilter } from "@/components/ui/use-table-filter";
 
 import { useMemo, useState } from "react";
 import {
@@ -86,6 +87,15 @@ export default function AdminQueuePage() {
       }),
     }));
   }, [queue.data]);
+
+  const rooms = all.facilities.rooms;
+  const roomList = useTableFilter(
+    roomGroups,
+    ({ room, roomType }) => [room.roomNumber, room.name, roomType.name].join(" "),
+    ({ room }) => room.roomNumber,
+    all.common.search + " · " + [rooms.roomNumber, rooms.roomName, rooms.roomType].join(", "),
+    rooms.roomNumber + " (A–Z)", "",
+  );
 
   const waitingCount =
     queue.data?.filter((entry) => entry.status === "WAITING" || entry.status === "CHECKED_IN")
@@ -218,8 +228,14 @@ export default function AdminQueuePage() {
         </Card>
       )}
 
+      {roomGroups.length > 0 && (
+        <Card>
+          {roomList.controls}
+          {!roomList.rows.length && <p className="p-4 text-center text-sm text-slate-500">{all.common.noResults}</p>}
+        </Card>
+      )}
       <div className="grid gap-5 xl:grid-cols-2">
-        {roomGroups.map((group) => (
+        {roomList.rows.map((group) => (
           <Card key={group.room.id} className="overflow-hidden">
             <CardHeader className="flex-row items-center justify-between border-b border-slate-200 bg-slate-50 p-4">
               <div>
@@ -230,7 +246,7 @@ export default function AdminQueuePage() {
               </div>
               <Badge variant="info">{t.patients(group.entries.length)}</Badge>
             </CardHeader>
-            <CardContent className="divide-y divide-slate-100 p-0">
+            <CardContent className="max-h-[60dvh] divide-y divide-slate-100 overflow-y-auto p-0">
               {group.entries.map((entry, index) => {
                 const canMove = entry.status === "WAITING" || entry.status === "CHECKED_IN";
                 const targetId = selectedTargets[entry.queueEntryId] ?? "";

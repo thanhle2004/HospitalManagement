@@ -1,13 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   CircleAlert,
   Eye,
   GitBranch,
   Pencil,
   Plus,
-  Search,
   Sparkles,
   Trash2,
 } from "lucide-react";
@@ -15,7 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { Input } from "@/components/ui/input";
+import { useTableFilter } from "@/components/ui/use-table-filter";
 import {
   Table,
   TableBody,
@@ -36,22 +35,17 @@ export default function ClinicServicesPage() {
   const all = useT();
   const t = all.services;
 
-  const [search, setSearch] = useState("");
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<ClinicService>();
   const [workflowOpen, setWorkflowOpen] = useState(false);
   const [workflowService, setWorkflowService] = useState<ClinicService | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<ClinicService | null>(null);
 
-  const filteredServices = useMemo(() => {
-    const keyword = search.trim().toLocaleLowerCase("vi");
-    if (!keyword) return services.data ?? [];
-    return (services.data ?? []).filter((service) =>
-      [service.code, service.name, service.description ?? ""].some((value) =>
-        value.toLocaleLowerCase("vi").includes(keyword),
-      ),
-    );
-  }, [search, services.data]);
+  const list = useTableFilter(
+    services.data, (x) => [x.code, x.name, x.description].join(" "),
+    (x) => x.name, t.searchPlaceholder, t.service + " (A–Z)", "", t.searchLabel,
+  );
+  const { rows: filteredServices, search } = list;
 
   const configuredCount = services.data?.filter((service) => service.stepCount > 0).length ?? 0;
 
@@ -131,16 +125,7 @@ export default function ClinicServicesPage() {
             <h2 className="text-sm font-semibold text-slate-900">{t.listTitle}</h2>
             <p className="mt-0.5 text-xs text-slate-500">{t.listHint}</p>
           </div>
-          <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <Input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder={t.searchPlaceholder}
-              aria-label={t.searchLabel}
-              className="pl-9"
-            />
-          </div>
+          {list.controls}
         </div>
 
         {services.isError ? (
@@ -156,7 +141,7 @@ export default function ClinicServicesPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <Table>
+            <Table key={list.key}>
               <TableHeader>
                 <TableRow>
                   <TableHead>{t.service}</TableHead>

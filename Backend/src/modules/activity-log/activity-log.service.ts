@@ -105,7 +105,11 @@ export class ActivityLogService {
     const skip = (query.page - 1) * query.limit;
 
     const [items, total] = await Promise.all([
-      this.activityLogsRepository.findAll(filter, skip, query.limit),
+      this.activityLogsRepository.findAll(
+        { ...filter, sort: query.sort },
+        skip,
+        query.limit,
+      ),
       this.activityLogsRepository.count(filter),
     ]);
 

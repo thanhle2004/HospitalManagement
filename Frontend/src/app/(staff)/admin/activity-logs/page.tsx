@@ -39,6 +39,7 @@ export default function ActivityLogsPage() {
   const [draftUserId, setDraftUserId] = useState("");
   const [draftAction, setDraftAction] = useState("");
   const [filters, setFilters] = useState({ entity: "", entityId: "", userId: "", action: "" });
+  const [sort, setSort] = useState<"asc" | "desc" | "">("desc");
   const [page, setPage] = useState(1);
   const [selectedLog, setSelectedLog] = useState<ActivityLogItem | null>(null);
 
@@ -48,6 +49,7 @@ export default function ActivityLogsPage() {
     userId: filters.userId || undefined,
     action: filters.action || undefined,
     page,
+    sort: sort || undefined,
     limit: PAGE_SIZE,
   });
   const totalPages = Math.max(1, Math.ceil((logs.data?.total ?? 0) / PAGE_SIZE));
@@ -130,6 +132,17 @@ export default function ActivityLogsPage() {
             )}
           </div>
         </form>
+        <div className="flex items-center justify-end gap-2 px-4 py-2 text-sm text-slate-600">
+          <label htmlFor="list-sort">{t.time}</label>
+          <select id="list-sort" className="h-9 rounded-md border border-slate-300 bg-white px-2"
+            value={sort} onChange={(event) => {
+              setSort(event.target.value as typeof sort);
+              setPage(1);
+            }}>
+            <option value="desc">{all.common.newest}</option>
+            <option value="asc">{all.common.oldest}</option>
+          </select>
+        </div>
 
         {logs.isError ? (
           <div className="flex min-h-56 flex-col items-center justify-center gap-3 p-6 text-center">
@@ -140,7 +153,7 @@ export default function ActivityLogsPage() {
             </Button>
           </div>
         ) : (
-          <Table>
+          <Table key={JSON.stringify([page, sort, filters])}>
             <TableHeader>
               <TableRow>
                 <TableHead>{t.time}</TableHead>

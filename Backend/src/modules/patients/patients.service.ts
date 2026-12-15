@@ -38,7 +38,11 @@ export class PatientsService {
     };
     const skip = (query.page - 1) * query.limit;
     const [patients, total] = await Promise.all([
-      this.patientsRepository.findAllForAdmin(filter, skip, query.limit),
+      this.patientsRepository.findAllForAdmin(
+        { ...filter, sort: query.sort },
+        skip,
+        query.limit,
+      ),
       this.patientsRepository.countForAdmin(filter),
     ]);
 

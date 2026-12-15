@@ -7,7 +7,7 @@ function Body({ content }: { content: string }) {
   return <div className="space-y-3 text-sm leading-relaxed">{content.split(/\r?\n\s*\r?\n/).map((block, i) => {
     if (block.startsWith('|')) {
       const lines = block.split(/\r?\n/).filter(line => line.startsWith('|') && !/^\|[\s:|-]+\|$/.test(line));
-      return <div className="overflow-x-auto" key={i}><table className="w-full text-left text-xs"><tbody>{lines.map((line, row) => <tr key={row} className="border-b">{line.split('|').slice(1, -1).map((cell, col) => row === 0 ? <th className="p-2" key={col}><Text value={cell.trim()} /></th> : <td className="p-2" key={col}><Text value={cell.trim()} /></td>)}</tr>)}</tbody></table></div>;
+      return <div className="max-h-[60dvh] overflow-auto" key={i}><table className="w-full text-left text-xs"><tbody>{lines.map((line, row) => <tr key={row} className="border-b">{line.split('|').slice(1, -1).map((cell, col) => row === 0 ? <th className="p-2" key={col}><Text value={cell.trim()} /></th> : <td className="p-2" key={col}><Text value={cell.trim()} /></td>)}</tr>)}</tbody></table></div>;
     }
     return <p key={i} className="whitespace-pre-wrap break-words"><Text value={block} /></p>;
   })}</div>;

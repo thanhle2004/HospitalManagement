@@ -8,6 +8,7 @@ function toQueryString(filters: PatientFilters) {
   });
   if (filters.search) params.set("search", filters.search);
   if (filters.patientTypeId) params.set("patientTypeId", String(filters.patientTypeId));
+  if (filters.sort) params.set("sort", filters.sort);
   return params.toString();
 }
 
