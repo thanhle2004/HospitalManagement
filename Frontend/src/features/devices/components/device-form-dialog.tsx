@@ -114,7 +114,7 @@ export function DeviceFormDialog({ open, onOpenChange, device, onCreated }: Devi
             {errors.roomId && <p className="text-xs text-red-600">{errors.roomId.message}</p>}
           </div>
 
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex flex-wrap justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               {all.common.cancel}
             </Button>

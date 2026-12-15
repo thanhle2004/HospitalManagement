@@ -114,7 +114,7 @@ export function DoctorAssignmentFormDialog({ open, onOpenChange }: DoctorAssignm
             {errors.roomId && <p className="text-xs text-red-600">{errors.roomId.message}</p>}
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="startTime">{t.start}</Label>
               <Input id="startTime" type="datetime-local" {...register("startTime")} />
@@ -129,7 +129,7 @@ export function DoctorAssignmentFormDialog({ open, onOpenChange }: DoctorAssignm
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex flex-wrap justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               {all.common.cancel}
             </Button>

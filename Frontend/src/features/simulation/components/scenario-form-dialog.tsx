@@ -97,7 +97,7 @@ export function ScenarioFormDialog({
       <DialogContent
         title={t.title}
         description={t.description}
-        className="max-h-[85vh] max-w-2xl overflow-y-auto"
+        className="max-w-2xl"
       >
         <div className="space-y-4">
           <div>
@@ -110,7 +110,7 @@ export function ScenarioFormDialog({
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <Label htmlFor="sim-seed">{t.seed}</Label>
               <Input
@@ -137,7 +137,7 @@ export function ScenarioFormDialog({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <Label htmlFor="sim-count">{t.patientCount}</Label>
               <Input
@@ -175,7 +175,7 @@ export function ScenarioFormDialog({
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <Label htmlFor="sim-noshow">{t.noShow}</Label>
               <Input
@@ -208,7 +208,7 @@ export function ScenarioFormDialog({
 
           <div>
             <Label>{t.rooms}</Label>
-            <div className="mt-1 grid max-h-40 grid-cols-2 gap-1 overflow-y-auto rounded-md border border-slate-200 p-2">
+            <div className="mt-1 grid max-h-40 sm:grid-cols-2 gap-1 overflow-y-auto rounded-md border border-slate-200 p-2">
               {activeRooms.map((room) => (
                 <label key={room.id} className="flex items-center gap-2 text-sm text-slate-700">
                   <input
@@ -225,7 +225,7 @@ export function ScenarioFormDialog({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <Label htmlFor="sim-clock">{t.clock}</Label>
               <Select
@@ -256,7 +256,7 @@ export function ScenarioFormDialog({
             )}
           </div>
 
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex flex-wrap justify-end gap-2 pt-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>
               {t.cancel}
             </Button>

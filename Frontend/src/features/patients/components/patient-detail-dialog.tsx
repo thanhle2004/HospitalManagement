@@ -54,7 +54,7 @@ export function PatientDetailDialog({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
-        className="max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto"
+        className="max-w-2xl"
         title={t.title}
         description={t.description}
       >

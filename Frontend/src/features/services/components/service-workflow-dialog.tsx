@@ -100,7 +100,7 @@ export function ServiceWorkflowDialog({
     <>
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent
-          className="max-h-[92vh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto"
+          className="max-w-5xl"
           title={t.title(service.name)}
           description={t.description(service.code)}
         >
