@@ -322,6 +322,8 @@ export interface operations {
             query?: {
                 limit?: number;
                 page?: number;
+                /** @description Order by creation time */
+                sort?: "asc" | "desc";
                 to?: string;
                 from?: string;
                 userId?: string;
